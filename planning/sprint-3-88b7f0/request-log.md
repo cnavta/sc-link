@@ -191,3 +191,11 @@
   check exit 1 naming all four variables, secret scan clean.
 - **Open:** BL-015 (optional manual game check), for Chris to run or defer.
 - **Handoff:** push the branch and open the PR to `main` (P-7), assign Chris and request review.
+
+## REQ-019 — 2026-12-30T00:45:00Z — PR opened (P-7)
+
+- **Operations:** pushed `claude/project-thread-cx6kaf` (handoff commit aa74fb7); opened
+  [PR #5](https://github.com/cnavta/sc-link/pull/5) to `main`; assigned cnavta. A review request returned 422
+  (GitHub refuses a review request from the PR's own author, since the PR is opened with Chris's account); not
+  material.
+- **State change:** `publication.yaml` pr.status `created`; manifest links.pr set; sprint index regenerated.

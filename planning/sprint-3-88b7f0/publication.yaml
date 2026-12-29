@@ -1,5 +1,5 @@
 branch: claude/project-thread-cx6kaf
-headCommit: null  # filled in after the handoff commit
+headCommit: aa74fb73552a2396d0ccd8086fe9a8585002d9d1  # handoff commit; PR head moves with the record commit below
 pushStatus: "succeeded"
 notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
@@ -8,5 +8,5 @@ pr:
   desired: true
   owner: llm
   timing: at completion handoff (P-7, approved REQ-003)
-  status: "planned"
-  url: null
+  status: "created"
+  url: "https://github.com/cnavta/sc-link/pull/5"
