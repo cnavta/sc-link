@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:27:34Z'
+  updated_at: '2026-12-29T20:29:03Z'
   status_values:
   - todo
   - in-progress
@@ -376,7 +376,7 @@ items:
 - id: BL-009
   title: Entry point with redacted startup summary and graceful shutdown
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -390,8 +390,14 @@ items:
   - Config or whitelist error prints one aggregated message and exits 1 (unit test)
   - Component test spawns node dist/index.js with a test env, waits for the startup line, sends SIGTERM, expects exit 0 and
     no secret in output
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - src/app.ts (startApp), src/index.ts
+  - 'src/app.test.ts: 6 passing (SIGTERM and SIGINT exit 0 with redacted summary, single shutdown on double signal, aggregated
+    config error exit 1, whitelist error exit 1 without secrets, warnings logged)'
+  - 'src/index.component.test.ts: 2 passing (spawned dist/index.js exits 0 on SIGTERM with no secret in output; exits 1 naming
+    all four missing variables)'
+  - 'Coverage: 97.22% lines overall'
+  updated_at: '2026-12-29T20:29:03Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -404,6 +410,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:28:21Z'
+    from: todo
+    to: in-progress
+    reason: BL-005, BL-006, BL-007 done
+    turn_id: REQ-010
+  - at: '2026-12-29T20:29:03Z'
+    from: in-progress
+    to: done
+    reason: Entry point and both test levels pass
+    turn_id: REQ-010
 - id: BL-010
   title: .env.example and README developer section
   priority: P2

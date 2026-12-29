@@ -1,0 +1,90 @@
+import { EventEmitter } from 'node:events';
+import path from 'node:path';
+import { CaptureStream } from './testing/capture-stream';
+import { startApp } from './app';
+
+const PASSPHRASE = 'pp-SECRET-entry-test';
+const TOKEN = 'tok-SECRET-entry-test';
+const WHITELIST = path.resolve(__dirname, '..', 'config', 'whitelist.yaml');
+
+const validEnv = (): NodeJS.ProcessEnv => ({
+  SC_TELEMETRY_PASSPHRASE: PASSPHRASE,
+  BITBRAT_GATEWAY_URL: 'ws://localhost:3000/ws/v1',
+  BITBRAT_API_TOKEN: TOKEN,
+  SC_LINK_PLAYER_ID: 'player-1',
+  SC_LINK_WHITELIST: WHITELIST,
+});
+
+function run(env: NodeJS.ProcessEnv) {
+  const signals = new EventEmitter();
+  const exit = jest.fn<void, [number]>();
+  const errors: string[] = [];
+  const out = new CaptureStream();
+  const app = startApp({
+    env,
+    cwd: '/nonexistent-cwd',
+    envFile: null,
+    signals: signals as unknown as { once(e: 'SIGINT' | 'SIGTERM', l: () => void): unknown },
+    exit,
+    writeError: (t) => errors.push(t),
+    logDestination: out,
+  });
+  return { app, signals, exit, errors, out };
+}
+
+describe('startApp', () => {
+  it.each(['SIGTERM', 'SIGINT'] as const)('logs a redacted summary and exits 0 on %s', async (signal) => {
+    const { app, signals, exit, out, errors } = run(validEnv());
+    expect(exit).not.toHaveBeenCalled();
+    const started = out.records().find((r) => r.msg === 'sc-link started');
+    expect(started).toMatchObject({
+      sdk: 'sc.game.telemetry.v1@sc-5.0.5',
+      config: { telemetry: { passphrase: '[REDACTED]' }, gateway: { token: '[REDACTED]' } },
+    });
+    expect(started?.whitelist).toHaveLength(6);
+
+    signals.emit(signal);
+    await expect(app.stopped).resolves.toBe(0);
+    expect(exit).toHaveBeenCalledTimes(1);
+    expect(exit).toHaveBeenCalledWith(0);
+    expect(out.records().at(-1)).toMatchObject({ msg: 'sc-link stopping', signal });
+    expect(errors).toEqual([]);
+    expect(out.text).not.toContain(PASSPHRASE);
+    expect(out.text).not.toContain(TOKEN);
+  });
+
+  it('shuts down once when a second signal arrives', async () => {
+    const { app, signals, exit } = run(validEnv());
+    signals.emit('SIGTERM');
+    signals.emit('SIGINT');
+    await app.stopped;
+    expect(exit).toHaveBeenCalledTimes(1);
+  });
+
+  it('prints one aggregated config error and exits 1', async () => {
+    const { app, exit, errors, out } = run({});
+    await expect(app.stopped).resolves.toBe(1);
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain(
+      'Missing required environment variables: SC_TELEMETRY_PASSPHRASE, BITBRAT_GATEWAY_URL, BITBRAT_API_TOKEN, SC_LINK_PLAYER_ID',
+    );
+    expect(out.lines).toEqual([]);
+  });
+
+  it('prints a whitelist error and exits 1 without leaking secrets', async () => {
+    const { app, errors } = run({ ...validEnv(), SC_LINK_WHITELIST: '/nonexistent/whitelist.yaml' });
+    await expect(app.stopped).resolves.toBe(1);
+    expect(errors[0]).toContain('Whitelist file not found: /nonexistent/whitelist.yaml');
+    expect(errors.join('')).not.toContain(PASSPHRASE);
+    expect(errors.join('')).not.toContain(TOKEN);
+  });
+
+  it('logs config and whitelist warnings', async () => {
+    const { app, signals, out } = run({ ...validEnv(), SC_TELEMETRY_ENDPOINT: '192.168.1.5:2942' });
+    const warnings = out.records().filter((r) => r.level === 40);
+    expect(warnings.map((w) => w.msg)).toEqual([expect.stringContaining('not loopback')]);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+});

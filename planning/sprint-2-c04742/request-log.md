@@ -116,3 +116,14 @@
   Removed `isolatedModules`; the same file now fails the suite. This exposed one real type error in
   `load-config.test.ts` (fixed). Added `npm run typecheck` (`tsc --noEmit` over sources and tests) for validation.
 - **Validation:** 79 tests pass; typecheck ok; lint ok.
+
+## REQ-010 — 2026-12-29T20:29:03Z — BL-009: entry point and shutdown
+
+- **Files:** `src/app.ts` (`startApp` with injected env, signals, exit and outputs), `src/index.ts` (wires the
+  real process), `src/app.test.ts`, `src/index.component.test.ts` (first component test).
+- **Behaviour:** config and whitelist load before the logger exists; their errors go to stderr as one message,
+  exit 1. Otherwise warnings are logged, then one `sc-link started` line with the redacted config, whitelist
+  and SDK version; the process idles until SIGINT/SIGTERM, logs `sc-link stopping`, exits 0.
+- **Note:** the component test runs the child from an empty temp directory, so a developer's `.env` can't
+  change its result.
+- **Validation:** 87 tests pass (unit + component); coverage 97.22% lines; typecheck and lint ok.
