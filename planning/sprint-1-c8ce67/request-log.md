@@ -131,3 +131,16 @@
   `not-planned`). No release.
 - **Worktree:** `.worktrees/sprint-1-c8ce67` kept; per AGENTS.md §2.9 it is removed after a merge, and no merge
   has happened.
+
+## REQ-009 — 2026-12-29T18:50:09Z — Post-merge update and sprint reindex
+
+- **Human intent (Chris):** sprint 1 was merged to main; pull, update local, and reindex the sprints.
+- **Facts:** PR https://github.com/cnavta/sc-link/pull/1 merged by the human at 2026-12-29T18:49:18Z, merge
+  commit bce1ab1.
+- **Actions:** local `main` fast-forwarded to bce1ab1. Worktree `.worktrees/sprint-1-c8ce67` removed with
+  `git worktree remove` (it was clean; AGENTS.md §2.9 cleanup after merge). Branch
+  `claude/project-thread-24k7a8` restarted from `origin/main`. Manifest gained `startedAt`, `completedAt` and
+  the PR link; `publication.yaml` records the human-owned PR. Added `scripts/regenerate-sprint-index.py`
+  (no sprint-index tooling existed) and generated `planning/sprint-index.yaml`.
+- **Note:** the sprint directory stays at `planning/sprint-1-c8ce67/`; the merge did not move it to
+  `planning/active/` as AGENTS.md §2.2.1 describes, and nothing in the repo does that move.

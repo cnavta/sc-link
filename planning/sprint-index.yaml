@@ -1,0 +1,30 @@
+# DO NOT EDIT. Derived cache of sprint metadata, regenerated from the sprint manifests
+# (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
+#   python3 scripts/regenerate-sprint-index.py
+version: '1.0'
+generatedAt: '2026-12-29T18:51:01Z'
+totalSprints: 1
+activeSprints: 0
+completedSprints: 1
+sprints:
+- id: sprint-1-c8ce67
+  title: Define sc-link v1 scope and planning docs
+  status: complete
+  owner: '@cnavta'
+  createdAt: '2026-12-29T17:25:00Z'
+  startedAt: '2026-12-29T17:25:00Z'
+  completedAt: '2026-12-29T18:45:29Z'
+  completionMode: normal
+  manifestPath: planning/sprint-1-c8ce67/sprint-manifest.yaml
+  branch: claude/project-thread-24k7a8
+  pr: https://github.com/cnavta/sc-link/pull/1
+  worktreePath: .worktrees/sprint-1-c8ce67
+statistics:
+  byStatus:
+    complete: 1
+  byCompletionMode:
+    normal: 1
+  averageSprintDuration: PT1H20M29S
+validation:
+  ok: true
+  problems: []

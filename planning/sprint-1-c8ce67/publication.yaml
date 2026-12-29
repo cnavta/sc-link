@@ -5,8 +5,10 @@ notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
   Commits were pushed as made (environment requirement, REQ-001a).
 pr:
-  desired: false
-  owner: null
-  timing: null
-  status: "not-planned"
-  url: null
+  desired: true
+  owner: human
+  timing: after sprint completion
+  status: "created"
+  url: "https://github.com/cnavta/sc-link/pull/1"
+  mergedAt: "2026-12-29T18:49:18Z"
+  mergeCommit: bce1ab1df23b86adec1f8ac0c2e09cacef0483ee
