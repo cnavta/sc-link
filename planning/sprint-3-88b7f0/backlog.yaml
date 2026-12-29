@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T23:00:55Z'
+  updated_at: '2026-12-29T23:55:47Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-3-88b7f0
   goal: sc-link holds a stable TelemetryStream to the game and emits decoded frames, handling every documented failure without
     crashing or retry-storming.
-  status: ready-for-handoff
+  status: complete
   wip_limit: 1
 items:
 - id: BL-001
@@ -655,7 +655,7 @@ items:
 - id: BL-015
   title: Optional manual check against the running game
   priority: P3
-  status: todo
+  status: deferred
   approval: approved
   owner: partnership
   dependencies:
@@ -665,8 +665,10 @@ items:
   - With the game running and telemetry on, npm start reaches streaming, a wrong passphrase shows auth_failed, closing the
     game shows waiting_for_game and reopening it reconnects
   - Observations logged in request-log.md without any secret; never blocks sprint completion (may be deferred by Chris)
-  evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  evidence:
+  - 'Partial manual observation (via the project chat, 2026-12-29): WSL2 run -> waiting_for_game (UNAVAILABLE), the documented
+    state for an unreachable service; README troubleshooting note added'
+  updated_at: '2026-12-29T23:55:47Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -679,6 +681,13 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T23:55:47Z'
+    from: todo
+    to: deferred
+    reason: 'Chris declared Sprint complete with this optional item open (human direction). A live check was started: sc-link
+      run inside WSL2 got UNAVAILABLE on 127.0.0.1:2942 while the game and SDK viewer worked on Windows (WSL2 loopback is
+      not Windows loopback); no passing run was reported, so it is not recorded as passed'
+    turn_id: REQ-021
 - id: BL-016
   title: Verification, retro, learnings, publication and sprint index
   priority: P0

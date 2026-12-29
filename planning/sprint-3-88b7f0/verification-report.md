@@ -32,11 +32,11 @@
 | BL-012 Soak (P-6) | done | accelerated and realtime runs |
 | BL-013 Validation, CI | done | validate.sh pass; CI success |
 | BL-014 Docs | done | `architecture.yaml` parses; config tests 58 |
-| BL-015 Manual game check | **todo** | not run; needs Chris at the game (optional, P3) |
+| BL-015 Manual game check | deferred | Chris declared the sprint complete with it open (REQ-021). Partial run: in WSL2, sc-link reported `waiting_for_game` (UNAVAILABLE) because WSL2 loopback is not Windows loopback; no passing Windows run reported. README troubleshooting added |
 | BL-017 Node 24 (follow-up) | done | validate.sh under Node v24.24.0; CI on the PR head runs Node 24 from `.nvmrc` |
 | BL-016 Handoff | done | this report, retro, key-learnings, publication.yaml, sprint index |
 
-No item is `blocked`, `deferred` or `cancelled`. BL-015 stays `todo` until Chris runs it or directs deferral.
+No item is `blocked` or `cancelled`. BL-015 is `deferred` by the human's completion declaration (REQ-021).
 
 ## 3. Bootstrap *Tests* row → tests
 
@@ -67,4 +67,8 @@ No item is `blocked`, `deferred` or `cancelled`. BL-015 stays `todo` until Chris
 
 ## 6. Partial or deferred
 
-None partial. BL-015 is optional and open (section 2).
+None partial. Deferred: BL-015 (optional manual game check), see section 2.
+
+## 7. Completion
+
+Chris declared "Sprint complete" (REQ-021); manifest `status: complete`, `completionMode: normal`. PR #5 was open and green (mergeable, clean) at completion; merging it is Chris's.

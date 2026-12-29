@@ -30,6 +30,13 @@ relay arrive in sprints 4 and 5 ([implementation plan](planning/sprint-1-c8ce67/
 | `throttled` | Too many wrong passphrases in a row | Wait; sc-link retries after 2 s |
 | `stalled` | No frame for `SC_TELEMETRY_STALL_MS` (5 s) | Nothing; sc-link reconnects (often a loading screen or a game hang) |
 
+If sc-link stays in `waiting_for_game` while the game is running, check that it runs on the same machine
+**and network namespace** as the game. Under WSL2, `127.0.0.1` is the Linux VM, not Windows, so the game's
+telemetry port is unreachable: run sc-link with Windows Node instead (in PowerShell, use `npm.cmd start` if
+script execution blocks `npm`), or turn on WSL mirrored networking (`networkingMode=mirrored` in
+`.wslconfig`). Pointing `SC_TELEMETRY_ENDPOINT` at the Windows host IP also works but sends the unencrypted
+passphrase off loopback and logs a warning.
+
 Each state is logged once when it starts, not on every retry. Set `LOG_LEVEL=debug` to see each frame and
 retry.
 

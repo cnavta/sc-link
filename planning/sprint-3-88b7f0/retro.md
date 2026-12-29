@@ -41,6 +41,13 @@ Sprint 3 added a telemetry client that connects to the game's `TelemetryStream`,
 - **Interpretation:** the same split fits the gateway relay's states in sprint 5.
 - **Impact:** recommended for sprint 5.
 
+### OBS-006 — WSL2 loopback is not Windows loopback
+- **Type:** fact
+- **Evidence:** BL-015 partial run (project chat, 2026-12-29); REQ-021.
+- **Observation:** sc-link run inside WSL2 got `UNAVAILABLE` on `127.0.0.1:2942` while the game and the SDK viewer worked on Windows.
+- **Interpretation:** the client behaved as designed (`waiting_for_game`); the runbook didn't cover where to run it.
+- **Impact:** README troubleshooting note added; the sprint 6 runbook should state "run on Windows Node".
+
 ## Partnership Review
 
 ### PART-001 — Planning and approval
@@ -51,8 +58,8 @@ Sprint 3 added a telemetry client that connects to the game's `TelemetryStream`,
 
 ## Follow-up Candidates
 
-### FOLLOW-001 — Run the manual game check (BL-015)
-- **Rationale:** only real-game evidence for the client; the plan made it optional.
+### FOLLOW-001 — Run the manual game check (BL-015) on Windows Node
+- **Rationale:** only real-game evidence for the client; deferred at completion after a WSL2 run couldn't reach the game (OBS-006).
 - **Suggested owner:** partnership
 - **Priority:** P2
 - **Related evidence:** README "Connecting to Star Citizen".

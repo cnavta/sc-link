@@ -2,10 +2,10 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-29T23:00:55Z'
+generatedAt: '2026-12-29T23:55:47Z'
 totalSprints: 3
-activeSprints: 1
-completedSprints: 2
+activeSprints: 0
+completedSprints: 3
 sprints:
 - id: sprint-1-c8ce67
   title: Define sc-link v1 scope and planning docs
@@ -33,23 +33,22 @@ sprints:
   worktreePath: .worktrees/sprint-2-c04742
 - id: sprint-3-88b7f0
   title: 'Telemetry client: stable TelemetryStream with decoded frames'
-  status: ready-for-handoff
+  status: complete
   owner: '@cnavta'
   createdAt: '2026-12-29T20:44:25Z'
   startedAt: '2026-12-29T20:44:25Z'
-  completedAt: null
-  completionMode: null
+  completedAt: '2026-12-29T23:55:47Z'
+  completionMode: normal
   manifestPath: planning/sprint-3-88b7f0/sprint-manifest.yaml
   branch: claude/project-thread-cx6kaf
   pr: https://github.com/cnavta/sc-link/pull/5
   worktreePath: .worktrees/sprint-3-88b7f0
 statistics:
   byStatus:
-    complete: 2
-    ready-for-handoff: 1
+    complete: 3
   byCompletionMode:
-    normal: 2
-  averageSprintDuration: PT1H30M44S
+    normal: 3
+  averageSprintDuration: PT2H4M16S
 validation:
   ok: true
   problems: []

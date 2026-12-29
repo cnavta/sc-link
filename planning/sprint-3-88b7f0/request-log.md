@@ -219,3 +219,17 @@
   pinned to 24.19.5 (lockfile: `@types/node` and `undici-types` only).
 - **Validation:** under Node v24.24.0 / npm 11.21.3, `bash scripts/validate.sh`: exit 0 (233/233 tests,
   98.04% lines, 28 component tests no open handles, soak 1 200 frames +0.32 MB, runtime and config checks ok).
+
+## REQ-021 — 2026-12-29T23:55:05Z — Sprint complete
+
+- **Human intent (Chris):** "Sprint complete. Please finalize all sprint documentation, complete the sprint, then
+  commit and push all changes."
+- **LLM interpretation:** human completion declaration (AGENTS.md 2.9), `completionMode: normal`. The open optional
+  item BL-015 is closed as `deferred` by this declaration. Finalize the records, commit, push; no release, no merge.
+- **BL-015 context (from the project chat, not a pass):** Chris started the live check; sc-link inside WSL2 got
+  `UNAVAILABLE` on `127.0.0.1:2942` while the game and SDK viewer worked on Windows (WSL2 loopback is not
+  Windows loopback). No passing Windows run was reported, so none is recorded. README gained a troubleshooting
+  note (Windows Node / `npm.cmd`, or WSL mirrored networking). Retro OBS-006, LEARN-005.
+- **State change:** BL-015 `deferred`; backlog and manifest `complete` (completedAt 2026-12-29T23:55:47Z); verification report,
+  retro, key-learnings, publication updated; sprint index regenerated.
+- **PR:** #5 open, mergeable (clean), CI green on 10d50d9 at completion; merging is Chris's decision.

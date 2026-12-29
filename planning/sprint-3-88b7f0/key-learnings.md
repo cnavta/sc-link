@@ -43,3 +43,14 @@
 - **Confidence:** high
 - **Tags:** jest, fake-timers, testing
 - **Supersedes:** none
+
+## LEARN-005 — Run sc-link where the game's loopback is
+- **Statement:** the telemetry service listens on Windows loopback; a process inside WSL2 can't reach it at `127.0.0.1` and sees `UNAVAILABLE`.
+- **Kind:** operational
+- **Derived from:** OBS-006
+- **Applies when:** running or testing sc-link against the real game on Windows.
+- **Does not apply when:** WSL mirrored networking is on, or sc-link runs with Windows Node.
+- **Recommended action:** run with Windows Node (`npm.cmd` in PowerShell if scripts are blocked); keep this in the sprint 6 runbook.
+- **Confidence:** high
+- **Tags:** windows, wsl2, networking, runbook
+- **Supersedes:** none
