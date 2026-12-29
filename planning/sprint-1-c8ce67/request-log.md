@@ -81,3 +81,33 @@
   `payload.player.name` and the raw frame (A4 keeps the full frame; `SC_LINK_RAW_DROP` can remove it).
 - **Changes:** technical-architecture.md §4.2, §4.6 example, §5.4; implementation-plan.md sprint 4 risks;
   architecture.yaml `configuration.env`.
+
+## REQ-006 — 2026-12-29T18:38:48Z — Consistency and completeness review
+
+- **Human intent (Chris):** re-evaluate the technical architecture and implementation plan for consistency and
+  completeness, including adequate testing guidance.
+- **Method:** cross-read both documents against each other, architecture.yaml and AGENTS.md, and re-checked the
+  BitBrat gateway code at ee2c386 (egress.ts, principal.ts).
+- **Errors fixed (technical-architecture.md):**
+  - `?userId=sc-link:<name>` was wrong: the gateway honours `?userId=` only for `brat-chat:` and
+    `brat-dev-mcp:`; the connection id is the token owner's uid. Removed, and egress now explains that replies
+    reach sc-link only if SC_LINK_PLAYER_ID equals that uid (v1 ignores replies).
+  - `kind` values didn't follow a rule; now the SDK name without prefix, lower case (`actor_dead`).
+  - Resend handling relied on BitBrat dedupe; sc-link now drops resent frames locally.
+  - `game_absent` vs `no_passphrase` couldn't be told apart in grpc-js (both UNAVAILABLE); merged into
+    `waiting_for_game`. Unknown status codes and mid-stream UNAUTHENTICATED now specified.
+  - `SC_LINK_EGRESS_*` made concrete (`SC_LINK_EGRESS_DESTINATION`); `traceId` form matches the gateway.
+- **Gaps filled:** whitelist file format and typo rejection; per-event error handling; proto3 default handling
+  with `defaults: false`; missing `event:inject` → exit 1; single FIFO for buffer and pacing; explicit
+  at-most-once delivery across socket drops; observability section (logs, 60 s status line, redaction);
+  `SC_TELEMETRY_STALL_MS`; `payload.playerId` in frame mode; new risks (event loss, BitBrat contract drift,
+  sc-link licence not chosen).
+- **Testing guidance:** technical-architecture §7 rewritten: levels, test doubles in `src/testing/` with
+  required capabilities, fixture schema check, required invariant tests, conventions (fake timers, coverage
+  thresholds 85%/90%, component test naming, CI workflow, schema snapshot, BitBrat drift check). Every sprint
+  bootstrap in implementation-plan.md now has a Tests row; the BitBrat package has one too.
+- **Plan fixes:** test support paths moved from `test/` to `src/testing/` (AGENTS.md §6 updated with
+  `src/logging/` and `src/testing/`); CI added to sprint 2; sc-link licence question added to sprint 2;
+  `dev:mock` scenario specified; manual POC checklist specified.
+- **architecture.yaml:** added `SC_TELEMETRY_STALL_MS`.
+- **Backlog:** BL-003 created and done.

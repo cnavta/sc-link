@@ -1,6 +1,6 @@
 meta:
   backlog_id: sprint-1-c8ce67-backlog
-  updated_at: "2026-12-29T18:15:00Z"
+  updated_at: "2026-12-29T18:55:00Z"
   status_values: [todo, in-progress, blocked, done, deferred, cancelled]
   approval_values: [not-required, pending, approved]
 
@@ -59,8 +59,8 @@ items:
       - "Each sprint has a bootstrap section: goal, entry conditions, what to read, scope, backlog seeds, acceptance, validation, risks"
       - "Human has reviewed the plan"
     evidence:
-      - "planning/sprint-1-c8ce67/implementation-plan.md (draft)"
-    updated_at: "2026-12-29T18:15:00Z"
+      - "planning/sprint-1-c8ce67/implementation-plan.md (draft, revised REQ-006)"
+    updated_at: "2026-12-29T18:55:00Z"
     history:
       - at: "2026-12-29T18:09:00Z"
         from: null
@@ -72,3 +72,36 @@ items:
         to: in-progress
         reason: "Task explicitly assigned by the human"
         turn_id: REQ-004
+      - at: "2026-12-29T18:55:00Z"
+        from: in-progress
+        to: in-progress
+        reason: "Material revision: Tests row per sprint, src/testing paths, CI, corrected gateway details"
+        turn_id: REQ-006
+
+  - id: BL-003
+    title: "Consistency, completeness and testing review of the architecture and implementation plan"
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies: [BL-001, BL-002]
+    blocked_reason: null
+    acceptance:
+      - "Both documents agree with each other, architecture.yaml and AGENTS.md"
+      - "Claims about BitBrat re-checked against the code at ee2c386"
+      - "Testing guidance covers levels, test doubles, invariant tests and conventions, and every sprint names its tests"
+    evidence:
+      - "request-log.md REQ-006 lists each error fixed and gap filled"
+      - "technical-architecture.md section 7; implementation-plan.md Tests rows"
+    updated_at: "2026-12-29T18:55:00Z"
+    history:
+      - at: "2026-12-29T18:40:00Z"
+        from: null
+        to: in-progress
+        reason: "Review requested by the human"
+        turn_id: REQ-006
+      - at: "2026-12-29T18:55:00Z"
+        from: in-progress
+        to: done
+        reason: "Fixes applied and logged"
+        turn_id: REQ-006

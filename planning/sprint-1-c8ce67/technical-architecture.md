@@ -1,6 +1,6 @@
 # sc-link v1: Technical Architecture
 
-Sprint `sprint-1-c8ce67` · BL-001 · REQ-002 · Status: **accepted** (decisions A1-A4 approved 2026-12-29, REQ-003)
+Sprint `sprint-1-c8ce67` · BL-001 · REQ-002 · Status: **accepted** (decisions A1-A4 approved 2026-12-29, REQ-003; revised for consistency, completeness and testing, REQ-006, decisions unchanged)
 
 **What**: sc-link is a Node.js process that runs on the same PC as Star Citizen. It reads the game's local telemetry gRPC stream, keeps only whitelisted discrete events, turns each one into a BitBrat **InternalEventV2** (the "EnvelopeV2") with type `external.sc.*`, and publishes it to a configured BitBrat api-gateway over WebSocket (`/ws/v1`).
 
@@ -73,17 +73,27 @@ All four were accepted as recommended by the human on 2026-12-29 (REQ-003).
 
 ### 4.1 Type names (A2, accepted)
 
-| SDK `GameEventType` | BitBrat `type` | `externalEvent.kind` |
+| SDK `GameEventType` | BitBrat `type` | `kind` (SDK name without prefix, lower case) |
 |---|---|---|
-| `GAME_EVENT_TYPE_ACTOR_SPAWN` | `external.sc.actor.spawned.v1` | `actor.spawn` |
-| `GAME_EVENT_TYPE_ACTOR_DEAD` | `external.sc.actor.dead.v1` | `actor.dead` |
-| `GAME_EVENT_TYPE_ACTOR_DOWNED` | `external.sc.actor.downed.v1` | `actor.downed` |
-| `GAME_EVENT_TYPE_ACTOR_RESPAWN` | `external.sc.actor.respawned.v1` | `actor.respawn` |
-| `GAME_EVENT_TYPE_ACTOR_ENTER_SEAT` | `external.sc.seat.entered.v1` | `actor.enter_seat` |
-| `GAME_EVENT_TYPE_ACTOR_LEAVE_SEAT` | `external.sc.seat.left.v1` | `actor.leave_seat` |
+| `GAME_EVENT_TYPE_ACTOR_SPAWN` | `external.sc.actor.spawned.v1` | `actor_spawn` |
+| `GAME_EVENT_TYPE_ACTOR_DEAD` | `external.sc.actor.dead.v1` | `actor_dead` |
+| `GAME_EVENT_TYPE_ACTOR_DOWNED` | `external.sc.actor.downed.v1` | `actor_downed` |
+| `GAME_EVENT_TYPE_ACTOR_RESPAWN` | `external.sc.actor.respawned.v1` | `actor_respawn` |
+| `GAME_EVENT_TYPE_ACTOR_ENTER_SEAT` | `external.sc.seat.entered.v1` | `actor_enter_seat` |
+| `GAME_EVENT_TYPE_ACTOR_LEAVE_SEAT` | `external.sc.seat.left.v1` | `actor_leave_seat` |
 | `GAME_EVENT_TYPE_UNSPECIFIED` or an unknown value | never relayed | logged at `debug` |
 
-The table lives in code. The **whitelist** (config) chooses which of these rows are relayed. A type that is not both mapped and whitelisted is dropped (architecture.yaml invariant).
+The table lives in code. `type` is the BitBrat-facing name (A2); `kind` keeps the SDK's own name for traceability and appears in both `payload.kind` and `externalEvent.kind`. The **whitelist** (config) chooses which of these rows are relayed. A type that is not both mapped and whitelisted is dropped (architecture.yaml invariant).
+
+Whitelist file format (`SC_LINK_WHITELIST`, YAML):
+
+```yaml
+events:
+  - external.sc.actor.dead.v1
+  - external.sc.actor.downed.v1
+```
+
+An entry that is not one of the six mapped types is a startup error, so a typo can't silently disable an event.
 
 ### 4.2 Field mapping
 
@@ -92,7 +102,7 @@ The table lives in code. The **whitelist** (config) chooses which of these rows 
 | `v` | `'2'` | constant |
 | `type` | per §4.1 | `GameEvent.type` |
 | `correlationId` | UUID v5 of `(linkSessionId, header.sequence, eventIndex)` | Deterministic, so a resent frame produces the same id and BitBrat's idempotent consumers drop it. `linkSessionId` is a random UUID made at each stream connect. |
-| `traceId` | new random W3C trace id | |
+| `traceId` | new random UUID | Same form the gateway generates. |
 | `ingress.ingressAt` | time sc-link read the frame (ISO 8601) | local clock |
 | `ingress.source` | `'sc-link'` | constant |
 | `ingress.connector` | `'api'` | The gateway allows only `api`, `discord`, `twitch`, `twilio`, `slack`. |
@@ -101,7 +111,7 @@ The table lives in code. The **whitelist** (config) chooses which of these rows 
 | `identity.external.id` | `SC_LINK_PLAYER_ID` (required) | config. The in-game name is not used as the id, so BitBrat keys the player on an id the player chose (human decision, REQ-005). |
 | `identity.external.platform` | `'star-citizen'` | constant |
 | `identity.external.displayName` | `actor.state.player_name` | frame (absent while no actor exists) |
-| `egress` | `{ destination: 'api-gateway', connector: 'api', type: 'event' }`, overridable with `SC_LINK_EGRESS_*` | Default sends any reply back to sc-link's own connection. A routing rule can replace egress (for example to Discord). |
+| `egress` | `{ destination: SC_LINK_EGRESS_DESTINATION ?? 'api-gateway', connector: 'api', type: 'event' }` | The gateway delivers `api` egress to the connection whose id equals `identity.external.id`. sc-link's connection id is the token owner's uid, so a reply reaches sc-link only if `SC_LINK_PLAYER_ID` equals that uid. v1 ignores replies anyway (§5.3); routing rules that answer should set their own egress (for example Discord). |
 | `externalEvent.id` | same as `correlationId` | |
 | `externalEvent.source` | `'star-citizen.telemetry'` | constant |
 | `externalEvent.kind` | per §4.1 | |
@@ -129,9 +139,9 @@ Note: the gateway describes `event.inject.v2` as a dev-tools feature. Using it f
 
 ### 4.4 Mode (b): plain frame (fallback)
 
-Frame sent: `{ type: <external.sc.* type>, payload: { ...normalized context, kind, externalEvent: {...} }, metadata: { id: <correlationId>, timestamp } }`.
+Frame sent: `{ type: <external.sc.* type>, payload: { ...normalized context, kind, playerId: SC_LINK_PLAYER_ID, externalEvent: {...} }, metadata: { id: <correlationId>, timestamp } }`.
 
-The gateway builds the envelope: `correlationId` = `metadata.id` (dedupe still works), `ingress.source` = `'api-gateway'`, `identity.external` = `{ id: <connection userId>, platform: 'api-gateway' }`, `egress.type` = `'chat'` back to the connection, `payload` = our payload. The player identity and the raw section survive only inside `payload`. No BitBrat change and no special permission needed.
+The gateway builds the envelope: `correlationId` = `metadata.id` (dedupe still works), `ingress.source` = `'api-gateway'`, `identity.external` = `{ id: <connection userId>, platform: 'api-gateway' }`, `egress.type` = `'chat'` back to the connection, `payload` = our payload. The player id (`payload.playerId`) and the raw section survive only inside `payload`. No BitBrat change and no special permission needed.
 
 ### 4.5 Normalized context
 
@@ -150,7 +160,7 @@ Built from the frame that carried the event. A field is omitted when its sub-fra
 | `contract.title`, `contract.objective` | last known `ActorContract.details` (§5.2) |
 | `frame.sequence`, `frame.gameTime` | `header.sequence`, `header.game_time_unix_ms` |
 
-Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTION_STATE_ON_FOOT` or `1`). Proto JSON uses `@grpc/proto-loader` options `{ enums: String, longs: String, defaults: false, oneofs: true }`; `int64` values become strings.
+Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTION_STATE_ON_FOOT` or `1`). Proto decoding uses `@grpc/proto-loader` options `{ enums: String, longs: String, defaults: false, oneofs: true, includeDirs: ['proto'] }`; `int64` values become strings. With `defaults: false` an unset proto3 scalar is absent (for example `armistice_zone: false` is not sent), so the context builder applies proto3 defaults for booleans it reports (`location.armistice`), and omits everything else that is absent. `rawPayload.frame` stays exactly as decoded.
 
 ### 4.6 Example (mode a)
 
@@ -164,7 +174,7 @@ Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTI
   "identity": { "external": { "id": "player-1", "platform": "star-citizen", "displayName": "PlayerHandle" } },
   "egress": { "destination": "api-gateway", "connector": "api", "type": "event" },
   "payload": {
-    "kind": "actor.dead",
+    "kind": "actor_dead",
     "player": { "name": "PlayerHandle" },
     "game": { "state": "IN_GAME", "mode": "SC_Default" },
     "location": { "path": ["Stanton", "Hurston", "Lorville"], "ids": ["…"], "armistice": false },
@@ -172,7 +182,7 @@ Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTI
     "frame": { "sequence": "918273", "gameTime": "2026-12-29T20:14:03.050Z" }
   },
   "externalEvent": {
-    "id": "5b0c7d1e-…", "source": "star-citizen.telemetry", "kind": "actor.dead",
+    "id": "5b0c7d1e-…", "source": "star-citizen.telemetry", "kind": "actor_dead",
     "version": "sc.game.telemetry.v1@sc-5.0.5", "createdAt": "2026-12-29T20:14:03.050Z",
     "metadata": { "…": "same as payload" },
     "rawPayload": { "event": { "type": "GAME_EVENT_TYPE_ACTOR_DEAD" }, "frame": { "header": {}, "game": {}, "actor": {} } }
@@ -190,7 +200,9 @@ Layout follows AGENTS.md §6.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| Config | `src/config/` | Load env vars and the whitelist file, validate with Zod at startup, fail fast with a clear message. Secrets are kept out of every log line and error. |
+| Config | `src/config/` | Load env vars and the whitelist file, validate with Zod at startup, fail fast with a clear message naming every bad variable (exit code 1). Warn when `SC_TELEMETRY_ENDPOINT` is not loopback. Secrets are kept out of every log line and error. |
+| Logging | `src/logging/` | pino logger with secret redaction and the status line (§5.4). |
+| Test support | `src/testing/` | Mock telemetry server, mock gateway, fixture frames (§7.2). Never imported by production code. |
 | Telemetry client | `src/telemetry/` | `@grpc/grpc-js` + `@grpc/proto-loader` loading `proto/sc/game/telemetry/v1/api.proto` at runtime. Opens `TelemetryStream` with the passphrase metadata, emits frames, owns reconnect (§5.1). |
 | Frame context | `src/telemetry/frame-context.ts` | Keeps last-known sparse values (contract details by revision) and detects stalls and resends by `header.sequence`. |
 | Filter | `src/filter/whitelist.ts` | Skips frames without `events`, then keeps only events whose type is mapped and whitelisted. |
@@ -204,50 +216,61 @@ Layout follows AGENTS.md §6.
 | State | Entered when | Behavior |
 |---|---|---|
 | `connecting` | start, or after a wait | Open the stream. |
-| `game_absent` | connection refused / `UNAVAILABLE` without a server reply | Back off 1 s → 30 s (×2, jitter). Log once per state change, not per attempt. |
-| `no_passphrase` | `UNAVAILABLE` from the server | Retry every 10 s. |
+| `waiting_for_game` | `UNAVAILABLE` (game not running, telemetry off, or no passphrase set in game; grpc-js reports these the same way) | Back off 1 s → 30 s (×2, ±20% jitter). Log once per state change with a hint covering all three causes, not per attempt. |
 | `auth_failed` | `UNAUTHENTICATED` | Retry every 30 s with the same configured passphrase, and log a clear "check SC_TELEMETRY_PASSPHRASE" error once. Never a tight loop (that triggers `RESOURCE_EXHAUSTED`). |
 | `throttled` | `RESOURCE_EXHAUSTED` | Wait at least 2 s, then `connecting`. |
 | `streaming` | first frame received | Reset backoff. |
-| `stalled` | no frame for 5 s while `streaming` | Cancel and reconnect. |
+| `stalled` | no frame for `SC_TELEMETRY_STALL_MS` (default 5000) while `streaming` | Cancel and reconnect. |
 
-A new `linkSessionId` is made on each successful connect.
+Any other gRPC status is treated like `waiting_for_game` and logged with its code. A new `linkSessionId` is made on each successful connect. `UNAUTHENTICATED` in the middle of a stream (the player regenerated the passphrase) enters `auth_failed` the same way.
 
 ### 5.2 Frame handling
 
 - At 20 frames/s the hot path is: decode, check `events`, update the sparse-value cache, return. No logging per frame.
-- A frame whose `sequence` is not greater than the last one seen in this session is a resend: its events are mapped with the same ids (dedupe happens in BitBrat).
+- A frame whose `sequence` is not greater than the last one seen in this session is a resend: sc-link drops its events locally and counts them. The deterministic `correlationId` is a second line of defence for anything that slips through (for example sc-link's own buffer replay).
+- Mapping runs inside a per-event try/catch: a malformed frame or a mapper bug logs one `error` with the sequence number and drops that event, never the process.
 
 ### 5.3 Gateway relay
 
 | Concern | Design |
 |---|---|
-| Connect | `new WebSocket(url, { headers: { Authorization: 'Bearer …' } })`. Optional `?userId=sc-link:<name>` for a readable connection id. Ready on the `connection.ready` frame; its `permissions` are checked for `event:inject` in mode (a), with a clear error if missing. |
+| Connect | `new WebSocket(url, { headers: { Authorization: 'Bearer …' } })`. No `?userId=` parameter: the gateway honours it only for `brat-chat:` and `brat-dev-mcp:` prefixes, so the connection id is the token owner's uid. Ready on the `connection.ready` frame; in mode (a) its `permissions` must include `event:inject`, otherwise sc-link logs one clear error and exits with code 1 (a misconfiguration that retrying can't fix). |
 | Liveness | Send `{type:'heartbeat'}` every 30 s (the gateway ignores it) and use WS ping/pong to detect a dead socket. |
 | Reconnect | Backoff 1 s → 30 s with jitter. A 401 on upgrade logs a token error and retries every 60 s. |
-| Buffer | Bounded in-memory queue (default 500 events) while disconnected. When full, drop the oldest and count drops. Nothing is written to disk. |
+| Buffer | One bounded in-memory FIFO (default 500 events) feeds the socket. It fills while disconnected or while pacing holds events back. When full, drop the oldest and count drops. Nothing is written to disk. |
 | Pacing | Token bucket, default 10 events/s, because the gateway has no rate limit. Native events are rare, so this only matters in a burst. |
 | Acknowledgement | The gateway sends no success ack. A `chat.error` frame with our `metadata.id` marks that event failed: log it with the id, do not retry (a malformed or forbidden event will fail again). |
+| Delivery guarantee | **At most once across a socket drop.** `ws.send` confirms only the local write; an event written just before the socket dies can be lost, and the gateway gives no ack to resend on. Acceptable for the POC; an ack-based protocol would need a BitBrat change. Events never sent (still in the FIFO) survive reconnects. |
 | Inbound frames | Any other frame (for example a reply routed back to the connection) is logged at `debug` and ignored in v1. |
 | Transport security | `wss://` recommended. `ws://` is allowed for a LAN POC; sc-link logs a warning when the token is sent over `ws://` to a host that is not loopback. |
 
-### 5.4 Configuration
+### 5.4 Observability
+
+| Signal | Design |
+|---|---|
+| Logs | pino JSON lines to stdout. `info`: state changes (telemetry and gateway), each relayed event (type, `correlationId`), startup summary with secrets redacted. `debug`: dropped events with the reason, inbound gateway frames. `error`: failures with context. Never per frame at `info`. |
+| Status line | Every 60 s at `info`: telemetry state, gateway state, counters since start (frames, events seen, relayed, dropped by whitelist, dropped as resend, dropped by buffer, gateway errors). |
+| Redaction | The logger is configured with redaction paths for the passphrase and the token, and config objects are logged only through a redacting serializer. |
+
+### 5.5 Configuration
 
 | Variable | Default | Notes |
 |---|---|---|
 | `SC_TELEMETRY_ENDPOINT` | `127.0.0.1:2942` | |
 | `SC_TELEMETRY_PASSPHRASE` | required | secret |
+| `SC_TELEMETRY_STALL_MS` | `5000` | reconnect after this long without a frame |
 | `BITBRAT_GATEWAY_URL` | required | `ws(s)://host:port/ws/v1` |
 | `BITBRAT_API_TOKEN` | required | secret; needs `event:inject` in mode (a) |
 | `SC_LINK_GATEWAY_MODE` | `inject` | `inject` (a) or `frame` (b) |
 | `SC_LINK_WHITELIST` | `./config/whitelist.yaml` | list of `external.sc.*` types |
 | `SC_LINK_PLAYER_ID` | required | `identity.external.id`, e.g. `player-1` |
-| `SC_LINK_CHANNEL`, `SC_LINK_EGRESS_*` | unset | optional routing hints |
+| `SC_LINK_CHANNEL` | unset | optional `ingress.channel` |
+| `SC_LINK_EGRESS_DESTINATION` | `api-gateway` | `egress.destination` |
 | `SC_LINK_RAW_DROP` | unset | comma list of frame paths to drop from `rawPayload`, e.g. `actor.state.uec_balance` |
 | `SC_LINK_MAX_EVENTS_PER_SEC`, `SC_LINK_BUFFER_SIZE` | `10`, `500` | |
 | `LOG_LEVEL` | `info` | |
 
-A `.env` file is read if present (it is git-ignored). architecture.yaml `configuration.env` holds this list.
+A `.env` file is read if present (it is git-ignored). Numbers and enums are validated (positive integers, `inject`/`frame`, `ws://` or `wss://` URL ending in `/ws/v1`). architecture.yaml `configuration.env` holds this list.
 
 ---
 
@@ -263,15 +286,44 @@ A `.env` file is read if present (it is git-ignored). architecture.yaml `configu
 
 ## 7. Testing strategy
 
-| Level | What | How |
-|---|---|---|
-| Unit | Mapper (every type, absent sub-frames, enum names, int64 strings, drop list, deterministic ids), whitelist, config validation, backoff schedule, state machine | Jest, pure functions, fixture frames as JSON |
-| Component | Telemetry client against a **mock `GameTelemetryService`** (grpc-js server in the test, loading the same protos) that streams fixture frames and returns `UNAUTHENTICATED` / `RESOURCE_EXHAUSTED` / `UNAVAILABLE` on demand | Jest, real gRPC on an ephemeral loopback port |
-| Component | Relay against a mock `ws` server that sends `connection.ready`, `chat.error`, closes sockets, rejects with 401 | Jest |
-| End to end (local) | `npm run dev:mock`: mock telemetry server + sc-link + mock gateway, asserting the published envelopes | script used by `validate_deliverable.sh` |
-| Manual | Against the game and a local BitBrat stack | checklist in the README |
+### 7.1 Levels
 
-Fixture frames are hand-written JSON that follows the vendored schema. No real game captures are committed.
+| Level | Scope | Tooling | Runs in |
+|---|---|---|---|
+| Unit | Pure logic: config schema, whitelist, type map, context builder, mapper, frame builders, backoff, token bucket, FIFO, state machine transitions | Jest, Jest fake timers | every `npm test` |
+| Component | Telemetry client against a **mock `GameTelemetryService`**; relay against a **mock api-gateway** | Real grpc-js and `ws` servers on ephemeral loopback ports (`port: 0`), in-process | every `npm test` |
+| End to end (mocked) | Whole process: mock telemetry → sc-link (`src/index.ts`) → mock gateway, asserting received envelopes | `npm run dev:mock`, also run by `validate_deliverable.sh` | validation, CI |
+| Manual POC | Game + local BitBrat stack | Checklist in the README (sprint 6) | once per release candidate |
+
+### 7.2 Test doubles
+
+| Double | Lives in | Must support |
+|---|---|---|
+| Mock telemetry server | `src/testing/mock-telemetry-server.ts` | Loads the vendored protos; streams a scripted list of frames at a set interval; checks the `authorization` metadata; can fail with `UNAUTHENTICATED`, `RESOURCE_EXHAUSTED`, `UNAVAILABLE` on connect or mid-stream; can go silent (stall) or repeat a `sequence` (resend). |
+| Mock gateway | `src/testing/mock-gateway.ts` | Rejects upgrades without the expected bearer token with 401; sends `connection.ready` with configurable `permissions`; records every frame received; can reply with `chat.error` for a given `metadata.id`; can drop the socket on command. Mirrors BitBrat `api-gateway.ts` at `ee2c386`. |
+| Fixture frames | `src/testing/fixtures/frames/*.json` | Hand-written proto-JSON. A unit test **encodes and decodes every fixture through the vendored protos** so fixtures can't drift from the schema. No real game captures are committed. |
+
+`src/testing/` is test support code. It is compiled (so `dev:mock` can run it) but never imported from production modules; a lint rule enforces this.
+
+### 7.3 Required test cases (invariants)
+
+| Invariant (architecture.yaml) | Test |
+|---|---|
+| Never relay a non-whitelisted type | Table test over all six types × whitelisted/not, plus `UNSPECIFIED` and an unknown enum number: only whitelisted mapped types produce output. End to end: the mock gateway receives no other type. |
+| Never log secrets | Capture logger output during startup, every telemetry error path and every gateway error path; assert neither the passphrase nor the token appears. Same for thrown error messages. |
+| Telemetry stays local | Config test: default endpoint is loopback; a non-loopback endpoint logs a warning. |
+| A dropped connection never crashes the process | Component tests drop each connection repeatedly; the process stays up and reconnects with the specified waits (fake timers). |
+| Unique `metadata.id` per event | Same inputs → same id; any change in session, sequence or index → different id; ids are valid UUIDs. |
+
+### 7.4 Conventions
+
+- Tests sit beside code (`*.test.ts`) or in `__tests__/`; component tests are named `*.component.test.ts` so they can be run alone.
+- No real network beyond loopback; no test depends on the game or BitBrat.
+- Time-based behaviour (backoff, stall, heartbeat, pacing, status line) uses Jest fake timers, never real sleeps over 100 ms.
+- Coverage thresholds in `jest.config`: 85% lines overall, 90% for `src/filter/`. `src/testing/` is excluded.
+- CI: a GitHub Actions workflow runs `validate_deliverable.sh` on every push and pull request (Node 22).
+- A schema snapshot test pins the InternalEventV2 shape sc-link emits (§4.6); a change to it must be deliberate.
+- When BitBrat moves past `ee2c386`, check `src/types/events.ts` and the gateway ingress code for changes at the start of the next sprint and record the result in that sprint's request log.
 
 ---
 
@@ -284,8 +336,9 @@ Fixture frames are hand-written JSON that follows the vendored schema. No real g
 | `open_decisions.D3` | Naming resolved by A2. Routing rules remain a BitBrat-side task (§6). |
 | `components.gateway-relay.frame_shape` | Replace with the InternalEventV2 mapping and the two modes (A1). |
 | `components.event-mapper` | New component for §4. |
-| `configuration.env` | Replace with §5.4. |
+| `configuration.env` | Replace with §5.5. |
 | `references` | Add SDK version `sc-5.0.5` and the SDK repository. |
+| `configuration.env` (REQ-006) | Add `SC_TELEMETRY_STALL_MS`; `SC_LINK_PLAYER_ID` required (REQ-005). |
 
 ---
 
@@ -313,3 +366,6 @@ Fixture frames are hand-written JSON that follows the vendored schema. No real g
 | `event.inject.v2` is meant for dev tools | Permission may be tightened later | Mode (b) fallback behind a flag |
 | Six native events are thin | Limited value in a demo | Rich context per event (§4.5); derived events as the v2 plan |
 | Token sent over `ws://` on a LAN | Token exposure on the local network | Warning, `wss://` recommended |
+| Events lost on a socket drop | A death during a reconnect may not reach BitBrat | Documented at-most-once (§5.3); status counters make drops visible |
+| BitBrat contract drift | sc-link's local InternalEventV2 copy goes stale | Pinned commit, snapshot test, check at each sprint start (§7.4) |
+| sc-link's own licence not chosen | Can't publish the repo or binaries cleanly | Human to choose before any public release; must keep the tool free (Developer Terms §2) |

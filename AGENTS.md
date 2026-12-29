@@ -681,7 +681,9 @@ src/
   filter/        # Event whitelist and mapping
   relay/         # BitBrat api-gateway client
   config/        # Configuration loading and validation
+  logging/       # Logger, secret redaction, status line
   types/         # Shared types
+  testing/       # Test support: mock telemetry server, mock gateway, fixtures (never imported by production code)
 ```
 
 ---

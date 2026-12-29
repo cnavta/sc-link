@@ -91,6 +91,7 @@ configuration:
   env:
     - SC_TELEMETRY_ENDPOINT        # default 127.0.0.1:2942
     - SC_TELEMETRY_PASSPHRASE      # secret, required
+    - SC_TELEMETRY_STALL_MS        # default 5000, reconnect after this long without a frame
     - BITBRAT_GATEWAY_URL          # required, ws(s)://<host>/ws/v1
     - BITBRAT_API_TOKEN            # secret, required; needs event:inject in inject mode
     - SC_LINK_GATEWAY_MODE         # inject (default) | frame
