@@ -65,7 +65,7 @@ All four were accepted as recommended by the human on 2026-12-29 (REQ-003).
 | Events | `EventsFrame.events[]` of `GameEvent { GameEventType type }`. Six types: `ACTOR_SPAWN`, `ACTOR_DEAD`, `ACTOR_ENTER_SEAT`, `ACTOR_LEAVE_SEAT`, `ACTOR_RESPAWN`, `ACTOR_DOWNED`. **Type only, no other fields.** | Everything useful about an event (who, where, which ship) comes from the surrounding frame. |
 | Rarely sent data | `ActorContract.details` is sent only when `ActorContract.revision` changes. | sc-link keeps the last value of sparse fields (§5.2). |
 | Compatibility | Schemas can change with each game patch. Additive changes stay in `v1`. | Vendor the protos, record the SDK version in every event, load protos at runtime (no codegen) so a patch is a file drop. |
-| Licence | The SDK (protos included) is under the Star Citizen Developer Terms: free, non-commercial, include the licence and notices with every copy, identify changes. | Vendor `proto/` with `LICENSE` and `NOTICE`, unmodified. sc-link stays free and is named as an unofficial tool. |
+| Licence | The SDK (protos included) is under the Star Citizen Developer Terms: free, non-commercial, include the licence and notices with every copy, identify changes. | Vendor `proto/` with `LICENSE` and `NOTICE`, unmodified. sc-link's own code is MIT (REQ-007); it stays free and is named as an unofficial tool. |
 
 ---
 
@@ -368,4 +368,4 @@ A `.env` file is read if present (it is git-ignored). Numbers and enums are vali
 | Token sent over `ws://` on a LAN | Token exposure on the local network | Warning, `wss://` recommended |
 | Events lost on a socket drop | A death during a reconnect may not reach BitBrat | Documented at-most-once (§5.3); status counters make drops visible |
 | BitBrat contract drift | sc-link's local InternalEventV2 copy goes stale | Pinned commit, snapshot test, check at each sprint start (§7.4) |
-| sc-link's own licence not chosen | Can't publish the repo or binaries cleanly | Human to choose before any public release; must keep the tool free (Developer Terms §2) |
+| Licence mix | MIT code next to SDK files under the Developer Terms | sc-link is MIT (human decision, REQ-007); `proto/` keeps the SDK licence and notices beside it; the README says which applies where and that the tool must stay free (Developer Terms §2) |

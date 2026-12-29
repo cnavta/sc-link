@@ -11,6 +11,9 @@ project:
     discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
   owners:
     - cnavta
+  license: >-
+    MIT (LICENSE). Vendored Star Citizen SDK files under proto/ keep the Star Citizen Developer Terms, which
+    also require the tool to stay free and non-commercial.
 llm_guidance:
   intent: >
     Give coding agents the architectural context, invariants and open decisions for sc-link. This file is the

@@ -18,3 +18,9 @@ Planning. No application code yet; work proceeds in sprints.
 | `AGENTS.md` | Human–LLM sprint protocol |
 | `CLAUDE.md` | Orientation for Claude Code |
 | `planning/` | Sprint artifacts |
+
+## License
+
+sc-link is released under the [MIT License](LICENSE). The Star Citizen SDK files vendored under `proto/` are not
+covered by it: they stay under the Star Citizen Developer Terms, whose licence and notices ship beside them.
+sc-link is an independent, unofficial tool, not endorsed or supported by RSI or Cloud Imperium Games.

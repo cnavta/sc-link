@@ -59,7 +59,7 @@ BitBrat patch (any time) ─────► S6
 | **Tests** | Config: each required variable missing (one error lists all of them), each invalid value (bad URL scheme, path not `/ws/v1`, non-integer numbers, unknown mode), defaults applied, non-loopback warning. Whitelist: valid file, unknown type rejected, empty list allowed with a warning, missing file error. Logger: neither secret appears in output for a config dump or an error that contains them (§7.3). Protos: SHA-256 of each vendored file matches the SDK release; both files load with proto-loader. Entry: SIGTERM and SIGINT exit 0. |
 | **Acceptance** | `npm ci && npm run build && npm run lint && npm test` pass locally and in CI. Missing required env vars produce one clear error naming each missing variable and exit code 1. All tests in the Tests row exist and pass. |
 | **Validation** | `validate_deliverable.sh`: install, build, lint, test with coverage, start with a test `.env` and send SIGTERM, expect exit 0. There is no runtime health endpoint; the start-and-stop check is the health check until sprint 6 adds `dev:mock`. |
-| **Risks / questions** | sc-link's own licence is not chosen (technical-architecture §10); ask the human at sprint start. Must keep the tool free (Developer Terms §2). |
+| **Risks / questions** | None open. sc-link is MIT (`LICENSE`, REQ-007): set `"license": "MIT"` in `package.json`, and keep the SDK licence files inside `proto/` so the two licences stay separate. |
 
 ---
 

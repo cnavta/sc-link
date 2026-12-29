@@ -111,3 +111,11 @@
   `dev:mock` scenario specified; manual POC checklist specified.
 - **architecture.yaml:** added `SC_TELEMETRY_STALL_MS`.
 - **Backlog:** BL-003 created and done.
+
+## REQ-007 — 2026-12-29T18:43:44Z — Project licence
+
+- **Human intent (Chris):** "Use the MIT license" (answers the licence question from REQ-006).
+- **Changes:** added `LICENSE` (MIT, copyright 2026 cnavta, the repo owner in architecture.yaml); README licence
+  section noting that vendored SDK files under `proto/` stay under the Star Citizen Developer Terms;
+  architecture.yaml `project.license`; technical-architecture.md §3 licence row and §10 risk; implementation-plan
+  sprint 2 risks row.
