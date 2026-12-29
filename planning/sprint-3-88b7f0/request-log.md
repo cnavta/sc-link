@@ -85,3 +85,11 @@
 - **Work:** `src/telemetry/backoff.ts` (`backoffDelay`, `Backoff` with `next`/`reset`, injectable `random`,
   cap applied after jitter) and its tests.
 - **Validation:** typecheck, eslint pass; backoff.test.ts 9/9.
+
+## REQ-007 — 2026-12-29T22:44:00Z — BL-004 state table
+
+- **Work:** `src/telemetry/telemetry-state.ts`: states, inputs (`frame`, `status`, `silence`, `retry`, `stop`)
+  and a pure `transition()` returning a decision (open/close, wait kind, backoff reset, new session, re-arm).
+  Stall from `streaming` reconnects at once; the first-frame timeout from `connecting` (P-3) uses backoff, so
+  repeated silent connects back off. Inputs from a closed call are ignored.
+- **Validation:** typecheck, eslint pass; telemetry-state.test.ts 35/35.

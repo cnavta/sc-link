@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:14:08Z'
+  updated_at: '2026-12-29T22:14:51Z'
   status_values:
   - todo
   - in-progress
@@ -152,7 +152,7 @@ items:
 - id: BL-004
   title: Pure connection state-transition table (P-1)
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -167,8 +167,13 @@ items:
   - Table test covers every row of execution-plan section 4, including mid-stream UNAUTHENTICATED and an unknown numeric code
   - auth_failed wait is always >= 30000 ms and throttled wait >= 2000 ms, asserted over many random() values
   - Entering streaming resets backoff; unknown codes behave like waiting_for_game and report the code
-  evidence: []
-  updated_at: '2026-12-29T22:14:08Z'
+  evidence:
+  - src/telemetry/telemetry-state.ts (pure transition table, P-1)
+  - 'src/telemetry/telemetry-state.test.ts: 35 tests pass (every row, mid-stream UNAUTHENTICATED, OK/INTERNAL/UNKNOWN/DEADLINE_EXCEEDED/99,
+    P-3 first-frame timeout, stop from every state, only connecting->streaming resets backoff)'
+  - auth_failed (30 s) and throttled (2 s) waits are fixed constants, not drawn from random(), so the >= bounds hold for any
+    random value
+  updated_at: '2026-12-29T22:14:51Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -186,10 +191,15 @@ items:
     to: in-progress
     reason: BL-003 done; starting state table
     turn_id: REQ-006
+  - at: '2026-12-29T22:14:51Z'
+    from: in-progress
+    to: done
+    reason: Every row of the plan's state table covered
+    turn_id: REQ-007
 - id: BL-005
   title: 'Frame context: sequence tracking, resend detection, contract cache (P-4)'
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -205,7 +215,7 @@ items:
     frame count
   - Unit tests cover each rule with fixture frames, including sequences above 2^53
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:14:51Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -218,6 +228,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:14:51Z'
+    from: todo
+    to: in-progress
+    reason: BL-002 done; starting frame context
+    turn_id: REQ-007
 - id: BL-006
   title: Mock telemetry server with every technical-architecture 7.2 capability
   priority: P0
