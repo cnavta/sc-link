@@ -110,3 +110,12 @@
   generic `grpc.Client.makeServerStreamRequest` with the shared decoder (the typed constructor from
   `loadPackageDefinition` doesn't type its methods, and its default deserializer keeps the DEV-001 markers).
 - **Validation:** typecheck, eslint pass; self-test 14/14 with `--detectOpenHandles`, 3 repeated runs stable.
+
+## REQ-010 — 2026-12-29T23:20:00Z — BL-007 telemetry client
+
+- **Work:** `src/telemetry/telemetry-client.ts`. `TelemetryClient` (typed `state` / `frame` / `resend` events,
+  `start()` / `stop()`, call-id guard so callbacks from a closed call are ignored, one silence timer used as
+  stall and first-frame timeout, one retry timer) and `grpcStreamFactory` (one insecure `grpc.Client` per
+  attempt with `authorization: Bearer` metadata, closed together with its call, so grpc-js never retries on
+  its own). `fixedWaitScale` lets component tests shorten the 30 s / 2 s waits without patching time.
+- **Validation:** typecheck, eslint pass; telemetry-client.test.ts 26/26; all `src/telemetry` unit tests pass.

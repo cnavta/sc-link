@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:17:09Z'
+  updated_at: '2026-12-29T22:18:55Z'
   status_values:
   - todo
   - in-progress
@@ -290,7 +290,7 @@ items:
 - id: BL-007
   title: 'Telemetry client: metadata auth, typed events, linkSessionId, timers, clean stop'
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -311,8 +311,15 @@ items:
     is 0
   - Unit tests with a fake stream factory and Jest fake timers cover stall, first-frame timeout, every status path and stop()
     in every state
-  evidence: []
-  updated_at: '2026-12-29T22:17:09Z'
+  evidence:
+  - 'src/telemetry/telemetry-client.ts (TelemetryClient + grpcStreamFactory: insecure channel per attempt, authorization:
+    Bearer metadata, closed with its call)'
+  - 'src/telemetry/telemetry-client.test.ts: 26 tests pass (backoff 1..30 s and reset, auth_failed exactly 30 s at 3 random
+    values, mid-stream UNAUTHENTICATED, throttled 2 s, OK/INTERNAL/UNKNOWN/99, stall + re-arm, P-3 first-frame timeout with
+    backoff, new linkSessionId per connect, resend drop, contract carry-over, late callbacks ignored, stop() in 6 states leaves
+    0 timers)'
+  - linkSessionId uses node:crypto randomUUID (UUID v4), no new dependency
+  updated_at: '2026-12-29T22:18:55Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -330,10 +337,15 @@ items:
     to: in-progress
     reason: BL-001, BL-003, BL-004, BL-005 done; starting telemetry client
     turn_id: REQ-009
+  - at: '2026-12-29T22:18:55Z'
+    from: in-progress
+    to: done
+    reason: Client executes the state table; every status path, timer and stop() verified with a fake transport
+    turn_id: REQ-010
 - id: BL-008
   title: State-change logging, hints and status counters
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -347,7 +359,7 @@ items:
   - frames and droppedAsResend status counters are incremented by the client
   - 'Unit test with CaptureStream: a 200-frame run at LOG_LEVEL=info yields only state-change lines'
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:18:55Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -360,6 +372,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:18:55Z'
+    from: todo
+    to: in-progress
+    reason: BL-007 done; starting state logging and counters
+    turn_id: REQ-010
 - id: BL-009
   title: Component tests against the mock telemetry server
   priority: P0
