@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:25:05Z'
+  updated_at: '2026-12-29T20:26:10Z'
   status_values:
   - todo
   - in-progress
@@ -289,7 +289,7 @@ items:
 - id: BL-007
   title: Logger with secret redaction and status-line helper
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -304,8 +304,12 @@ items:
     7.3)'
   - Status-line helper formats telemetry state, gateway state and every counter in technical-architecture 5.4 (test); no timer
     wiring this sprint
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - src/logging/logger.ts, src/logging/redact.ts, src/logging/status-line.ts, src/testing/capture-stream.ts
+  - 'src/logging/logger.test.ts: 8 passing (config dump, error message+stack with both secrets, env/header/nested values,
+    level, JSON line shape, redactConfig, scrubber ordering, identity)'
+  - 'src/logging/status-line.test.ts: 2 passing'
+  updated_at: '2026-12-29T20:26:10Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -318,6 +322,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:25:52Z'
+    from: todo
+    to: in-progress
+    reason: BL-005 done
+    turn_id: REQ-008
+  - at: '2026-12-29T20:26:10Z'
+    from: in-progress
+    to: done
+    reason: Logger, redaction layers and status-line helper complete
+    turn_id: REQ-008
 - id: BL-008
   title: InternalEventV2 subset types
   priority: P1

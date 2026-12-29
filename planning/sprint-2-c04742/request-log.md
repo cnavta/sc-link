@@ -97,3 +97,12 @@
 - **Notes:** a test pins `SC_EVENT_TYPES` to `architecture.yaml` `event-filter.v1_whitelist`, so the code list and
   the canonical list can't drift. `events:` with no items counts as an empty list (warning), not an error.
 - **Validation:** 16 tests pass; lint ok.
+
+## REQ-008 — 2026-12-29T20:26:10Z — BL-007: logger and status line
+
+- **Files:** `src/logging/{logger,redact,status-line}.ts` with tests; `src/testing/capture-stream.ts` (first
+  test double: in-memory pino destination).
+- **Design:** three layers: a `config` serializer (always `redactConfig`), pino `redact` paths, and a
+  `hooks.streamWrite` scrubber that removes both secret values (raw and JSON-escaped) from every serialized
+  line, which is what covers error messages and stacks.
+- **Validation:** 10 tests pass; lint ok.
