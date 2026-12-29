@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:29:48Z'
+  updated_at: '2026-12-29T20:31:02Z'
   status_values:
   - todo
   - in-progress
@@ -465,7 +465,7 @@ items:
 - id: BL-011
   title: Validation script
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -479,8 +479,12 @@ items:
     exit 0, run with required vars unset expecting exit 1 and every missing name, secret scan (P-2)'
   - planning/sprint-2-c04742/validate_deliverable.sh checks sprint artifacts and YAML, then calls scripts/validate.sh
   - validate_deliverable.sh passes locally; output recorded in verification-report.md
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - 'scripts/validate.sh: full local pass 2026-12-29T20:31:02Z (install, build, typecheck, lint, 91 tests with coverage 97.22%
+    lines, start/SIGTERM exit 0 with no secret in output, unset config exit 1 naming all four variables, secret scan clean)'
+  - 'planning/sprint-2-c04742/validate_deliverable.sh: artifact + YAML + backlog-evidence checks, then scripts/validate.sh;
+    its full run (needs the BL-014 artifacts) is recorded in verification-report.md'
+  updated_at: '2026-12-29T20:31:02Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -493,6 +497,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:30:16Z'
+    from: todo
+    to: in-progress
+    reason: BL-002, BL-003, BL-004, BL-009 done
+    turn_id: REQ-012
+  - at: '2026-12-29T20:31:02Z'
+    from: in-progress
+    to: done
+    reason: scripts/validate.sh passes end to end; sprint wrapper written
+    turn_id: REQ-012
 - id: BL-012
   title: GitHub Actions CI workflow
   priority: P1

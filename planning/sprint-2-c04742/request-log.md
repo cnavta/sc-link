@@ -135,3 +135,14 @@
 - **Note:** the test also pins the Zod schema's variable list to `architecture.yaml` `configuration.env`, so a new
   variable must land in all three places.
 - **Validation:** 91 tests pass; lint ok.
+
+## REQ-012 — 2026-12-29T20:31:02Z — BL-011: validation script
+
+- **Files:** `scripts/validate.sh` (durable, P-2), `planning/sprint-2-c04742/validate_deliverable.sh`.
+- **Steps:** `npm ci` → build → typecheck → lint → `jest --coverage --ci` → start `dist/index.js` from a temp dir
+  with a generated `.env` (random test secrets) and `env -i`, wait for `sc-link started`, SIGTERM, expect exit 0
+  and no test secret in output → run in an empty dir, expect exit 1 naming the four required variables →
+  `git grep` secret scan.
+- **Also:** silenced ts-jest advisory TS151002 (it wants `isolatedModules`, which disables type-checking; see
+  REQ-009) and re-proved that a deliberate type error still fails.
+- **Validation:** `bash scripts/validate.sh` passed locally (2026-12-29T20:31:02Z).

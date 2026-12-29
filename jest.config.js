@@ -3,7 +3,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const tsJest = ['ts-jest', { tsconfig: 'tsconfig.json' }];
+// ts-jest type-checks every test (isolatedModules is deliberately off: with it on, ts-jest only transpiles and
+// type tests pass vacuously, see sprint-2-c04742 REQ-009). TS151002 is ts-jest's advisory that it prefers
+// isolatedModules with module "nodenext"; type-checking works without it, so the advisory is silenced.
+const tsJest = ['ts-jest', { tsconfig: 'tsconfig.json', diagnostics: { ignoreCodes: [151002] } }];
 const common = {
   testEnvironment: 'node',
   roots: ['<rootDir>/src'],
