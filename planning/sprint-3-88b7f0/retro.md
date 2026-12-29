@@ -2,7 +2,7 @@
 
 ## Outcome Summary
 
-Sprint 3 added a telemetry client that connects to the game's `TelemetryStream`, survives every documented failure with the specified waits, detects resends and stalls, and keeps contract details by revision. `npm start` now runs it. 142 new tests (233 total, 98% line coverage), a mock telemetry server, 13 fixture frames and a memory soak; CI green. Planned and approved in one turn (REQ-003); BL-001 to BL-014 done in order with one commit each; the optional game check (BL-015) waits for Chris.
+Sprint 3 added a telemetry client that connects to the game's `TelemetryStream`, survives every documented failure with the specified waits, detects resends and stalls, and keeps contract details by revision. `npm start` now runs it. 142 new tests (233 total, 98% line coverage), a mock telemetry server, 13 fixture frames and a memory soak; CI green. Planned and approved in one turn (REQ-003); BL-001 to BL-014 done in order with one commit each; the optional game check (BL-015) waits for Chris. A follow-up (BL-017, REQ-020) moved the toolchain and CI to Node 24.
 
 ## Observations
 
@@ -62,6 +62,12 @@ Sprint 3 added a telemetry client that connects to the game's `TelemetryStream`,
 - **Suggested owner:** llm (sprint 5)
 - **Priority:** P2
 - **Related evidence:** `src/telemetry/telemetry-state.ts`, `src/telemetry/backoff.ts`.
+
+### FOLLOW-004 — Decide npm 11 install-script policy
+- **Rationale:** npm 11 (Node 24) skips and warns about protobufjs and @parcel/watcher install scripts; neither is needed, but every install warns.
+- **Suggested owner:** human
+- **Priority:** P3
+- **Related evidence:** request-log REQ-020.
 
 ### FOLLOW-003 — Sprint 4 uses camelCase field paths
 - **Rationale:** P-5; technical-architecture §4.5 and its example still show snake_case paths.

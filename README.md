@@ -35,7 +35,7 @@ retry.
 
 ## Development
 
-Requires Node 22 (`.nvmrc`).
+Requires Node 24, the current LTS (`.nvmrc`).
 
 ```bash
 npm ci                    # install pinned dependencies

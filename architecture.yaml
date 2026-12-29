@@ -43,7 +43,7 @@ llm_guidance:
     v1_technical_architecture: planning/sprint-1-c8ce67/technical-architecture.md
 runtime:
   language: TypeScript (strict)
-  node: '>=22'
+  node: '>=24'  # current LTS; moved from 22 in sprint-3-88b7f0 (REQ-020)
   test_framework: jest
   deployment: Runs as a local process on the player's machine (no cloud deployment).
   toolchain:

@@ -1,6 +1,6 @@
 # Verification Report — sprint-3-88b7f0 (Telemetry client)
 
-**Result**: BL-001 to BL-014 are `done` with evidence; BL-016 is this handoff. BL-015 (optional manual check with the running game) is `todo`: it needs Chris at the game and, per the plan, never blocks completion; Chris decides to run or defer it. All seven sprint acceptance criteria (execution-plan section 7) are met. One deviation (DEV-001), recorded in `architecture.yaml`.
+**Result**: BL-001 to BL-014 and BL-017 (Node 24 follow-up, REQ-020) are `done` with evidence; BL-016 is this handoff. BL-015 (optional manual check with the running game) is `todo`: it needs Chris at the game and, per the plan, never blocks completion; Chris decides to run or defer it. All seven sprint acceptance criteria (execution-plan section 7) are met. One deviation (DEV-001), recorded in `architecture.yaml`.
 
 ## 1. Sprint acceptance
 
@@ -33,6 +33,7 @@
 | BL-013 Validation, CI | done | validate.sh pass; CI success |
 | BL-014 Docs | done | `architecture.yaml` parses; config tests 58 |
 | BL-015 Manual game check | **todo** | not run; needs Chris at the game (optional, P3) |
+| BL-017 Node 24 (follow-up) | done | validate.sh under Node v24.24.0; CI on the PR head runs Node 24 from `.nvmrc` |
 | BL-016 Handoff | done | this report, retro, key-learnings, publication.yaml, sprint index |
 
 No item is `blocked`, `deferred` or `cancelled`. BL-015 stays `todo` until Chris runs it or directs deferral.
@@ -61,6 +62,7 @@ No item is `blocked`, `deferred` or `cancelled`. BL-015 stays `todo` until Chris
 |---|---|---|
 | DEV-001 | `oneofs: true` makes protobufjs add `_field` markers for proto3 `optional` fields; the decoder strips them. §4.5 options unchanged | recorded in `architecture.yaml` `decoding` |
 | P-1 to P-7 | approved REQ-003; P-1, P-3, P-4, P-5, P-6 recorded in `architecture.yaml` | applied |
+| Node 24 | follow-up REQ-020; npm 11 skips two unneeded dependency install scripts (protobufjs postinstall warning, @parcel/watcher) and warns | recorded in request-log |
 | Push cadence | commits pushed during the sprint (environment requirement, as in sprints 1 and 2) | recorded in `publication.yaml` |
 
 ## 6. Partial or deferred

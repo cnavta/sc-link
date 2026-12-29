@@ -199,3 +199,23 @@
   (GitHub refuses a review request from the PR's own author, since the PR is opened with Chris's account); not
   material.
 - **State change:** `publication.yaml` pr.status `created`; manifest links.pr set; sprint index regenerated.
+
+## REQ-020 — 2026-12-29T22:59:02Z — Follow-up: move to Node 24
+
+- **Human intent (Chris, via the project chat):** "Fold it into sprint 3", in reply to the proposal to move from
+  Node 22 to Node 24 (current LTS; Node 22 leaves maintenance in April 2027).
+- **LLM interpretation:** AGENTS.md 2.5.2 follow-up: append BL-017 (approved by the request), reopen the sprint
+  from `ready-for-handoff` to `in-progress`, do it on the same branch and PR #5.
+- **Discovery (does anything depend on 22?):** references only in `.nvmrc`, `package.json` engines,
+  `architecture.yaml` `runtime.node`, README, and `@types/node` 22.20.8. CI reads `.nvmrc`. No code uses a
+  Node-22-only API. Engines of every pinned dependency allow 24: jest `>=24.0.0`, eslint `>=24`, ts-jest
+  `>=20`, typescript-eslint `>=21.1.0`, grpc-js `>=12.10`, proto-loader, ws, dotenv, yaml, typescript; pino,
+  uuid, zod declare none. Sprint 1 and 2 records that say "Node 22" are history and stay as written.
+- **npm 11 (bundled with Node 24) finding:** `npm ci` now skips dependency install scripts that `allowScripts`
+  doesn't cover and warns. Two exist: protobufjs `postinstall` (only prints a version-scheme warning) and
+  `@parcel/watcher` (optional native watcher for `jest --watch`, not used by validation). Neither is needed;
+  left at npm's default (skipped). Possible follow-up: record an explicit deny to silence the warning.
+- **Work:** `.nvmrc` 24; `engines.node` `>=24`; `architecture.yaml` `runtime.node` `>=24`; README; `@types/node`
+  pinned to 24.19.5 (lockfile: `@types/node` and `undici-types` only).
+- **Validation:** under Node v24.24.0 / npm 11.21.3, `bash scripts/validate.sh`: exit 0 (233/233 tests,
+  98.04% lines, 28 component tests no open handles, soak 1 200 frames +0.32 MB, runtime and config checks ok).

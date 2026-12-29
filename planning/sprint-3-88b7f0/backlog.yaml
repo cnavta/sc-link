@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:28:25Z'
+  updated_at: '2026-12-29T23:00:55Z'
   status_values:
   - todo
   - in-progress
@@ -721,3 +721,39 @@ items:
     to: done
     reason: Completion artifacts written; validate_deliverable.sh passes
     turn_id: REQ-018
+- id: BL-017
+  title: Move the toolchain and CI from Node 22 to Node 24 (current LTS)
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - .nvmrc is 24; package.json engines.node is >=24; architecture.yaml runtime.node is >=24; README says Node 24
+  - '@types/node pinned to the current 24.x release (exact), lockfile updated, nothing else changes'
+  - Every pinned dependency supports Node 24 (engines checked and recorded)
+  - CI (setup-node from .nvmrc) runs Node 24 and passes on the PR head
+  - scripts/validate.sh and validate_deliverable.sh pass locally under Node 24
+  evidence:
+  - .nvmrc 24; package.json engines >=24 and @types/node 24.19.5; architecture.yaml runtime.node >=24; README
+  - Engines of every pinned dependency allow Node 24 (request-log REQ-020)
+  - 'Node v24.24.0 / npm 11.21.3: bash scripts/validate.sh exit 0 (233/233 tests, 98.04% lines, no open handles, soak +0.32
+    MB)'
+  updated_at: '2026-12-29T23:00:55Z'
+  history:
+  - at: '2026-12-29T22:59:53Z'
+    from: null
+    to: todo
+    reason: 'Human follow-up: fold the Node 24 move into sprint 3 (approved by the request itself)'
+    turn_id: REQ-020
+  - at: '2026-12-29T22:59:53Z'
+    from: todo
+    to: in-progress
+    reason: Starting Node 24 move
+    turn_id: REQ-020
+  - at: '2026-12-29T23:00:55Z'
+    from: in-progress
+    to: done
+    reason: Node 24 toolchain validated locally; CI result recorded with the PR head
+    turn_id: REQ-020
