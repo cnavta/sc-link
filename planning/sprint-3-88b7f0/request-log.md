@@ -68,3 +68,14 @@
   the decoded frame, camelCase per P-5). `proto-files.test.ts` now uses the shared options and adds two tests.
 - **Validation:** typecheck, eslint, build pass; `proto-files.test.ts` 11/11.
 - **Commit:** `sprint(sprint-3-88b7f0): add shared telemetry proto loader` (with the REQ-003 approval records).
+
+## REQ-005 — 2026-12-29T22:30:00Z — BL-002 fixtures, DEV-001
+
+- **Work:** 13 hand-written fixtures in `src/testing/fixtures/frames/` (menu, on foot with contract, same revision
+  without details, new revision, seated in a vehicle, one per GameEventType, two events in one frame, sequence
+  above 2^53); `src/testing/fixtures.ts` (load, `withSequence`, `frameSequence`); round-trip test.
+- **DEV-001 (deviation, within §4.5):** with `oneofs: true`, protobufjs adds a marker such as
+  `_trackedContract: 'trackedContract'` for every set proto3 `optional` field (sc-5.0.5 has no real oneofs).
+  These would pollute frames and `rawPayload`, so `decodeFrame` strips them (`stripSyntheticOneofs`); the §4.5
+  options are unchanged. To be recorded in `architecture.yaml` with BL-014.
+- **Validation:** typecheck, eslint pass; fixtures.test.ts 18/18; proto-files.test.ts 13/13.

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import * as protoLoader from '@grpc/proto-loader';
-import { LOADER_OPTIONS, PROTO_DIR, loadTelemetryProto } from './proto-loader';
+import { LOADER_OPTIONS, PROTO_DIR, loadTelemetryProto, stripSyntheticOneofs } from './proto-loader';
 
 // The vendored SDK files must stay byte-identical to the SDK release recorded in proto/SOURCE.md, and the
 // protos must load with the proto-loader options from technical-architecture 4.5.
@@ -64,5 +64,20 @@ describe('vendored SDK files (proto/)', () => {
   it('uses the technical-architecture 4.5 loader options with camelCase field names (P-5)', () => {
     expect(LOADER_OPTIONS).toMatchObject({ enums: String, longs: String, defaults: false, oneofs: true });
     expect(LOADER_OPTIONS.keepCase).toBeUndefined();
+  });
+
+  it('removes the synthetic oneof markers of proto3 optional fields (DEV-001)', () => {
+    const proto = loadTelemetryProto();
+    const frame = {
+      header: { sequence: '1' },
+      actor: { state: { trackedContract: { revision: 2, details: { title: 'Delivery' } }, location: { hierarchy: [] } } },
+    };
+    const decoded = proto.decodeFrame(proto.encodeFrame(frame));
+    expect(JSON.stringify(decoded)).not.toMatch(/"_[a-zA-Z]+":/);
+    expect(decoded.actor?.state?.trackedContract).toEqual({ revision: 2, details: { title: 'Delivery' } });
+  });
+
+  it('stripSyntheticOneofs keeps ordinary underscore keys and arrays', () => {
+    expect(stripSyntheticOneofs({ _x: 'x', _y: 'other', list: [{ _z: 'z', a: 1 }] })).toEqual({ _y: 'other', list: [{ a: 1 }] });
   });
 });

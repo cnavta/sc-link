@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:12:02Z'
+  updated_at: '2026-12-29T22:13:26Z'
   status_values:
   - todo
   - in-progress
@@ -65,7 +65,7 @@ items:
 - id: BL-002
   title: Fixture frames with an encode/decode schema check
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -79,8 +79,13 @@ items:
   - A unit test encodes and decodes every fixture through the vendored protos and fails on any unknown field or any difference
     after the round trip
   - Sequences above 2^53 are written as strings and survive the round trip
-  evidence: []
-  updated_at: '2026-12-29T22:12:02Z'
+  evidence:
+  - src/testing/fixtures/frames/*.json (13 fixtures), src/testing/fixtures.ts
+  - 'src/testing/fixtures.test.ts: 18 tests pass (round trip per fixture, misspelled field fails, six event types, uint64
+    > 2^53)'
+  - 'DEV-001: decodeFrame strips synthetic oneof markers (_field) that oneofs:true adds for proto3 optional fields; proto-files.test.ts
+    13/13'
+  updated_at: '2026-12-29T22:13:26Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -98,10 +103,15 @@ items:
     to: in-progress
     reason: BL-001 done; starting fixtures
     turn_id: REQ-004
+  - at: '2026-12-29T22:13:26Z'
+    from: in-progress
+    to: done
+    reason: 13 fixtures round-trip through the vendored protos
+    turn_id: REQ-005
 - id: BL-003
   title: Reconnect backoff with jitter
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies: []
@@ -113,7 +123,7 @@ items:
   - 'Unit: at random=0 and random close to 1 every delay is within +/-20% of its base and never above 30 s'
   - Module has no telemetry-specific imports so sprint 5 can reuse it for the gateway
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:13:26Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -126,6 +136,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:13:26Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting backoff
+    turn_id: REQ-005
 - id: BL-004
   title: Pure connection state-transition table (P-1)
   priority: P0

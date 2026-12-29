@@ -1,0 +1,52 @@
+{
+  "header": {
+    "sequence": "101",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+      "playerName": "FixturePilot",
+      "uecBalance": "125000",
+      "location": {
+        "hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.crusader",
+            "displayName": "Crusader"
+          },
+          {
+            "id": "stanton.crusader.orison",
+            "displayName": "Orison"
+          }
+        ],
+        "jurisdiction": {
+          "id": "crusader-industries",
+          "displayName": "Crusader Industries"
+        },
+        "armisticeZone": true
+      },
+      "trackedContract": {
+        "revision": 3,
+        "details": {
+          "contractId": "contract-0001",
+          "title": "Fixture Delivery",
+          "giverName": "Fixture Giver",
+          "currentObjective": {
+            "text": "Deliver the fixture box"
+          },
+          "objectivesCompleted": 1,
+          "objectivesTotal": 3,
+          "endsAtUnixMs": "1767042000000"
+        }
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ export interface TelemetryProto {
   streamPath: string;
   /** Encode a frame object (proto-JSON, camelCase) to wire bytes. */
   encodeFrame(frame: TelemetryFrame): Buffer;
-  /** Decode wire bytes to a frame object with the loader options above. */
+  /** Decode wire bytes to a frame object with the loader options above, synthetic oneof markers removed. */
   decodeFrame(bytes: Buffer): TelemetryFrame;
 }
 
@@ -54,7 +54,25 @@ export function loadTelemetryProto(): TelemetryProto {
     Client,
     streamPath: method.path,
     encodeFrame: (frame) => method.responseSerialize(frame),
-    decodeFrame: (bytes) => method.responseDeserialize(bytes),
+    decodeFrame: (bytes) => stripSyntheticOneofs(method.responseDeserialize(bytes)) as TelemetryFrame,
   };
   return cached;
+}
+
+/**
+ * With `oneofs: true`, protobufjs adds a marker for the synthetic oneof behind every proto3 `optional` field
+ * that is set (`trackedContract` comes with `_trackedContract: 'trackedContract'`). They are not frame data,
+ * so they are removed before a frame leaves the decoder (sprint-3-88b7f0 DEV-001). sc-5.0.5 has no real
+ * oneofs; a real one (marker without a leading underscore) would be kept.
+ */
+export function stripSyntheticOneofs(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stripSyntheticOneofs);
+  if (value === null || typeof value !== 'object' || Buffer.isBuffer(value)) return value;
+  const out: Record<string, unknown> = {};
+  const record = value as Record<string, unknown>;
+  for (const [key, field] of Object.entries(record)) {
+    if (key.startsWith('_') && typeof field === 'string' && field === key.slice(1)) continue;
+    out[key] = stripSyntheticOneofs(field);
+  }
+  return out;
 }
