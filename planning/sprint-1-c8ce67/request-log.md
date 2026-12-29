@@ -71,3 +71,13 @@
   sprint's execution-plan.md and backlog.yaml but do not replace the per-sprint approval gate.
 - **Output:** `planning/sprint-1-c8ce67/implementation-plan.md` (draft).
 - **Backlog:** BL-002 created and moved to in-progress; stays in-progress until the human reviews.
+
+## REQ-005 — 2026-12-29T18:34:27Z — Player id default
+
+- **Human intent (Chris):** "Yes" to the implementation plan's question on whether the player id should default
+  to the configured SC_LINK_PLAYER_ID instead of the in-game name.
+- **LLM interpretation:** `identity.external.id` always comes from `SC_LINK_PLAYER_ID`, which becomes a required
+  setting; the in-game name is never used as the id. It stays in `identity.external.displayName`,
+  `payload.player.name` and the raw frame (A4 keeps the full frame; `SC_LINK_RAW_DROP` can remove it).
+- **Changes:** technical-architecture.md §4.2, §4.6 example, §5.4; implementation-plan.md sprint 4 risks;
+  architecture.yaml `configuration.env`.

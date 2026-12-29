@@ -95,7 +95,7 @@ configuration:
     - BITBRAT_API_TOKEN            # secret, required; needs event:inject in inject mode
     - SC_LINK_GATEWAY_MODE         # inject (default) | frame
     - SC_LINK_WHITELIST            # default ./config/whitelist.yaml
-    - SC_LINK_PLAYER_ID            # optional, overrides identity.external.id
+    - SC_LINK_PLAYER_ID            # required, identity.external.id (never the in-game name)
     - SC_LINK_CHANNEL              # optional routing hint
     - SC_LINK_EGRESS_DESTINATION   # optional, default api-gateway
     - SC_LINK_RAW_DROP             # optional, comma list of frame paths dropped from rawPayload

@@ -93,7 +93,7 @@ BitBrat patch (any time) ─────► S6
 | **Backlog seeds** | Type map · Whitelist filter · Context builder · Envelope mapper · Raw drop list · Deterministic ids · Fixtures · Snapshot test of the §4.6 example |
 | **Acceptance** | Each of the six types maps to the §4.1 name and kind; `UNSPECIFIED` and unknown values are dropped; a type not in the whitelist is dropped; the same `(linkSessionId, sequence, index)` always gives the same id and different inputs give different ids; absent sub-frames give absent keys, never `undefined` values or crashes; enum names lose their prefix; int64 values are strings; drop-list paths are gone from `rawPayload`; output validates against the local InternalEventV2 type and a Zod schema of it. |
 | **Validation** | Unit tests only; adds a coverage threshold for `src/filter/` (suggest 90% lines). |
-| **Risks / questions** | `player_name` is the default identity id; confirm with the human whether it should be `SC_LINK_PLAYER_ID` by default for privacy once out of POC. |
+| **Risks / questions** | None open. `identity.external.id` always comes from the required `SC_LINK_PLAYER_ID`, never from the in-game name (REQ-005); add a test for it. |
 
 ---
 

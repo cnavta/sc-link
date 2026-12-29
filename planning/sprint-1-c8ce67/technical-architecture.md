@@ -98,7 +98,7 @@ The table lives in code. The **whitelist** (config) chooses which of these rows 
 | `ingress.connector` | `'api'` | The gateway allows only `api`, `discord`, `twitch`, `twilio`, `slack`. |
 | `ingress.channel` | `SC_LINK_CHANNEL` if set | config |
 | `ingress.principal` | not set | The gateway always stamps it. |
-| `identity.external.id` | `SC_LINK_PLAYER_ID` if set, else `actor.state.player_name` | config, frame |
+| `identity.external.id` | `SC_LINK_PLAYER_ID` (required) | config. The in-game name is not used as the id, so BitBrat keys the player on an id the player chose (human decision, REQ-005). |
 | `identity.external.platform` | `'star-citizen'` | constant |
 | `identity.external.displayName` | `actor.state.player_name` | frame (absent while no actor exists) |
 | `egress` | `{ destination: 'api-gateway', connector: 'api', type: 'event' }`, overridable with `SC_LINK_EGRESS_*` | Default sends any reply back to sc-link's own connection. A routing rule can replace egress (for example to Discord). |
@@ -161,7 +161,7 @@ Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTI
   "correlationId": "5b0c7d1e-…",
   "traceId": "…",
   "ingress": { "ingressAt": "2026-12-29T20:14:03.112Z", "source": "sc-link", "connector": "api" },
-  "identity": { "external": { "id": "PlayerHandle", "platform": "star-citizen", "displayName": "PlayerHandle" } },
+  "identity": { "external": { "id": "player-1", "platform": "star-citizen", "displayName": "PlayerHandle" } },
   "egress": { "destination": "api-gateway", "connector": "api", "type": "event" },
   "payload": {
     "kind": "actor.dead",
@@ -241,7 +241,7 @@ A new `linkSessionId` is made on each successful connect.
 | `BITBRAT_API_TOKEN` | required | secret; needs `event:inject` in mode (a) |
 | `SC_LINK_GATEWAY_MODE` | `inject` | `inject` (a) or `frame` (b) |
 | `SC_LINK_WHITELIST` | `./config/whitelist.yaml` | list of `external.sc.*` types |
-| `SC_LINK_PLAYER_ID` | unset | overrides `identity.external.id` |
+| `SC_LINK_PLAYER_ID` | required | `identity.external.id`, e.g. `player-1` |
 | `SC_LINK_CHANNEL`, `SC_LINK_EGRESS_*` | unset | optional routing hints |
 | `SC_LINK_RAW_DROP` | unset | comma list of frame paths to drop from `rawPayload`, e.g. `actor.state.uec_balance` |
 | `SC_LINK_MAX_EVENTS_PER_SEC`, `SC_LINK_BUFFER_SIZE` | `10`, `500` | |
