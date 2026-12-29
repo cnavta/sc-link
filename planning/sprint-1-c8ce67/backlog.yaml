@@ -1,6 +1,6 @@
 meta:
   backlog_id: sprint-1-c8ce67-backlog
-  updated_at: "2026-12-29T18:00:00Z"
+  updated_at: "2026-12-29T18:15:00Z"
   status_values: [todo, in-progress, blocked, done, deferred, cancelled]
   approval_values: [not-required, pending, approved]
 
@@ -44,3 +44,31 @@ items:
         to: done
         reason: "Human accepted all recommendations A1-A4; document and architecture.yaml updated"
         turn_id: REQ-003
+
+  - id: BL-002
+    title: "Implementation Plan for sc-link v1, split into sprints with bootstrap sections"
+    priority: P1
+    status: in-progress
+    approval: approved
+    owner: partnership
+    dependencies: [BL-001]
+    blocked_reason: null
+    acceptance:
+      - "planning/sprint-1-c8ce67/implementation-plan.md exists and is derived from the accepted technical architecture"
+      - "Work is broken into sprints with dependencies and order"
+      - "Each sprint has a bootstrap section: goal, entry conditions, what to read, scope, backlog seeds, acceptance, validation, risks"
+      - "Human has reviewed the plan"
+    evidence:
+      - "planning/sprint-1-c8ce67/implementation-plan.md (draft)"
+    updated_at: "2026-12-29T18:15:00Z"
+    history:
+      - at: "2026-12-29T18:09:00Z"
+        from: null
+        to: todo
+        reason: "Second sprint task from the human"
+        turn_id: REQ-004
+      - at: "2026-12-29T18:09:00Z"
+        from: todo
+        to: in-progress
+        reason: "Task explicitly assigned by the human"
+        turn_id: REQ-004

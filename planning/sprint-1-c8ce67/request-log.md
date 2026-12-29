@@ -60,3 +60,14 @@
   whitelist, gateway-relay modes replacing frame_shape, configuration.env expanded, SDK references added.
 - **Validation:** architecture.yaml parses as YAML (python yaml.safe_load).
 - **Backlog:** BL-001 done (all acceptance criteria met).
+
+## REQ-004 — 2026-12-29T18:08:00Z — Task 2: Implementation Plan
+
+- **Human intent (Chris, as Lead Implementor):** create an Implementation Plan from the technical architecture,
+  broken into sprints, each with a bootstrap section giving the high-level information needed to start that
+  sprint's planning.
+- **LLM interpretation:** a planning document only; sprint numbering continues from this sprint (2 to 6), plus a
+  separate BitBrat-side work package for the gateway patch, token and routing rules. Bootstrap sections feed each
+  sprint's execution-plan.md and backlog.yaml but do not replace the per-sprint approval gate.
+- **Output:** `planning/sprint-1-c8ce67/implementation-plan.md` (draft).
+- **Backlog:** BL-002 created and moved to in-progress; stays in-progress until the human reviews.
