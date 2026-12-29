@@ -157,3 +157,14 @@
   and the frame context size is unchanged. `--realtime` runs at 50 ms (a true 60 s).
 - **Validation:** accelerated: 1 200 frames, 0 out of order, 0.26 MB heap growth, context 3 → 3; realtime run
   result recorded in backlog BL-012 evidence.
+
+## REQ-016 — 2026-12-30T00:15:00Z — BL-013 validation extended
+
+- **Work:** `scripts/validate.sh` keeps every sprint-2 step and adds a component Jest run with
+  `--detectOpenHandles` that fails on any reported open handle, the telemetry soak, and a runtime check that
+  points `SC_TELEMETRY_ENDPOINT` at a closed loopback port and waits for `telemetry state waiting_for_game`
+  before SIGTERM. `planning/sprint-3-88b7f0/validate_deliverable.sh` (committed with REQ-015) checks the sprint
+  artifacts, YAML and backlog evidence, then calls `scripts/validate.sh`.
+- **Validation:** `bash scripts/validate.sh`: exit 0 (233 tests, 98.04% lines, 28 component tests with no open
+  handles, soak ok, runtime and config checks ok). `validate_deliverable.sh` stops at "missing
+  verification-report.md" until BL-016 writes the completion artifacts, as designed; it is re-run then.

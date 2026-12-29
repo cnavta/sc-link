@@ -3,9 +3,12 @@
 # validate_deliverable.sh. Later sprints extend this script; it never shrinks.
 #
 #   1. install   2. build   3. typecheck + lint   4. unit + component tests with coverage thresholds
-#   5. runtime check: start with a test .env, wait for startup, SIGTERM, expect exit 0
-#   6. config check: start with required variables unset, expect exit 1 naming each one
-#   7. secret scan of tracked files
+#   5. component tests again with --detectOpenHandles: any leaked handle fails (sprint 3)
+#   6. telemetry soak: 1 200 frames from the mock server, stable memory (sprint 3)
+#   7. runtime check: start with a test .env and no game (closed loopback port), expect the telemetry state
+#      waiting_for_game, SIGTERM, expect exit 0
+#   8. config check: start with required variables unset, expect exit 1 naming each one
+#   9. secret scan of tracked files
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -25,11 +28,25 @@ npm run lint
 echo "🧪 Running unit and component tests with coverage..."
 npx jest --coverage --ci
 
-echo "🏃 Runtime check: start with a test .env, then SIGTERM..."
+echo "🔌 Component tests with open-handle detection..."
+npx jest --selectProjects component --ci --detectOpenHandles >"$WORK/handles.out" 2>&1 || { cat "$WORK/handles.out"; exit 1; }
+if grep -q "open handle" "$WORK/handles.out"; then
+  echo "❌ component tests leaked open handles"; cat "$WORK/handles.out"; exit 1
+fi
+grep -E '^Tests:' "$WORK/handles.out" | sed 's/^/   /'
+
+echo "📈 Telemetry soak: 1 200 frames, stable memory..."
+node --expose-gc dist/testing/soak-telemetry.js
+
+echo "🏃 Runtime check: start with a test .env and no game, then SIGTERM..."
 TEST_PASS="validate-pass-$RANDOM$RANDOM"
 TEST_TOKEN="validate-token-$RANDOM$RANDOM"
 mkdir -p "$WORK/run"
+# A loopback port with nothing listening stands in for "game not running", so the check is the same on a
+# machine where the game is running.
+NO_GAME_PORT="$(node -e 'const s=require("net").createServer();s.listen(0,"127.0.0.1",()=>{const p=s.address().port;s.close(()=>console.log(p))})')"
 cat > "$WORK/run/.env" <<ENV
+SC_TELEMETRY_ENDPOINT=127.0.0.1:$NO_GAME_PORT
 SC_TELEMETRY_PASSPHRASE=$TEST_PASS
 BITBRAT_GATEWAY_URL=ws://localhost:3000/ws/v1
 BITBRAT_API_TOKEN=$TEST_TOKEN
@@ -39,12 +56,15 @@ ENV
 (cd "$WORK/run" && exec env -i PATH="$PATH" node "$ROOT/dist/index.js" >"$WORK/run.out" 2>"$WORK/run.err") &
 PID=$!
 for _ in $(seq 1 100); do
-  grep -q '"msg":"sc-link started"' "$WORK/run.out" 2>/dev/null && break
+  grep -q 'telemetry state waiting_for_game' "$WORK/run.out" 2>/dev/null && break
   kill -0 "$PID" 2>/dev/null || break
   sleep 0.1
 done
 if ! grep -q '"msg":"sc-link started"' "$WORK/run.out"; then
   echo "❌ sc-link did not log its startup line"; cat "$WORK/run.out" "$WORK/run.err"; kill "$PID" 2>/dev/null || true; exit 1
+fi
+if ! grep -q 'telemetry state waiting_for_game' "$WORK/run.out"; then
+  echo "❌ sc-link did not report telemetry state waiting_for_game"; cat "$WORK/run.out" "$WORK/run.err"; kill "$PID" 2>/dev/null || true; exit 1
 fi
 kill -TERM "$PID"
 set +e; wait "$PID"; CODE=$?; set -e
@@ -52,7 +72,7 @@ if [[ $CODE -ne 0 ]]; then echo "❌ expected exit 0 after SIGTERM, got $CODE"; 
 if grep -qF -e "$TEST_PASS" -e "$TEST_TOKEN" "$WORK/run.out" "$WORK/run.err"; then
   echo "❌ a secret appeared in sc-link output"; exit 1
 fi
-echo "   started, stopped on SIGTERM with exit 0, no secret in output"
+echo "   started, reported waiting_for_game, stopped on SIGTERM with exit 0, no secret in output"
 
 echo "🚫 Config check: required variables unset..."
 mkdir -p "$WORK/empty"
