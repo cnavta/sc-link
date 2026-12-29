@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:21:15Z'
+  updated_at: '2026-12-29T22:22:15Z'
   status_values:
   - todo
   - in-progress
@@ -437,7 +437,7 @@ items:
 - id: BL-010
   title: Secret invariant over every telemetry path
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -449,8 +449,13 @@ items:
     neither the passphrase nor the token (technical-architecture 7.3)
   - Covers a gRPC error whose details string contains the passphrase (scrubbed by the logger)
   - Runs at both unit and component level
-  evidence: []
-  updated_at: '2026-12-29T22:21:15Z'
+  evidence:
+  - 'src/telemetry/telemetry-secrets.test.ts: 3 tests pass (auth_failed, throttled, waiting_for_game, unknown code, streaming,
+    resend, stalled, stopped at debug; error carrying the passphrase scrubbed; thrown client error)'
+  - 'src/telemetry/telemetry-secrets.component.test.ts: 1 test passes, 3 runs stable (server status details containing the
+    passphrase on connect and mid-stream, throttled, unavailable, INTERNAL, stall, regenerate -> auth_failed, stop)'
+  - Mock server ConnectionBehaviour.failDetails added for this test
+  updated_at: '2026-12-29T22:22:15Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -468,10 +473,15 @@ items:
     to: in-progress
     reason: BL-008, BL-009 done; starting secret invariant tests
     turn_id: REQ-012
+  - at: '2026-12-29T22:22:15Z'
+    from: in-progress
+    to: done
+    reason: Secrets absent over every telemetry path, unit and component
+    turn_id: REQ-013
 - id: BL-011
   title: Wire the telemetry client into npm start (P-2)
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -485,7 +495,7 @@ items:
   - 'Component: spawned dist/index.js with no game logs telemetry state waiting_for_game once and exits 0 on SIGTERM with
     no secret in output'
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:22:15Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -498,6 +508,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:22:15Z'
+    from: todo
+    to: in-progress
+    reason: BL-007, BL-008 done; starting app wiring
+    turn_id: REQ-013
 - id: BL-012
   title: 'Soak check: 60 s of frames at 20 frames/s with stable memory (P-6)'
   priority: P1

@@ -15,6 +15,8 @@ export interface ConnectionBehaviour {
   /** End the call with `failCode` after this many frames. */
   failAfterFrames?: number;
   failCode?: grpc.status;
+  /** Status details for scripted failures (to check that details never leak into sc-link's output). */
+  failDetails?: string;
   /** Stop sending (keep the call open) after this many frames. 0 = silent from the start. */
   silentAfterFrames?: number;
   /** End the call cleanly (status OK) after this many frames. */
@@ -148,7 +150,7 @@ export class MockTelemetryServer extends EventEmitter {
       return;
     }
     if (behaviour.failOnConnect !== undefined) {
-      this.finish(entry, behaviour.failOnConnect, 'scripted failure on connect');
+      this.finish(entry, behaviour.failOnConnect, behaviour.failDetails ?? 'scripted failure on connect');
       return;
     }
 
@@ -157,7 +159,7 @@ export class MockTelemetryServer extends EventEmitter {
     const tick = () => {
       if (!this.active.has(entry)) return;
       if (behaviour.failAfterFrames !== undefined && index >= behaviour.failAfterFrames) {
-        this.finish(entry, behaviour.failCode ?? grpc.status.UNAVAILABLE, 'scripted failure mid-stream');
+        this.finish(entry, behaviour.failCode ?? grpc.status.UNAVAILABLE, behaviour.failDetails ?? 'scripted failure mid-stream');
         return;
       }
       if (behaviour.endAfterFrames !== undefined && index >= behaviour.endAfterFrames) {

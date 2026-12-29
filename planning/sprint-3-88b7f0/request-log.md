@@ -134,3 +134,10 @@
 - **Work:** `src/telemetry/telemetry-client.component.test.ts`: 11 scenarios against the mock server over real
   loopback gRPC with shortened waits (stall 150 ms, backoff 10-40 ms, fixed waits ×0.002) and event-based waits.
 - **Validation:** component project 27/27 with `--detectOpenHandles`, five consecutive runs, no open handles.
+
+## REQ-013 — 2026-12-29T23:50:00Z — BL-010 secret invariant
+
+- **Work:** unit and component secret tests over every telemetry path; the mock server can now attach status
+  details (`failDetails`), used to send details containing the passphrase. The client never propagates status
+  details, and the logger's value scrubber is the second line of defence.
+- **Validation:** eslint pass; 4/4 (3 unit + 1 component), component test stable over 3 runs.
