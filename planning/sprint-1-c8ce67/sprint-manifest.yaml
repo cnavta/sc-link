@@ -3,12 +3,14 @@ title: "Define sc-link v1 scope and planning docs"
 goal: "Define the scope and basic planning documentation for the first version of sc-link."
 owner: "@cnavta"
 createdAt: "2026-12-29T17:25:00Z"
+startedAt: "2026-12-29T17:25:00Z"
+completedAt: "2026-12-29T18:45:29Z"
 status: complete
 completionMode: normal
 blockers: []
 links:
   branch: "claude/project-thread-24k7a8"
-  pr: null
+  pr: "https://github.com/cnavta/sc-link/pull/1"
 notes: |
   Planning/discovery sprint (AGENTS.md section 5): deliverables are expected to be documentation only, so
   validation will check structure and links rather than build code.
