@@ -170,3 +170,5 @@
 - **Validation:** `bash planning/sprint-2-c04742/validate_deliverable.sh` exit 0.
 - **Next:** push, open the PR to `main` (P-4), then the human reviews and declares completion. The sprint is not
   `complete` until the human says so.
+
+- **PR:** https://github.com/cnavta/sc-link/pull/3 opened to `main` (P-4), assigned to cnavta, review requested.

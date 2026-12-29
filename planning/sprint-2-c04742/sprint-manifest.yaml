@@ -12,7 +12,7 @@ completionMode: null
 blockers: []
 links:
   branch: "claude/project-thread-iwm4yv"
-  pr: null
+  pr: "https://github.com/cnavta/sc-link/pull/3"
   bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#2-sprint-2-foundation"
   architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
 notes: |

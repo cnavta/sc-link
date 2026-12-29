@@ -2,7 +2,7 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-29T20:34:00Z'
+generatedAt: '2026-12-29T20:35:04Z'
 totalSprints: 2
 activeSprints: 1
 completedSprints: 1
@@ -29,7 +29,7 @@ sprints:
   completionMode: null
   manifestPath: planning/sprint-2-c04742/sprint-manifest.yaml
   branch: claude/project-thread-iwm4yv
-  pr: null
+  pr: https://github.com/cnavta/sc-link/pull/3
   worktreePath: .worktrees/sprint-2-c04742
 statistics:
   byStatus:
