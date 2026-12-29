@@ -1,0 +1,12 @@
+branch: claude/project-thread-24k7a8
+headCommit: 96266adf885ff72490c63efde422157005e4eeff  # last commit before the completion commit; the completion commit is reported in request-log REQ-008
+pushStatus: "succeeded"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Commits were pushed as made (environment requirement, REQ-001a).
+pr:
+  desired: false
+  owner: null
+  timing: null
+  status: "not-planned"
+  url: null

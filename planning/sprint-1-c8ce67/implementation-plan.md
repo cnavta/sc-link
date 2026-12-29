@@ -1,6 +1,6 @@
 # sc-link v1: Implementation Plan
 
-Sprint `sprint-1-c8ce67` · BL-002 · REQ-004, REQ-006 · Status: **draft for review** (revised 2026-12-29 for consistency and testing, REQ-006)
+Sprint `sprint-1-c8ce67` · BL-002 · REQ-004, REQ-006 · Status: **accepted** (revised for consistency and testing, REQ-006; accepted at sprint completion, REQ-008)
 
 **What**: the order in which sc-link v1 gets built, as five implementation sprints (2 to 6) after this planning sprint, plus one small BitBrat-side change. Each sprint ends with something that runs and is tested.
 

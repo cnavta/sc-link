@@ -3,8 +3,8 @@ title: "Define sc-link v1 scope and planning docs"
 goal: "Define the scope and basic planning documentation for the first version of sc-link."
 owner: "@cnavta"
 createdAt: "2026-12-29T17:25:00Z"
-status: planning
-completionMode: null
+status: complete
+completionMode: normal
 blockers: []
 links:
   branch: "claude/project-thread-24k7a8"
@@ -18,4 +18,4 @@ notes: |
   D3 event naming and BitBrat routing.
   The templates AGENTS.md cites under documentation/reference/ do not exist in this repo yet, and there is
   no sprint-index tooling; planning/sprint-index.yaml is not generated.
-  Waiting for the human's first task before writing execution-plan.md or backlog.yaml.
+  Completed 2026-12-29T18:45:29Z by human declaration "Sprint complete" (REQ-008).

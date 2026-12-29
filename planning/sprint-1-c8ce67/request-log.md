@@ -119,3 +119,15 @@
   section noting that vendored SDK files under `proto/` stay under the Star Citizen Developer Terms;
   architecture.yaml `project.license`; technical-architecture.md §3 licence row and §10 risk; implementation-plan
   sprint 2 risks row.
+
+## REQ-008 — 2026-12-29T18:45:29Z — Sprint complete
+
+- **Human intent (Chris):** "Sprint complete. Please finalize any open sprint artifacts, complete the sprint,
+  then commit and push any remaining changes."
+- **Actions:** added `validate_deliverable.sh` (structure checks for a documentation-only sprint) and ran it:
+  passed. Wrote `verification-report.md`, `retro.md`, `key-learnings.md`, `publication.yaml`. BL-002 marked
+  done; implementation-plan.md marked accepted. Manifest status `complete`, `completionMode: normal`.
+- **Publication:** branch `claude/project-thread-24k7a8`, pushed. No pull request requested (pr.status
+  `not-planned`). No release.
+- **Worktree:** `.worktrees/sprint-1-c8ce67` kept; per AGENTS.md §2.9 it is removed after a merge, and no merge
+  has happened.
