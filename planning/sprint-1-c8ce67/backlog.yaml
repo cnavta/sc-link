@@ -1,0 +1,40 @@
+meta:
+  backlog_id: sprint-1-c8ce67-backlog
+  updated_at: "2026-12-29T18:05:00Z"
+  status_values: [todo, in-progress, blocked, done, deferred, cancelled]
+  approval_values: [not-required, pending, approved]
+
+sprint:
+  id: sprint-1-c8ce67
+  goal: "Define the scope and basic planning documentation for the first version of sc-link."
+  status: planning
+  wip_limit: 1
+
+items:
+  - id: BL-001
+    title: "Technical Architecture document for sc-link v1"
+    priority: P1
+    status: in-progress
+    approval: approved
+    owner: partnership
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - "planning/sprint-1-c8ce67/technical-architecture.md exists"
+      - "Covers: local Node app beside Star Citizen, configurable gateway WebSocket URL, whitelist, mapping of SC telemetry events to InternalEventV2 (EnvelopeV2) with external.sc.* types, unmapped data kept in the raw section"
+      - "States the POC scope and the D1 deferral for a local-network BitBrat target"
+      - "Human has reviewed the draft and the decisions in it (A1-A4) are answered or explicitly deferred"
+    evidence:
+      - "planning/sprint-1-c8ce67/technical-architecture.md (draft)"
+    updated_at: "2026-12-29T18:05:00Z"
+    history:
+      - at: "2026-12-29T17:52:00Z"
+        from: null
+        to: todo
+        reason: "First sprint task from the human"
+        turn_id: REQ-002
+      - at: "2026-12-29T17:53:00Z"
+        from: todo
+        to: in-progress
+        reason: "Task explicitly assigned by the human"
+        turn_id: REQ-002

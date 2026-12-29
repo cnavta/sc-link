@@ -19,3 +19,30 @@
 - **Deviations recorded:** branch name differs from `feature/<sprint-id>-<desc>` (session push restriction);
   templates under `documentation/reference/` are missing; no sprint-index tooling.
 - **State change:** sprint-1-c8ce67 created with status `planning`. Waiting for the first task.
+
+## REQ-001a — 2026-12-29T17:30:00Z — Push cadence
+
+- **Event:** the environment's stop hook required pushing unpushed commits; a79d466 was pushed to
+  `origin/claude/project-thread-24k7a8`.
+- **Deviation:** AGENTS.md 2.5.1 defaults to no intermediate pushes. In this environment commits are pushed as
+  they are made. Reported to the human.
+
+## REQ-002 — 2026-12-29T17:50:47Z — Task 1: Technical Architecture document
+
+- **Human intent (Chris, as architect role):** write a Technical Architecture document for sc-link's core
+  functions: local Node.js app beside Star Citizen; connects to a BitBrat instance at a configurable WebSocket
+  URL; translates whitelisted SC telemetry events into BitBrat EnvelopeV2 events and publishes them via the
+  api-gateway; event types `external.sc.*`; map SC data into EnvelopeV2 as well as possible and keep the rest in
+  the raw event section; POC scope, so the RSI off-device wording is not a concern for a BitBrat instance on a
+  local network. The message ended with an empty bullet, so it may be unfinished.
+- **LLM interpretation:** "EnvelopeV2" is BitBrat's `InternalEventV2` (`src/types/events.ts`); "raw event
+  section" is `externalEvent.rawPayload` (`ExternalEventV1`). Deliverable is a planning document, not code, so
+  no execution-plan gate applies to writing it.
+- **Research (read-only):** BitBrat at ee2c386 (events.ts, api-gateway ingress/egress, router-engine DLQ);
+  Star Citizen SDK sc-5.0.5 (commit 00ce583) cloned read-only for api.proto, types.proto,
+  docs/telemetry-service.md, LICENSE.
+- **Key finding:** plain gateway frames let the client set only type/payload/id; `event.inject.v2` lets the
+  client set most envelope fields but needs `event:inject` and drops `externalEvent`, `qos`, `metadata`.
+- **Output:** `planning/sprint-1-c8ce67/technical-architecture.md` (draft). Decisions A1-A4 put to the human.
+  architecture.yaml not changed; proposed updates listed in section 8 of the document.
+- **Backlog:** BL-001 created and moved to in-progress; stays in-progress until the human reviews the draft.
