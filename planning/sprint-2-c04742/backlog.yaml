@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:34:33Z'
+  updated_at: '2026-12-29T20:41:19Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-2-c04742
   goal: A real, buildable, testable TypeScript project with config loading, logging, the vendored SDK protos and CI, so later
     sprints only add features.
-  status: ready-for-handoff
+  status: complete
   wip_limit: 1
 items:
 - id: BL-001
@@ -619,7 +619,8 @@ items:
   - planning/sprint-index.yaml regenerated (2 sprints, 0 problems)
   - validate_deliverable.sh exit 0 at 2026-12-29T20:34:33Z (91 tests, 97.22% lines, start/SIGTERM exit 0, config exit 1, secret
     scan clean)
-  updated_at: '2026-12-29T20:34:33Z'
+  - 'PR #3 merged 2026-12-29T20:39:30Z (merge commit 8c520f9); CI green on head d0c0d81'
+  updated_at: '2026-12-29T20:41:19Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -642,3 +643,8 @@ items:
     to: done
     reason: Completion artifacts written; validate_deliverable.sh passes; branch pushed with this commit
     turn_id: REQ-015
+  - at: '2026-12-29T20:41:19Z'
+    from: done
+    to: done
+    reason: 'Evidence added: PR merged; sprint completed by human'
+    turn_id: REQ-016
