@@ -1,0 +1,53 @@
+# Request Log — sprint-3-88b7f0
+
+## REQ-001 — 2026-12-29T20:43:30Z — Sprint start
+
+- **Human intent (Chris):** "Start a new sprint. In this sprint we are going to execute 'Sprint 3' as defined in
+  the implementation-plan.md. After initializing the new sprint, please create an Execution Plan and Trackable
+  Prioritized YAML Backlog based off of the plan, the technical-architecture.md and current state of code that
+  breaks it down into accomplishable, verifiable tasks."
+- **LLM interpretation:** Explicit sprint start (Rule S1) for the Telemetry client sprint
+  (planning/sprint-1-c8ce67/implementation-plan.md section 3). Initialize per AGENTS.md 2.2, then write
+  `execution-plan.md` and `backlog.yaml` (AGENTS.md 2.4) and stop at the approval gate. No code before approval.
+- **Baseline checks:**
+  - `origin/main` exists at b2516fe (merge of PR #4, sprint-2-c04742 completion records). Main worktree switched
+    to `main`.
+  - `planning/sprint-1-c8ce67` and `planning/sprint-2-c04742` manifests are both `complete`; the sprint index on
+    main lists both as complete (Rule S3 satisfied).
+- **Operations:**
+  - `git worktree add .worktrees/sprint-3-88b7f0 claude/project-thread-cx6kaf` (branch at b2516fe). A first
+    attempt produced a malformed id (`sprint-3-`, no hash tool); it was renamed with `git worktree move` before
+    any file was written.
+  - Created `planning/sprint-3-88b7f0/sprint-manifest.yaml` (status `planning`) and this log.
+- **Verification:** `pwd` = `.worktrees/sprint-3-88b7f0`; `git branch --show-current` =
+  `claude/project-thread-cx6kaf`; `git status --short --branch` clean before artifacts were added.
+- **Deviations recorded:** branch name (session push restriction); missing `documentation/reference/` templates.
+
+## REQ-002 — 2026-12-29T20:50:00Z — Execution plan and backlog
+
+- **Discovery, current state of code (main b2516fe):**
+  - Present from sprint 2: `src/config/` (Zod schema incl. `SC_TELEMETRY_ENDPOINT`, `SC_TELEMETRY_STALL_MS`,
+    `parseEndpoint`, `isLoopbackHost`), `src/logging/` (pino with three-layer secret redaction, `formatStatusLine`
+    with `droppedAsResend` and `frames` counters, no timer), `src/types/`, `src/app.ts` (loads config, logs, idles
+    on a keep-alive interval until SIGINT/SIGTERM), `src/testing/capture-stream.ts`, vendored `proto/` (sc-5.0.5)
+    with `src/telemetry/proto-files.test.ts` (hashes, loads `api.proto` with the §4.5 options).
+  - Absent (all greenfield this sprint): `src/telemetry/{proto-loader,telemetry-client,backoff,frame-context}.ts`,
+    `src/testing/mock-telemetry-server.ts`, `src/testing/fixtures/frames/`.
+  - `npm ci && npm test` on the worktree: 11 suites, 91 tests, all pass (baseline).
+  - Deps already pinned cover this sprint: `@grpc/grpc-js` 1.14.7, `@grpc/proto-loader` 0.8.1, `uuid` 11.1.1.
+    No new dependency is needed.
+- **Discovery, external facts checked 2026-12-29:**
+  - BitBrat drift check (technical-architecture 7.4): BitBrat `origin/main` is still `ee2c386`; nothing to record.
+  - SDK `docs/telemetry-service.md` (sc-5.0.5): the service "doesn't encrypt the connection" (plaintext gRPC, so
+    insecure channel credentials); `authorization: Bearer <passphrase>` with case-sensitive `Bearer `; Regenerate
+    closes open streams with `UNAUTHENTICATED`; `RESOURCE_EXHAUSTED` lasts up to 1 s after a burst;
+    `ActorContract.details` is sent once per revision *to each client*, so a new connection receives it again.
+  - `types.proto`: `FrameHeader.sequence` is uint64 and "never resets while the game runs"; contract lives at
+    `actor.state.tracked_contract` (`revision`, optional `details`).
+  - proto-loader's default `keepCase: false` decodes fields as lowerCamelCase (`gameTimeUnixMs`, `playerName`);
+    the §4.5 option list does not set `keepCase` (proposal P-5).
+- **Output:** `execution-plan.md` and `backlog.yaml` (16 items, all `approval: pending`).
+- **Decisions proposed for human approval (execution-plan section 11):** P-1 pure state-transition module;
+  P-2 wire the client into `npm start`; P-3 first-frame timeout; P-4 contract cache per session; P-5 camelCase
+  field names; P-6 accelerated soak check; P-7 PR at handoff.
+- **State change:** sprint stays `planning`, waiting for approval.

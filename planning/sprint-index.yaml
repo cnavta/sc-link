@@ -2,9 +2,9 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-29T20:41:20Z'
-totalSprints: 2
-activeSprints: 0
+generatedAt: '2026-12-29T20:47:53Z'
+totalSprints: 3
+activeSprints: 1
 completedSprints: 2
 sprints:
 - id: sprint-1-c8ce67
@@ -31,9 +31,22 @@ sprints:
   branch: claude/project-thread-iwm4yv
   pr: https://github.com/cnavta/sc-link/pull/3
   worktreePath: .worktrees/sprint-2-c04742
+- id: sprint-3-88b7f0
+  title: 'Telemetry client: stable TelemetryStream with decoded frames'
+  status: planning
+  owner: '@cnavta'
+  createdAt: '2026-12-29T20:44:25Z'
+  startedAt: '2026-12-29T20:44:25Z'
+  completedAt: null
+  completionMode: null
+  manifestPath: planning/sprint-3-88b7f0/sprint-manifest.yaml
+  branch: claude/project-thread-cx6kaf
+  pr: null
+  worktreePath: .worktrees/sprint-3-88b7f0
 statistics:
   byStatus:
     complete: 2
+    planning: 1
   byCompletionMode:
     normal: 2
   averageSprintDuration: PT1H30M44S

@@ -1,0 +1,25 @@
+id: sprint-3-88b7f0
+title: "Telemetry client: stable TelemetryStream with decoded frames"
+goal: >-
+  sc-link holds a stable TelemetryStream to the game and emits decoded frames, handling every documented failure
+  without crashing or retry-storming (implementation-plan.md section 3, Sprint 3 bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-29T20:44:25Z"
+startedAt: "2026-12-29T20:44:25Z"
+completedAt: null
+status: planning
+completionMode: null
+blockers: []
+links:
+  branch: "claude/project-thread-cx6kaf"
+  pr: null
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#3-sprint-3-telemetry-client"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for Sprint 3 of the v1 implementation plan (REQ-001).
+  Baseline: main = b2516fe (PR #4 merged sprint-2-c04742's completion records, so main holds sprint 2 as complete).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-cx6kaf, so the worktree .worktrees/sprint-3-88b7f0 uses that branch (from main b2516fe).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
+  follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-2-c04742's artifacts as the model.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
