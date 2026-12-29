@@ -48,7 +48,7 @@ describe('loadConfig: required variables', () => {
   });
 
   it('lists missing and invalid variables together', () => {
-    const env = { ...valid(), SC_LINK_GATEWAY_MODE: 'push' };
+    const env: NodeJS.ProcessEnv = { ...valid(), SC_LINK_GATEWAY_MODE: 'push' };
     delete env.BITBRAT_API_TOKEN;
     const problems = problemsOf(env);
     expect(problems).toHaveLength(2);

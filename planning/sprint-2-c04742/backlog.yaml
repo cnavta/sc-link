@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:26:10Z'
+  updated_at: '2026-12-29T20:27:34Z'
   status_values:
   - todo
   - in-progress
@@ -335,7 +335,7 @@ items:
 - id: BL-008
   title: InternalEventV2 subset types
   priority: P1
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -346,8 +346,11 @@ items:
     src/types/events.ts at commit ee2c386
   - A typed constant equal to the technical-architecture 4.6 example compiles (type test under ts-jest)
   - No runtime code in the file
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - src/types/internal-event-v2.ts (header names BitBrat src/types/events.ts at ee2c386)
+  - 'src/types/internal-event-v2.test.ts: 2 passing (4.6 example satisfies the type; @ts-expect-error on an unknown type)'
+  - 'Type-checking under Jest proven: a deliberate TS2322 now fails the suite (after removing isolatedModules, REQ-009)'
+  updated_at: '2026-12-29T20:27:34Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -360,6 +363,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:26:17Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done
+    turn_id: REQ-009
+  - at: '2026-12-29T20:27:34Z'
+    from: in-progress
+    to: done
+    reason: Types copied from BitBrat ee2c386; example type test passes
+    turn_id: REQ-009
 - id: BL-009
   title: Entry point with redacted startup summary and graceful shutdown
   priority: P0

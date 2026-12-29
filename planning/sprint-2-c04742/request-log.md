@@ -106,3 +106,13 @@
   `hooks.streamWrite` scrubber that removes both secret values (raw and JSON-escaped) from every serialized
   line, which is what covers error messages and stacks.
 - **Validation:** 10 tests pass; lint ok.
+
+## REQ-009 — 2026-12-29T20:27:34Z — BL-008: InternalEventV2 types
+
+- **Files:** `src/types/internal-event-v2.ts` (subset copied from BitBrat `src/types/events.ts` at `ee2c386`,
+  `any` narrowed to `unknown`, `type` narrowed to the six v1 names), `src/types/internal-event-v2.test.ts`.
+- **Finding (fixed):** with `isolatedModules: true` in `tsconfig.json`, ts-jest 29.4 transpiles without
+  type-checking, so type tests passed vacuously. Proven with a deliberate `TS2322` file that still "passed".
+  Removed `isolatedModules`; the same file now fails the suite. This exposed one real type error in
+  `load-config.test.ts` (fixed). Added `npm run typecheck` (`tsc --noEmit` over sources and tests) for validation.
+- **Validation:** 79 tests pass; typecheck ok; lint ok.
