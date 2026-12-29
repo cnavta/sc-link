@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:14:51Z'
+  updated_at: '2026-12-29T22:15:33Z'
   status_values:
   - todo
   - in-progress
@@ -199,7 +199,7 @@ items:
 - id: BL-005
   title: 'Frame context: sequence tracking, resend detection, contract cache (P-4)'
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -214,8 +214,12 @@ items:
   - reset(linkSessionId) clears sequence and contract state; the context holds a constant number of entries regardless of
     frame count
   - Unit tests cover each rule with fixture frames, including sequences above 2^53
-  evidence: []
-  updated_at: '2026-12-29T22:14:51Z'
+  evidence:
+  - src/telemetry/frame-context.ts
+  - 'src/telemetry/frame-context.test.ts: 11 tests pass (increasing, repeat/lower = resend with event count, BigInt above
+    2^53, details kept/replaced/cleared, resend leaves contract, reset per session, constant size over 5000 frames)'
+  - The verdict reports droppedEvents; the client adds it to the droppedAsResend counter (BL-008)
+  updated_at: '2026-12-29T22:15:33Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -233,10 +237,15 @@ items:
     to: in-progress
     reason: BL-002 done; starting frame context
     turn_id: REQ-007
+  - at: '2026-12-29T22:15:33Z'
+    from: in-progress
+    to: done
+    reason: Sequence, resend and contract rules verified
+    turn_id: REQ-008
 - id: BL-006
   title: Mock telemetry server with every technical-architecture 7.2 capability
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -251,7 +260,7 @@ items:
     a sequence; can stop and restart on the same port; records connect count and received metadata
   - close() releases the port and all timers; a self-test exercises each capability with a raw grpc-js client
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:15:33Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -264,6 +273,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:15:33Z'
+    from: todo
+    to: in-progress
+    reason: BL-001, BL-002 done; starting mock telemetry server
+    turn_id: REQ-008
 - id: BL-007
   title: 'Telemetry client: metadata auth, typed events, linkSessionId, timers, clean stop'
   priority: P0

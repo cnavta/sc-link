@@ -93,3 +93,10 @@
   Stall from `streaming` reconnects at once; the first-frame timeout from `connecting` (P-3) uses backoff, so
   repeated silent connects back off. Inputs from a closed call are ignored.
 - **Validation:** typecheck, eslint pass; telemetry-state.test.ts 35/35.
+
+## REQ-008 — 2026-12-29T22:50:00Z — BL-005 frame context
+
+- **Work:** `src/telemetry/frame-context.ts`: per-session last sequence (BigInt), resend verdict with the number
+  of dropped events, contract cache by revision (kept, replaced, held without details, cleared), `reset()` per
+  `linkSessionId` (P-4), constant `size`.
+- **Validation:** typecheck, eslint pass; frame-context.test.ts 11/11.
