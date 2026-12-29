@@ -1,0 +1,44 @@
+# Request Log — sprint-2-c04742
+
+## REQ-001 — 2026-12-29T18:57:05Z — Sprint start
+
+- **Human intent (Chris):** "Start a new sprint. In this sprint we are going to execute 'Sprint 2' as defined in
+  the implementation-plan.md. After initializing the new sprint, please create an Execution Plan and Trackable
+  Prioritized YAML Backlog based off of the plan, the technical-architecture.md and current state of code that
+  breaks it down into accomplishable, verifiable tasks."
+- **LLM interpretation:** Explicit sprint start (Rule S1) for the Foundation sprint
+  (planning/sprint-1-c8ce67/implementation-plan.md section 2). Initialize per AGENTS.md 2.2, then write
+  `execution-plan.md` and `backlog.yaml` (AGENTS.md 2.4) and stop at the approval gate. No code before approval.
+- **Baseline checks:**
+  - `origin/main` exists at e8f6907 (PR #2 merge). Main worktree switched to `main` tracking it.
+  - Only `planning/sprint-1-c8ce67/sprint-manifest.yaml` exists, status `complete` (Rule S3 satisfied).
+- **Operations:**
+  - `git worktree add .worktrees/sprint-2-c04742 claude/project-thread-iwm4yv` (branch at e8f6907).
+  - Created `planning/sprint-2-c04742/sprint-manifest.yaml` (status `planning`) and this log.
+- **Verification:** `pwd` = `.worktrees/sprint-2-c04742`; `git branch --show-current` =
+  `claude/project-thread-iwm4yv`; `git status --short --branch` clean before artifacts were added.
+- **Deviations recorded:** branch name (session push restriction); missing `documentation/reference/` templates.
+
+## REQ-002 — 2026-12-29T19:05:00Z — Execution plan and backlog
+
+- **Discovery (read-only), current state of code:** the repo holds no application code: no `package.json`,
+  `tsconfig.json`, `src/`, `proto/`, `config/` or `.github/`. Present: `architecture.yaml`, `AGENTS.md`,
+  `CLAUDE.md`, `README.md` (says "Planning"), `LICENSE` (MIT), `.nvmrc` (22), `.gitignore` (already ignores
+  `node_modules/`, `/dist/`, `coverage/`, `.env*` except `.env.example`, `/sdk/`, `.worktrees/`),
+  `scripts/regenerate-sprint-index.py`, sprint-1 planning artifacts. Every Sprint 2 deliverable is greenfield.
+- **Discovery, external facts checked 2026-12-29:**
+  - SDK `cig-oss/starcitizen-sdk` tag `sc-5.0.5` (tag object de74b9e, commit 00ce583) is reachable with
+    `git clone`. Protos: `crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/{api,types}.proto`. Licence
+    files: `LICENSE`, `NOTICE`, `LICENSES/LicenseRef-StarCitizen-Developer-Terms.txt`,
+    `LICENSES/LicenseRef-CIG-Assets.txt`. (The GitHub REST API refuses this repo for this session; plain git works.)
+  - BitBrat drift check (technical-architecture 7.4): BitBrat `origin/main` is still `ee2c386`; nothing to record.
+  - npm latest stable: typescript 7.1.2, but ts-jest 29.4.16 needs `typescript <7` and typescript-eslint
+    8.79.0 needs `<6.1.0`. Plan pins **typescript 6.0.3**. Other latest: @grpc/grpc-js 1.14.7,
+    @grpc/proto-loader 0.8.1, ws 8.23.4, uuid 14.0.3, zod 4.6.7, pino 10.4.0, yaml 2.9.1, dotenv 18.0.10,
+    jest 30.5.2, eslint 10.17.0. Local Node is v22.24.0.
+- **Output:** `execution-plan.md` and `backlog.yaml` (14 items, all `approval: pending`).
+- **Decisions proposed for human approval (execution-plan section 11):** P-1 TypeScript 6.0.3 pin; P-2 the
+  durable validation script lives at `scripts/validate.sh` and the sprint's `validate_deliverable.sh` calls it;
+  P-3 the six v1 type names live in `src/types/sc-event-types.ts` so the whitelist loader can validate before
+  sprint 4's mapper exists; P-4 PR policy.
+- **State change:** sprint stays `planning`, waiting for approval.

@@ -1,0 +1,24 @@
+id: sprint-2-c04742
+title: "Foundation: buildable, testable sc-link scaffold"
+goal: >-
+  A real, buildable, testable TypeScript project with config loading, logging, the vendored SDK protos and CI,
+  so later sprints only add features (implementation-plan.md section 2, Sprint 2 bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-29T18:59:46Z"
+startedAt: "2026-12-29T18:59:46Z"
+completedAt: null
+status: planning
+completionMode: null
+blockers: []
+links:
+  branch: "claude/project-thread-iwm4yv"
+  pr: null
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#2-sprint-2-foundation"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for Sprint 2 of the v1 implementation plan (REQ-001).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-iwm4yv, so the worktree .worktrees/sprint-2-c04742 uses that branch (from main e8f6907).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and
+  backlog follow AGENTS.md 2.3.1 and 2.4 directly, and sprint-1-c8ce67's artifacts as the model.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).

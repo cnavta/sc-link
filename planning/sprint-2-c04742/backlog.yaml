@@ -1,0 +1,379 @@
+# Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-2-c04742-backlog
+  updated_at: '2026-12-29T19:05:00Z'
+  status_values:
+  - todo
+  - in-progress
+  - blocked
+  - done
+  - deferred
+  - cancelled
+  approval_values:
+  - not-required
+  - pending
+  - approved
+sprint:
+  id: sprint-2-c04742
+  goal: A real, buildable, testable TypeScript project with config loading, logging, the vendored SDK protos and CI, so later
+    sprints only add features.
+  status: planning
+  wip_limit: 1
+items:
+- id: BL-001
+  title: 'Project scaffold: package.json, lockfile, strict tsconfig, source layout'
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - package.json has name sc-link, version 0.0.0, license MIT, engines.node >=22, private true
+  - 'Scripts exist: build, start, test, test:component, lint'
+  - 'Runtime deps pinned in package-lock.json: @grpc/grpc-js, @grpc/proto-loader, ws, uuid, zod, pino, yaml, dotenv; dev deps:
+    typescript 6.0.3 (P-1), jest, ts-jest, @types/node, @types/ws, @types/jest, eslint, typescript-eslint; nothing else'
+  - tsconfig.json has strict true; tsconfig.build.json emits to dist/ and excludes tests
+  - Folders follow AGENTS.md section 6 (src/config, src/logging, src/types, src/testing; telemetry, filter and relay created
+    when first used)
+  - npm ci && npm run build succeed from a clean checkout
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-002
+  title: Jest and ts-jest with unit and component projects and coverage thresholds
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - jest.config.js runs *.test.ts as unit and *.component.test.ts as component
+  - npm test runs both; npm run test:component runs component only
+  - 'Coverage thresholds: 85% lines global, 90% lines for src/filter/ (technical-architecture 7.4); src/testing/ excluded
+    from coverage'
+  - A run below threshold fails (shown once by evidence, then reverted)
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-003
+  title: ESLint flat config with a production-must-not-import-src/testing rule
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - eslint.config.mjs uses typescript-eslint recommended rules on src/
+  - no-restricted-imports forbids importing src/testing/ from non-test production files
+  - 'Test: linting a production-path snippet that imports src/testing/ reports the rule; the same import from a *.test.ts
+    file does not'
+  - npm run lint passes on the repo
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-004
+  title: Vendor SDK sc-5.0.5 protos unmodified with licence files
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - proto/sc/game/telemetry/v1/api.proto and types.proto copied byte for byte from cig-oss/starcitizen-sdk tag sc-5.0.5 (crates/sc-telemetry-proto/proto/)
+  - proto/LICENSE, proto/NOTICE and proto/LICENSES/* copied from the same tag
+  - proto/SOURCE.md records repo URL, tag, commit 00ce583, source paths, SHA-256 per file, and states the files are unmodified
+  - 'Test: SHA-256 of each vendored proto equals SOURCE.md'
+  - 'Test: api.proto loads with @grpc/proto-loader (technical-architecture 4.5 options) and sc.game.telemetry.v1.GameTelemetryService.TelemetryStream
+    resolves; types.proto loads'
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-005
+  title: Config schema and loader for every architecture variable
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - Zod schema covers every variable in architecture.yaml configuration.env with the defaults in technical-architecture 5.5
+  - .env is read when present; real environment values win over .env
+  - 'Missing SC_TELEMETRY_PASSPHRASE, BITBRAT_GATEWAY_URL, BITBRAT_API_TOKEN, SC_LINK_PLAYER_ID: one error lists every missing
+    name (test with all missing and with each missing)'
+  - 'Invalid values rejected with the variable name: URL scheme not ws/wss, path not /ws/v1, non-integer or non-positive numbers,
+    unknown SC_LINK_GATEWAY_MODE, unknown LOG_LEVEL (one test each)'
+  - Defaults applied when optional vars are unset (test)
+  - SC_LINK_RAW_DROP parsed into a trimmed list, empty entries ignored (test)
+  - Non-loopback SC_TELEMETRY_ENDPOINT produces a warning; 127.0.0.1, localhost and ::1 do not (test)
+  - Config errors never contain secret values (test)
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-006
+  title: Whitelist loader and default whitelist file
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - src/types/sc-event-types.ts exports the six v1 type names (P-3)
+  - config/whitelist.yaml lists the six v1 types (architecture.yaml event-filter.v1_whitelist)
+  - 'Test: valid file loads into a set of types'
+  - 'Test: an unknown type is a startup error naming the entry'
+  - 'Test: an empty list is allowed and logs a warning'
+  - 'Test: a missing file gives an error naming the path; malformed YAML gives a clear error'
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-007
+  title: Logger with secret redaction and status-line helper
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - pino logger, JSON lines to stdout, level from LOG_LEVEL
+  - Redaction paths cover the passphrase and token fields; a value-based scrubber replaces the two secret values in messages
+    and error stacks
+  - Config is logged only through a redacting serializer
+  - 'Test: a config dump and an error whose message and stack contain both secrets produce output with neither value (technical-architecture
+    7.3)'
+  - Status-line helper formats telemetry state, gateway state and every counter in technical-architecture 5.4 (test); no timer
+    wiring this sprint
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-008
+  title: InternalEventV2 subset types
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - src/types/internal-event-v2.ts declares the fields sc-link writes (technical-architecture 4.2), with a header naming BitBrat
+    src/types/events.ts at commit ee2c386
+  - A typed constant equal to the technical-architecture 4.6 example compiles (type test under ts-jest)
+  - No runtime code in the file
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-009
+  title: Entry point with redacted startup summary and graceful shutdown
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-005
+  - BL-006
+  - BL-007
+  blocked_reason: null
+  acceptance:
+  - src/index.ts loads config and whitelist, logs one redacted startup summary, then idles with no network I/O
+  - SIGINT and SIGTERM exit 0 (unit test with injected signals for each)
+  - Config or whitelist error prints one aggregated message and exits 1 (unit test)
+  - Component test spawns node dist/index.js with a test env, waits for the startup line, sends SIGTERM, expects exit 0 and
+    no secret in output
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-010
+  title: .env.example and README developer section
+  priority: P2
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - .env.example lists every configuration variable with placeholder secrets and default values
+  - README status updated from Planning; README documents npm ci, build, lint, test, start and how to configure
+  - No real secret in either file (validation secret scan)
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-011
+  title: Validation script
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-002
+  - BL-003
+  - BL-004
+  - BL-009
+  blocked_reason: null
+  acceptance:
+  - 'scripts/validate.sh: npm ci, build, lint, test with coverage, start with a generated test .env and SIGTERM expecting
+    exit 0, run with required vars unset expecting exit 1 and every missing name, secret scan (P-2)'
+  - planning/sprint-2-c04742/validate_deliverable.sh checks sprint artifacts and YAML, then calls scripts/validate.sh
+  - validate_deliverable.sh passes locally; output recorded in verification-report.md
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-012
+  title: GitHub Actions CI workflow
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - .github/workflows/validate.yml runs scripts/validate.sh on push and pull_request with Node 22 (from .nvmrc)
+  - A run on the sprint branch succeeds; run URL recorded as evidence
+  - If the workflow push is refused for token scope, item is blocked and the file handed to the human
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-013
+  title: Bring architecture.yaml up to date
+  priority: P2
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - project.status moves from planning to in-development
+  - runtime records the pinned toolchain (TypeScript 6.x, Jest 30, ESLint flat config) and the validation entry point scripts/validate.sh
+  - Approved P-2 and P-3 recorded; YAML parses
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
+- id: BL-014
+  title: Verification, retro, learnings, publication and sprint index
+  priority: P1
+  status: todo
+  approval: pending
+  owner: partnership
+  dependencies:
+  - BL-001
+  - BL-002
+  - BL-003
+  - BL-004
+  - BL-005
+  - BL-006
+  - BL-007
+  - BL-008
+  - BL-009
+  - BL-010
+  - BL-011
+  - BL-012
+  - BL-013
+  blocked_reason: null
+  acceptance:
+  - verification-report.md reconciles every backlog item with evidence
+  - retro.md and key-learnings.md follow AGENTS.md 2.9.1
+  - publication.yaml records branch, head commit, push status and PR
+  - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
+  - Branch pushed
+  evidence: []
+  updated_at: '2026-12-29T19:05:00Z'
+  history:
+  - at: '2026-12-29T19:05:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
+      repo state
+    turn_id: REQ-002
