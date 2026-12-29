@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:21:56Z'
+  updated_at: '2026-12-29T20:22:44Z'
   status_values:
   - todo
   - in-progress
@@ -153,7 +153,7 @@ items:
 - id: BL-004
   title: Vendor SDK sc-5.0.5 protos unmodified with licence files
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -166,8 +166,12 @@ items:
   - 'Test: SHA-256 of each vendored proto equals SOURCE.md'
   - 'Test: api.proto loads with @grpc/proto-loader (technical-architecture 4.5 options) and sc.game.telemetry.v1.GameTelemetryService.TelemetryStream
     resolves; types.proto loads'
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - proto/sc/game/telemetry/v1/{api,types}.proto, proto/LICENSE, proto/NOTICE, proto/LICENSES/* from cig-oss/starcitizen-sdk
+    sc-5.0.5 (commit 00ce583)
+  - proto/SOURCE.md (source, tag, commit, SHA-256 per file)
+  - 'src/telemetry/proto-files.test.ts: 9 passing (6 hashes, SOURCE.md completeness, api.proto service, types.proto)'
+  updated_at: '2026-12-29T20:22:44Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -180,6 +184,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:22:03Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done
+    turn_id: REQ-005
+  - at: '2026-12-29T20:22:44Z'
+    from: in-progress
+    to: done
+    reason: Protos and licences vendored unmodified; hash and load tests pass
+    turn_id: REQ-005
 - id: BL-005
   title: Config schema and loader for every architecture variable
   priority: P0

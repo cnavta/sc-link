@@ -53,7 +53,7 @@
 - **State change:** all 14 items `approval: approved`; manifest and backlog sprint status `in-progress`.
   Work proceeds in backlog order with WIP limit 1.
 
-## REQ-004 — 2026-12-29T20:35:00Z — BL-001 to BL-003: scaffold, Jest, ESLint
+## REQ-004 — 2026-12-29T20:21:00Z — BL-001 to BL-003: scaffold, Jest, ESLint
 
 - **Work:** `package.json` (MIT, Node >=22, exact pins), `package-lock.json`, strict `tsconfig.json` +
   `tsconfig.build.json` (CommonJS output via `module: nodenext`), `jest.config.js` (unit and component
@@ -70,3 +70,12 @@
   not shipped). The suggested fix downgrades Jest; left as is and noted for the retro.
 - **Validation:** `npm run build` exit 0; `npx jest` 4 tests pass; `npm run lint` exit 0; coverage threshold
   failure demonstrated with a temporary file, then removed.
+
+## REQ-005 — 2026-12-29T20:22:44Z — BL-004: vendor SDK protos
+
+- **Operations:** `git clone --depth 1 --branch sc-5.0.5 https://github.com/cig-oss/starcitizen-sdk` into a
+  scratch directory outside the repo (commit 00ce583). Copied the two protos, `LICENSE`, `NOTICE` and
+  `LICENSES/*` into `proto/` unchanged; `sha256sum` of source and copy match.
+- **Files:** `proto/**`, `proto/SOURCE.md`, `src/telemetry/proto-files.test.ts`.
+- **Validation:** 9 tests pass (hashes, SOURCE.md completeness, `TelemetryStream` resolves as a server stream with
+  the technical-architecture 4.5 loader options, `types.proto` loads). `npm run lint` exit 0.
