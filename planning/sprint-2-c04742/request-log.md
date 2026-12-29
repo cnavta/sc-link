@@ -160,3 +160,13 @@
   `components.event-filter.type_names` (P-3).
 - **WIP note:** BL-013 ran while BL-012 waited on its first CI run; BL-012 had no remaining work, only the
   run result to observe.
+
+## REQ-015 — 2026-12-29T20:34:33Z — BL-014: verification and completion handoff
+
+- **CI:** BL-012 closed on two successful runs (c0ff73f, 7bb5021).
+- **Artifacts:** `verification-report.md` (all acceptance met, backlog reconciled, deviations DEV-001/DEV-003),
+  `retro.md` (OBS-001..004, PART-001, FOLLOW-001..002), `key-learnings.md` (LEARN-001..003),
+  `publication.yaml`; sprint index regenerated. Manifest and backlog sprint status `ready-for-handoff`.
+- **Validation:** `bash planning/sprint-2-c04742/validate_deliverable.sh` exit 0.
+- **Next:** push, open the PR to `main` (P-4), then the human reviews and declares completion. The sprint is not
+  `complete` until the human says so.

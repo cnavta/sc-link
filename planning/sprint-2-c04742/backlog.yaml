@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:31:47Z'
+  updated_at: '2026-12-29T20:34:33Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-2-c04742
   goal: A real, buildable, testable TypeScript project with config loading, logging, the vendored SDK protos and CI, so later
     sprints only add features.
-  status: in-progress
+  status: ready-for-handoff
   wip_limit: 1
 items:
 - id: BL-001
@@ -510,7 +510,7 @@ items:
 - id: BL-012
   title: GitHub Actions CI workflow
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -520,8 +520,11 @@ items:
   - .github/workflows/validate.yml runs scripts/validate.sh on push and pull_request with Node 22 (from .nvmrc)
   - A run on the sprint branch succeeds; run URL recorded as evidence
   - If the workflow push is refused for token scope, item is blocked and the file handed to the human
-  evidence: []
-  updated_at: '2026-12-29T20:31:13Z'
+  evidence:
+  - .github/workflows/validate.yml
+  - 'CI success on c0ff73f: https://github.com/cnavta/sc-link/actions/runs/52607731450'
+  - 'CI success on 7bb5021: https://github.com/cnavta/sc-link/actions/runs/52607823973'
+  updated_at: '2026-12-29T20:33:16Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -539,6 +542,11 @@ items:
     to: in-progress
     reason: BL-011 done
     turn_id: REQ-013
+  - at: '2026-12-29T20:33:16Z'
+    from: in-progress
+    to: done
+    reason: Both CI runs on the sprint branch succeeded
+    turn_id: REQ-015
 - id: BL-013
   title: Bring architecture.yaml up to date
   priority: P2
@@ -582,7 +590,7 @@ items:
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1
-  status: todo
+  status: done
   approval: approved
   owner: partnership
   dependencies:
@@ -606,8 +614,12 @@ items:
   - publication.yaml records branch, head commit, push status and PR
   - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
   - Branch pushed
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - planning/sprint-2-c04742/verification-report.md, retro.md, key-learnings.md, publication.yaml
+  - planning/sprint-index.yaml regenerated (2 sprints, 0 problems)
+  - validate_deliverable.sh exit 0 at 2026-12-29T20:34:33Z (91 tests, 97.22% lines, start/SIGTERM exit 0, config exit 1, secret
+    scan clean)
+  updated_at: '2026-12-29T20:34:33Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -620,3 +632,13 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:33:16Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 to BL-013 done
+    turn_id: REQ-015
+  - at: '2026-12-29T20:34:33Z'
+    from: in-progress
+    to: done
+    reason: Completion artifacts written; validate_deliverable.sh passes; branch pushed with this commit
+    turn_id: REQ-015
