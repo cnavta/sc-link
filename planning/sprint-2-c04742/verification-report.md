@@ -30,7 +30,7 @@
 | BL-011 Validation | done | `scripts/validate.sh` pass; sprint wrapper pass (section 4) |
 | BL-012 CI | done | two successful runs |
 | BL-013 architecture.yaml | done | YAML parses; tests reading it pass |
-| BL-014 Handoff | done at push | this report, retro, key-learnings, publication.yaml, sprint index |
+| BL-014 Handoff | done | this report, retro, key-learnings, publication.yaml, sprint index; PR #3 merged (8c520f9) with CI green on its head |
 
 No item is `blocked`, `deferred` or `cancelled`.
 
@@ -75,3 +75,7 @@ secret scan clean · ✅ Validation complete.
 
 - `npm audit`: moderate advisories in `glob`/`minimatch` via Jest 30.5 (dev only, not shipped). The suggested fix downgrades Jest.
 - CI uses `actions/checkout@v4` and `actions/setup-node@v4`; newer majors may exist. Runs succeed.
+
+## 7. Completion
+
+PR [#3](https://github.com/cnavta/sc-link/pull/3) merged 2026-12-29T20:39:30Z (8c520f9); CI succeeded on its head d0c0d81. Chris declared "Sprint complete" 2026-12-29T20:40:45Z (REQ-016): `status: complete`, `completionMode: normal`.

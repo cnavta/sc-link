@@ -1,5 +1,5 @@
 branch: claude/project-thread-iwm4yv
-headCommit: 7bb5021c  # last implementation commit before the completion artifacts; the completion commit is in request-log REQ-015
+headCommit: d0c0d81f0b91cfcbac8bc9a2698f671b72443cf5  # head of PR #3 when merged
 pushStatus: "succeeded"
 notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
@@ -10,3 +10,5 @@ pr:
   timing: at completion handoff (P-4, approved REQ-003)
   status: "created"
   url: "https://github.com/cnavta/sc-link/pull/3"
+  mergedAt: "2026-12-29T20:39:30Z"
+  mergeCommit: 8c520f985c7279bcda3e323b7ceefa6a8d75f402

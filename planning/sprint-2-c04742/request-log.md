@@ -172,3 +172,16 @@
   `complete` until the human says so.
 
 - **PR:** https://github.com/cnavta/sc-link/pull/3 opened to `main` (P-4), assigned to cnavta, review requested.
+
+## REQ-016 — 2026-12-29T20:40:45Z — Sprint complete
+
+- **Human intent (Chris):** "Sprint complete. Please finalize all sprint artifacts, complete the sprint, then commit
+  and push all remaining changes."
+- **Context:** PR #3 was merged by Chris at 2026-12-29T20:39:30Z (merge commit 8c520f9); CI succeeded on its head
+  d0c0d81 (runs 52608405812, 52608414013).
+- **Actions:** branch `claude/project-thread-iwm4yv` restarted from `origin/main` 8c520f9 (it held only merged
+  history). Manifest `status: complete`, `completionMode: normal`, `completedAt` set; backlog sprint status
+  `complete`; `publication.yaml` records the merge; verification report section 7 added; sprint index regenerated.
+- **Worktree cleanup (AGENTS.md 2.9):** after this commit is pushed, `.worktrees/sprint-2-c04742` is removed with
+  `git worktree remove` from the main worktree. `planning/sprint-2-c04742/` stays as the permanent record.
+- **Release:** none (version stays 0.0.0; release is a human task).
