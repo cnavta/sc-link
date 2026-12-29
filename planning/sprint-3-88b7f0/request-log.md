@@ -148,3 +148,12 @@
   logging and counters, starts it after the startup summary, and on SIGINT/SIGTERM logs, stops it and exits 0.
   The sprint-2 keep-alive interval is gone: the client's timers and channel keep the process alive.
 - **Validation:** typecheck, eslint pass; full Jest run with coverage passes thresholds.
+
+## REQ-015 — 2026-12-30T00:08:00Z — BL-012 soak check (P-6)
+
+- **Work:** `src/testing/soak-telemetry.ts` (compiled; `npm run soak:telemetry`): 1 200 frames of the
+  on-foot-contract fixture from the mock server through a real `TelemetryClient` under `node --expose-gc`;
+  fails unless every frame arrives once and in order, heap after GC grows < 5 MB between frames 200 and 1 200,
+  and the frame context size is unchanged. `--realtime` runs at 50 ms (a true 60 s).
+- **Validation:** accelerated: 1 200 frames, 0 out of order, 0.26 MB heap growth, context 3 → 3; realtime run
+  result recorded in backlog BL-012 evidence.

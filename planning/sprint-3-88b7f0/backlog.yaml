@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:23:26Z'
+  updated_at: '2026-12-29T22:24:55Z'
   status_values:
   - todo
   - in-progress
@@ -527,7 +527,7 @@ items:
 - id: BL-012
   title: 'Soak check: 60 s of frames at 20 frames/s with stable memory (P-6)'
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -540,8 +540,12 @@ items:
   - Exits non-zero unless every frame arrives in order, heap after GC grows less than 5 MB between frame 200 and frame 1200,
     and the frame context size is unchanged
   - npm run soak:telemetry runs it; --realtime runs 1200 frames at 50 ms (60 s) for a manual check
-  evidence: []
-  updated_at: '2026-12-29T22:23:26Z'
+  evidence:
+  - src/testing/soak-telemetry.ts; npm run soak:telemetry (package.json)
+  - 'Accelerated (2 ms): frames 1200, outOfOrder 0, ~2.6 s, heap growth 0.26 MB (< 5 MB), frame context entries 3 -> 3; 4
+    runs identical'
+  - '--realtime (50 ms, true 60 s): {"frames":1200,"outOfOrder":0,"seconds":60.242,"heapGrowthMB":0.26,"contextEntries":[3,3]}'
+  updated_at: '2026-12-29T22:24:55Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -559,6 +563,11 @@ items:
     to: in-progress
     reason: BL-006, BL-007 done; starting soak check
     turn_id: REQ-014
+  - at: '2026-12-29T22:24:55Z'
+    from: in-progress
+    to: done
+    reason: 1200 frames at 20 frames/s equivalent with stable memory
+    turn_id: REQ-015
 - id: BL-013
   title: Validation and CI extended
   priority: P0
