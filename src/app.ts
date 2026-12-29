@@ -2,6 +2,10 @@ import type { DestinationStream } from 'pino';
 import { ConfigError, loadConfig } from './config/load-config';
 import { WhitelistError, loadWhitelist } from './config/whitelist';
 import { createLogger } from './logging/logger';
+import type { Config } from './config/schema';
+import { emptyCounters, type StatusCounters } from './logging/status-line';
+import { TelemetryClient, grpcStreamFactory, type StreamFactory } from './telemetry/telemetry-client';
+import { attachTelemetryLogging } from './telemetry/telemetry-log';
 
 /** Vendored SDK schema version, recorded in every relayed event (technical-architecture 4.2). */
 export const SDK_SCHEMA_VERSION = 'sc.game.telemetry.v1@sc-5.0.5';
@@ -21,17 +25,24 @@ export interface AppDeps {
   writeError(text: string): void;
   /** Logger destination; defaults to stdout. */
   logDestination?: DestinationStream;
+  /** Telemetry transport; defaults to gRPC to SC_TELEMETRY_ENDPOINT. Tests inject a fake. */
+  telemetryTransport?: (config: Config) => StreamFactory;
 }
 
 export interface RunningApp {
   /** Resolves with the exit code once the app has shut down. */
   stopped: Promise<number>;
+  /** The telemetry client, once config has loaded. */
+  telemetry?: TelemetryClient;
+  /** Status-line counters since start. */
+  counters?: StatusCounters;
 }
 
 /**
- * sc-link entry logic for sprint 2: load and validate config and whitelist, log a redacted startup summary,
- * then idle (no network I/O yet) until SIGINT or SIGTERM, and exit 0. A config or whitelist problem prints
- * one message and exits 1.
+ * sc-link entry logic: load and validate config and whitelist, log a redacted startup summary, then run the
+ * telemetry client (sprint 3; frames are counted and logged at debug, nothing is relayed yet) until SIGINT or
+ * SIGTERM, stop it and exit 0. A config or whitelist problem prints one message and exits 1 without opening
+ * any connection.
  */
 export function startApp(deps: AppDeps): RunningApp {
   let resolveStopped!: (code: number) => void;
@@ -67,15 +78,22 @@ export function startApp(deps: AppDeps): RunningApp {
   });
   for (const warning of [...loaded.warnings, ...whitelist.warnings]) logger.warn(warning);
 
-  // Keeps the event loop alive until a shutdown signal; later sprints replace this with the pipeline.
-  const keepAlive = setInterval(() => undefined, 1 << 30);
+  const counters = emptyCounters();
+  const transport =
+    deps.telemetryTransport ??
+    ((c: Config) => grpcStreamFactory({ endpoint: c.telemetry.endpoint, passphrase: c.telemetry.passphrase }));
+  const telemetry = new TelemetryClient({ streamFactory: transport(config), stallMs: config.telemetry.stallMs });
+  attachTelemetryLogging(telemetry, logger, counters);
+
   let shuttingDown = false;
   const shutdown = (signal: Signal) => {
     if (shuttingDown) return;
     shuttingDown = true;
-    clearInterval(keepAlive);
     logger.info({ signal }, 'sc-link stopping');
-    finish(0);
+    telemetry.stop().then(
+      () => finish(0),
+      () => finish(0),
+    );
   };
   for (const signal of SHUTDOWN_SIGNALS) deps.signals.once(signal, () => shutdown(signal));
 
@@ -83,5 +101,7 @@ export function startApp(deps: AppDeps): RunningApp {
     { config, whitelist: [...whitelist.types], sdk: SDK_SCHEMA_VERSION, node: process.version },
     'sc-link started',
   );
-  return { stopped };
+  // The client's timers and channel keep the process alive until stop().
+  telemetry.start();
+  return { stopped, telemetry, counters };
 }

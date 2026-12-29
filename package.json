@@ -8,7 +8,7 @@
   "type": "commonjs",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -17,7 +17,8 @@
     "test:unit": "jest --selectProjects unit",
     "test:component": "npm run build && jest --selectProjects component",
     "lint": "eslint .",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "soak:telemetry": "npm run build && node --expose-gc dist/testing/soak-telemetry.js"
   },
   "dependencies": {
     "@grpc/grpc-js": "1.14.7",
@@ -31,7 +32,7 @@
   },
   "devDependencies": {
     "@types/jest": "30.0.0",
-    "@types/node": "22.20.8",
+    "@types/node": "24.19.5",
     "@types/ws": "8.18.2",
     "eslint": "10.17.0",
     "jest": "30.5.2",

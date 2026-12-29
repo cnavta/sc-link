@@ -1,0 +1,770 @@
+# Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-3-88b7f0-backlog
+  updated_at: '2026-12-29T23:55:47Z'
+  status_values:
+  - todo
+  - in-progress
+  - blocked
+  - done
+  - deferred
+  - cancelled
+  approval_values:
+  - not-required
+  - pending
+  - approved
+sprint:
+  id: sprint-3-88b7f0
+  goal: sc-link holds a stable TelemetryStream to the game and emits decoded frames, handling every documented failure without
+    crashing or retry-storming.
+  status: complete
+  wip_limit: 1
+items:
+- id: BL-001
+  title: Proto loader module for the vendored telemetry service
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - src/telemetry/proto-loader.ts loads proto/sc/game/telemetry/v1/api.proto once with the technical-architecture 4.5 options
+    (enums String, longs String, defaults false, oneofs true, includeDirs proto)
+  - Exports the GameTelemetryService definition, a grpc-js client constructor and the TelemetryStreamResponse serialize/deserialize
+    functions
+  - Resolves proto/ relative to the package root so it works from src/ (ts-jest) and dist/ (node)
+  - src/telemetry/proto-files.test.ts uses the shared options instead of its own copy; existing hash and load tests still
+    pass
+  evidence:
+  - src/telemetry/proto-loader.ts, src/telemetry/frame-types.ts
+  - 'src/telemetry/proto-files.test.ts: 11 tests pass (adds loader and camelCase option tests)'
+  updated_at: '2026-12-29T22:12:02Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting proto loader
+    turn_id: REQ-003
+  - at: '2026-12-29T22:12:02Z'
+    from: in-progress
+    to: done
+    reason: Proto loader shared by production code and tests; tests pass
+    turn_id: REQ-004
+- id: BL-002
+  title: Fixture frames with an encode/decode schema check
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - 'src/testing/fixtures/frames/ holds hand-written proto-JSON (lowerCamelCase, P-5), no game captures: in-menu (header +
+    game only), on-foot with location and tracked contract with details, same contract revision without details, new contract
+    revision, seated in a vehicle, each of the six GameEventType events, a frame with two events'
+  - src/testing/fixtures.ts loads fixtures by name and builds sequences of frames with increasing header.sequence
+  - A unit test encodes and decodes every fixture through the vendored protos and fails on any unknown field or any difference
+    after the round trip
+  - Sequences above 2^53 are written as strings and survive the round trip
+  evidence:
+  - src/testing/fixtures/frames/*.json (13 fixtures), src/testing/fixtures.ts
+  - 'src/testing/fixtures.test.ts: 18 tests pass (round trip per fixture, misspelled field fails, six event types, uint64
+    > 2^53)'
+  - 'DEV-001: decodeFrame strips synthetic oneof markers (_field) that oneofs:true adds for proto3 optional fields; proto-files.test.ts
+    13/13'
+  updated_at: '2026-12-29T22:13:26Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:12:02Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done; starting fixtures
+    turn_id: REQ-004
+  - at: '2026-12-29T22:13:26Z'
+    from: in-progress
+    to: done
+    reason: 13 fixtures round-trip through the vendored protos
+    turn_id: REQ-005
+- id: BL-003
+  title: Reconnect backoff with jitter
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - 'src/telemetry/backoff.ts: delay(attempt) = min(30000, 1000 * 2^attempt) * jitter, jitter uniform in [0.8, 1.2] from an
+    injected random(), result capped at 30000 ms'
+  - 'Unit: at random=0.5 the sequence is 1, 2, 4, 8, 16, 30, 30 s; reset() returns to 1 s'
+  - 'Unit: at random=0 and random close to 1 every delay is within +/-20% of its base and never above 30 s'
+  - Module has no telemetry-specific imports so sprint 5 can reuse it for the gateway
+  evidence:
+  - src/telemetry/backoff.ts (no telemetry imports; reusable by sprint 5)
+  - 'src/telemetry/backoff.test.ts: 9 tests pass (1,2,4,8,16,30,30 s; reset; ±20% bounds at 4 random values; extremes; finite
+    after 5000 attempts)'
+  updated_at: '2026-12-29T22:14:07Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:13:26Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting backoff
+    turn_id: REQ-005
+  - at: '2026-12-29T22:14:07Z'
+    from: in-progress
+    to: done
+    reason: Backoff sequence, cap and jitter bounds verified
+    turn_id: REQ-006
+- id: BL-004
+  title: Pure connection state-transition table (P-1)
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-003
+  blocked_reason: null
+  acceptance:
+  - src/telemetry/telemetry-state.ts exports the states connecting, waiting_for_game, auth_failed, throttled, streaming, stalled,
+    stopped and a pure transition(state, input) returning the next state, the wait before connecting and whether to reset
+    backoff
+  - 'Inputs cover: first frame, each gRPC status (UNAVAILABLE, UNAUTHENTICATED, RESOURCE_EXHAUSTED, OK/clean end, unknown
+    codes), stall timeout, first-frame timeout (P-3), stop'
+  - Table test covers every row of execution-plan section 4, including mid-stream UNAUTHENTICATED and an unknown numeric code
+  - auth_failed wait is always >= 30000 ms and throttled wait >= 2000 ms, asserted over many random() values
+  - Entering streaming resets backoff; unknown codes behave like waiting_for_game and report the code
+  evidence:
+  - src/telemetry/telemetry-state.ts (pure transition table, P-1)
+  - 'src/telemetry/telemetry-state.test.ts: 35 tests pass (every row, mid-stream UNAUTHENTICATED, OK/INTERNAL/UNKNOWN/DEADLINE_EXCEEDED/99,
+    P-3 first-frame timeout, stop from every state, only connecting->streaming resets backoff)'
+  - auth_failed (30 s) and throttled (2 s) waits are fixed constants, not drawn from random(), so the >= bounds hold for any
+    random value
+  updated_at: '2026-12-29T22:14:51Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:14:08Z'
+    from: todo
+    to: in-progress
+    reason: BL-003 done; starting state table
+    turn_id: REQ-006
+  - at: '2026-12-29T22:14:51Z'
+    from: in-progress
+    to: done
+    reason: Every row of the plan's state table covered
+    turn_id: REQ-007
+- id: BL-005
+  title: 'Frame context: sequence tracking, resend detection, contract cache (P-4)'
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-002
+  blocked_reason: null
+  acceptance:
+  - src/telemetry/frame-context.ts tracks the last header.sequence per linkSessionId, compared as BigInt
+  - 'A frame whose sequence is not greater than the last one is a resend: its events are dropped, droppedAsResend is incremented
+    by the number of events, and it is not emitted as a new frame'
+  - 'Contract details are kept by revision: kept across frames without details, replaced when a new revision brings details,
+    cleared when actor.state.trackedContract is absent'
+  - reset(linkSessionId) clears sequence and contract state; the context holds a constant number of entries regardless of
+    frame count
+  - Unit tests cover each rule with fixture frames, including sequences above 2^53
+  evidence:
+  - src/telemetry/frame-context.ts
+  - 'src/telemetry/frame-context.test.ts: 11 tests pass (increasing, repeat/lower = resend with event count, BigInt above
+    2^53, details kept/replaced/cleared, resend leaves contract, reset per session, constant size over 5000 frames)'
+  - The verdict reports droppedEvents; the client adds it to the droppedAsResend counter (BL-008)
+  updated_at: '2026-12-29T22:15:33Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:14:51Z'
+    from: todo
+    to: in-progress
+    reason: BL-002 done; starting frame context
+    turn_id: REQ-007
+  - at: '2026-12-29T22:15:33Z'
+    from: in-progress
+    to: done
+    reason: Sequence, resend and contract rules verified
+    turn_id: REQ-008
+- id: BL-006
+  title: Mock telemetry server with every technical-architecture 7.2 capability
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-001
+  - BL-002
+  blocked_reason: null
+  acceptance:
+  - src/testing/mock-telemetry-server.ts runs a grpc-js server on 127.0.0.1 port 0 serving the vendored GameTelemetryService
+    (TelemetryStream only)
+  - Streams a scripted list of frames at a configurable interval; checks authorization metadata against an expected passphrase
+  - Can fail with UNAUTHENTICATED, RESOURCE_EXHAUSTED or UNAVAILABLE on connect or after N frames; can go silent; can repeat
+    a sequence; can stop and restart on the same port; records connect count and received metadata
+  - close() releases the port and all timers; a self-test exercises each capability with a raw grpc-js client
+  evidence:
+  - src/testing/mock-telemetry-server.ts
+  - 'src/testing/mock-telemetry-server.component.test.ts: 14 tests pass, --detectOpenHandles clean, stable over 3 repeated
+    runs (order + interval, auth check, 3 codes on connect, 3 codes mid-stream, silence, resend, clean end, restart on same
+    port with sequence reset, regenerate passphrase, dropAll, stop)'
+  updated_at: '2026-12-29T22:17:09Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:15:33Z'
+    from: todo
+    to: in-progress
+    reason: BL-001, BL-002 done; starting mock telemetry server
+    turn_id: REQ-008
+  - at: '2026-12-29T22:17:09Z'
+    from: in-progress
+    to: done
+    reason: Every 7.2 capability exercised by a raw grpc-js client
+    turn_id: REQ-009
+- id: BL-007
+  title: 'Telemetry client: metadata auth, typed events, linkSessionId, timers, clean stop'
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-001
+  - BL-003
+  - BL-004
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - 'src/telemetry/telemetry-client.ts opens TelemetryStream to SC_TELEMETRY_ENDPOINT with insecure channel credentials (the
+    SDK service is plaintext) and metadata authorization: Bearer <passphrase>'
+  - 'Emits typed events: state (from, to, reason, code?, waitMs?) and frame (decoded frame, linkSessionId, frame context);
+    a new UUID linkSessionId is made on each successful connect (first frame)'
+  - 'Executes telemetry-state decisions: waits via the backoff/fixed delays, stall timer re-armed on every frame while streaming,
+    first-frame timeout in connecting (P-3)'
+  - 'grpc-js internal retries do not add hidden retry loops: each attempt closes its call and channel before the next wait'
+  - stop() cancels the call, closes the channel, clears every timer and resolves; after stop no event is emitted and jest.getTimerCount()
+    is 0
+  - Unit tests with a fake stream factory and Jest fake timers cover stall, first-frame timeout, every status path and stop()
+    in every state
+  evidence:
+  - 'src/telemetry/telemetry-client.ts (TelemetryClient + grpcStreamFactory: insecure channel per attempt, authorization:
+    Bearer metadata, closed with its call)'
+  - 'src/telemetry/telemetry-client.test.ts: 26 tests pass (backoff 1..30 s and reset, auth_failed exactly 30 s at 3 random
+    values, mid-stream UNAUTHENTICATED, throttled 2 s, OK/INTERNAL/UNKNOWN/99, stall + re-arm, P-3 first-frame timeout with
+    backoff, new linkSessionId per connect, resend drop, contract carry-over, late callbacks ignored, stop() in 6 states leaves
+    0 timers)'
+  - linkSessionId uses node:crypto randomUUID (UUID v4), no new dependency
+  updated_at: '2026-12-29T22:18:55Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:17:09Z'
+    from: todo
+    to: in-progress
+    reason: BL-001, BL-003, BL-004, BL-005 done; starting telemetry client
+    turn_id: REQ-009
+  - at: '2026-12-29T22:18:55Z'
+    from: in-progress
+    to: done
+    reason: Client executes the state table; every status path, timer and stop() verified with a fake transport
+    turn_id: REQ-010
+- id: BL-008
+  title: State-change logging, hints and status counters
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-007
+  blocked_reason: null
+  acceptance:
+  - 'One info line per state change (never per attempt) with the 5.1 hint: waiting_for_game names all three causes (game not
+    running, telemetry off, no passphrase set in game)'
+  - auth_failed logs one error per episode telling the user to check SC_TELEMETRY_PASSPHRASE, without the value
+  - Unknown gRPC codes are logged with their code; frames are logged only at debug
+  - frames and droppedAsResend status counters are incremented by the client
+  - 'Unit test with CaptureStream: a 200-frame run at LOG_LEVEL=info yields only state-change lines'
+  evidence:
+  - src/telemetry/telemetry-log.ts (attachTelemetryLogging, STATE_HINTS)
+  - 'src/telemetry/telemetry-log.test.ts: 6 tests pass (200 frames at info = 3 state lines only; outage over 6 retries logged
+    once with all three causes; auth_failed one error per episode naming SC_TELEMETRY_PASSPHRASE, value absent; UNKNOWN_99
+    by name; frames/eventsSeen/droppedAsResend counters; frames at debug only; linkSessionId on streaming)'
+  - src/testing/fake-telemetry-transport.ts shared by the client and logging unit tests
+  updated_at: '2026-12-29T22:20:02Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:18:55Z'
+    from: todo
+    to: in-progress
+    reason: BL-007 done; starting state logging and counters
+    turn_id: REQ-010
+  - at: '2026-12-29T22:20:02Z'
+    from: in-progress
+    to: done
+    reason: State logging suppresses per-attempt lines; counters wired
+    turn_id: REQ-011
+- id: BL-009
+  title: Component tests against the mock telemetry server
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-006
+  - BL-007
+  - BL-008
+  blocked_reason: null
+  acceptance:
+  - 'src/telemetry/telemetry-client.component.test.ts: frames arrive in order; wrong passphrase -> auth_failed; RESOURCE_EXHAUSTED
+    -> throttled; mid-stream UNAUTHENTICATED -> auth_failed'
+  - Server restart -> reconnect with a new linkSessionId; silence -> stalled -> reconnect; repeated sequence dropped and counted
+  - 20 connect/drop cycles leave no leaked timers, listeners or channels; jest --selectProjects component --detectOpenHandles
+    is clean
+  - Waits use shortened constructor options and event waits, never real sleeps over 100 ms
+  evidence:
+  - 'src/telemetry/telemetry-client.component.test.ts: 11 tests pass (order + bearer header, wrong passphrase with >= scaled
+    30 s spacing, throttled, nothing listening -> waiting_for_game with growing backoff, mid-stream UNAUTHENTICATED, mid-stream
+    UNAVAILABLE, server restart -> new linkSessionId and sequence 1 not a resend, silence -> stalled -> reconnect, P-3 first-frame
+    timeout, resend dropped, 20 connect/drop cycles)'
+  - 'jest --selectProjects component --detectOpenHandles: 27/27, no open handles, 5 consecutive runs stable'
+  updated_at: '2026-12-29T22:21:15Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:20:02Z'
+    from: todo
+    to: in-progress
+    reason: BL-006, BL-007, BL-008 done; starting component tests
+    turn_id: REQ-011
+  - at: '2026-12-29T22:21:15Z'
+    from: in-progress
+    to: done
+    reason: All component scenarios pass against real grpc-js; leak-free
+    turn_id: REQ-012
+- id: BL-010
+  title: Secret invariant over every telemetry path
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-008
+  - BL-009
+  blocked_reason: null
+  acceptance:
+  - Logs and thrown errors captured over startup, auth_failed, throttled, waiting_for_game, unknown code, stall and stop contain
+    neither the passphrase nor the token (technical-architecture 7.3)
+  - Covers a gRPC error whose details string contains the passphrase (scrubbed by the logger)
+  - Runs at both unit and component level
+  evidence:
+  - 'src/telemetry/telemetry-secrets.test.ts: 3 tests pass (auth_failed, throttled, waiting_for_game, unknown code, streaming,
+    resend, stalled, stopped at debug; error carrying the passphrase scrubbed; thrown client error)'
+  - 'src/telemetry/telemetry-secrets.component.test.ts: 1 test passes, 3 runs stable (server status details containing the
+    passphrase on connect and mid-stream, throttled, unavailable, INTERNAL, stall, regenerate -> auth_failed, stop)'
+  - Mock server ConnectionBehaviour.failDetails added for this test
+  updated_at: '2026-12-29T22:22:15Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:21:15Z'
+    from: todo
+    to: in-progress
+    reason: BL-008, BL-009 done; starting secret invariant tests
+    turn_id: REQ-012
+  - at: '2026-12-29T22:22:15Z'
+    from: in-progress
+    to: done
+    reason: Secrets absent over every telemetry path, unit and component
+    turn_id: REQ-013
+- id: BL-011
+  title: Wire the telemetry client into npm start (P-2)
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-007
+  - BL-008
+  blocked_reason: null
+  acceptance:
+  - src/app.ts starts the client after config load and stops it on SIGINT/SIGTERM before exiting 0; the keep-alive interval
+    is replaced by the client
+  - 'Unit: injected signal stops the client, exit 0, no live timers; config error still exits 1 without starting it'
+  - 'Component: spawned dist/index.js with no game logs telemetry state waiting_for_game once and exits 0 on SIGTERM with
+    no secret in output'
+  evidence:
+  - 'src/app.ts: TelemetryClient + attachTelemetryLogging started after the startup summary; shutdown logs, awaits telemetry.stop(),
+    exits 0; telemetryTransport injectable'
+  - 'src/app.test.ts: 10 tests pass (adds: client started after summary and counts frames; SIGTERM/SIGINT stop with 0 timers;
+    config error opens no connection)'
+  - 'src/index.component.test.ts: spawned dist/index.js with SC_TELEMETRY_ENDPOINT at a closed loopback port logs waiting_for_game,
+    exits 0 on SIGTERM, logs telemetry state stopped, no secret'
+  updated_at: '2026-12-29T22:23:26Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:22:15Z'
+    from: todo
+    to: in-progress
+    reason: BL-007, BL-008 done; starting app wiring
+    turn_id: REQ-013
+  - at: '2026-12-29T22:23:26Z'
+    from: in-progress
+    to: done
+    reason: npm start now runs the telemetry client and stops it on signals
+    turn_id: REQ-014
+- id: BL-012
+  title: 'Soak check: 60 s of frames at 20 frames/s with stable memory (P-6)'
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-006
+  - BL-007
+  blocked_reason: null
+  acceptance:
+  - src/testing/soak-telemetry.ts (compiled) streams 1200 frames from the mock server at 2 ms intervals to a TelemetryClient
+    under node --expose-gc
+  - Exits non-zero unless every frame arrives in order, heap after GC grows less than 5 MB between frame 200 and frame 1200,
+    and the frame context size is unchanged
+  - npm run soak:telemetry runs it; --realtime runs 1200 frames at 50 ms (60 s) for a manual check
+  evidence:
+  - src/testing/soak-telemetry.ts; npm run soak:telemetry (package.json)
+  - 'Accelerated (2 ms): frames 1200, outOfOrder 0, ~2.6 s, heap growth 0.26 MB (< 5 MB), frame context entries 3 -> 3; 4
+    runs identical'
+  - '--realtime (50 ms, true 60 s): {"frames":1200,"outOfOrder":0,"seconds":60.242,"heapGrowthMB":0.26,"contextEntries":[3,3]}'
+  updated_at: '2026-12-29T22:24:55Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:23:26Z'
+    from: todo
+    to: in-progress
+    reason: BL-006, BL-007 done; starting soak check
+    turn_id: REQ-014
+  - at: '2026-12-29T22:24:55Z'
+    from: in-progress
+    to: done
+    reason: 1200 frames at 20 frames/s equivalent with stable memory
+    turn_id: REQ-015
+- id: BL-013
+  title: Validation and CI extended
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-009
+  - BL-011
+  - BL-012
+  blocked_reason: null
+  acceptance:
+  - 'scripts/validate.sh keeps every sprint-2 step and adds: component Jest run with --detectOpenHandles, npm run soak:telemetry,
+    and a waiting_for_game assertion in the runtime check'
+  - planning/sprint-3-88b7f0/validate_deliverable.sh checks sprint artifacts, YAML and backlog evidence, then calls scripts/validate.sh
+  - validate_deliverable.sh passes locally; the GitHub Actions run on the pushed branch passes
+  evidence:
+  - scripts/validate.sh (open-handle run, soak, waiting_for_game runtime check); planning/sprint-3-88b7f0/validate_deliverable.sh
+  - 'bash scripts/validate.sh: exit 0 locally (233 tests, 98.04% lines)'
+  - 'GitHub Actions validate on 497eda7: success, https://github.com/cnavta/sc-link/actions/runs/52627076986'
+  - validate_deliverable.sh full pass recorded under BL-016 once completion artifacts exist
+  updated_at: '2026-12-29T22:26:09Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:26:09Z'
+    from: todo
+    to: done
+    reason: validate.sh extended and green locally and in CI
+    turn_id: REQ-016
+- id: BL-014
+  title: architecture.yaml and README updated for the telemetry client
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-007
+  - BL-012
+  blocked_reason: null
+  acceptance:
+  - 'architecture.yaml components.telemetry-client records: plaintext loopback channel, state list incl. the first-frame timeout
+    (P-3), per-session frame context (P-4), camelCase decoded field names and SC_LINK_RAW_DROP paths (P-5), pure state module
+    (P-1)'
+  - README explains enabling game telemetry, the passphrase and each telemetry state with what to do
+  - .env.example shows a camelCase SC_LINK_RAW_DROP example
+  evidence:
+  - 'architecture.yaml components.telemetry-client: implementation, transport, states (P-1, P-3), frame_context (P-4), decoding
+    (P-5, DEV-001); runtime.soak (P-6); SC_LINK_RAW_DROP camelCase'
+  - 'README: status, Connecting to Star Citizen (setup + state table), soak command, layout'
+  - '.env.example: passphrase source, stall/first-frame note, camelCase SC_LINK_RAW_DROP example (env-example test passes,
+    src/config 58/58)'
+  updated_at: '2026-12-29T22:26:49Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:26:09Z'
+    from: todo
+    to: in-progress
+    reason: BL-007, BL-012 done; starting docs
+    turn_id: REQ-016
+  - at: '2026-12-29T22:26:49Z'
+    from: in-progress
+    to: done
+    reason: architecture.yaml, README and .env.example updated
+    turn_id: REQ-017
+- id: BL-015
+  title: Optional manual check against the running game
+  priority: P3
+  status: deferred
+  approval: approved
+  owner: partnership
+  dependencies:
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - With the game running and telemetry on, npm start reaches streaming, a wrong passphrase shows auth_failed, closing the
+    game shows waiting_for_game and reopening it reconnects
+  - Observations logged in request-log.md without any secret; never blocks sprint completion (may be deferred by Chris)
+  evidence:
+  - 'Partial manual observation (via the project chat, 2026-12-29): WSL2 run -> waiting_for_game (UNAVAILABLE), the documented
+    state for an unreachable service; README troubleshooting note added'
+  updated_at: '2026-12-29T23:55:47Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T23:55:47Z'
+    from: todo
+    to: deferred
+    reason: 'Chris declared Sprint complete with this optional item open (human direction). A live check was started: sc-link
+      run inside WSL2 got UNAVAILABLE on 127.0.0.1:2942 while the game and SDK viewer worked on Windows (WSL2 loopback is
+      not Windows loopback); no passing run was reported, so it is not recorded as passed'
+    turn_id: REQ-021
+- id: BL-016
+  title: Verification, retro, learnings, publication and sprint index
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-013
+  - BL-014
+  blocked_reason: null
+  acceptance:
+  - verification-report.md reconciles every backlog item; retro.md and key-learnings.md follow AGENTS.md 2.9.1
+  - publication.yaml records branch, head commit, push status and PR (P-7)
+  - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
+  evidence:
+  - verification-report.md, retro.md, key-learnings.md, publication.yaml; planning/sprint-index.yaml regenerated (3 sprints,
+    0 problems)
+  - 'bash planning/sprint-3-88b7f0/validate_deliverable.sh: exit 0 (233 tests, 98.04% lines, 28 component tests no open handles,
+    soak ok, runtime waiting_for_game ok, config check ok, secret scan ok)'
+  updated_at: '2026-12-29T22:28:25Z'
+  history:
+  - at: '2026-12-29T20:50:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
+      on main b2516fe
+    turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:26:49Z'
+    from: todo
+    to: in-progress
+    reason: BL-013, BL-014 done; starting verification and completion artifacts
+    turn_id: REQ-017
+  - at: '2026-12-29T22:28:25Z'
+    from: in-progress
+    to: done
+    reason: Completion artifacts written; validate_deliverable.sh passes
+    turn_id: REQ-018
+- id: BL-017
+  title: Move the toolchain and CI from Node 22 to Node 24 (current LTS)
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - .nvmrc is 24; package.json engines.node is >=24; architecture.yaml runtime.node is >=24; README says Node 24
+  - '@types/node pinned to the current 24.x release (exact), lockfile updated, nothing else changes'
+  - Every pinned dependency supports Node 24 (engines checked and recorded)
+  - CI (setup-node from .nvmrc) runs Node 24 and passes on the PR head
+  - scripts/validate.sh and validate_deliverable.sh pass locally under Node 24
+  evidence:
+  - .nvmrc 24; package.json engines >=24 and @types/node 24.19.5; architecture.yaml runtime.node >=24; README
+  - Engines of every pinned dependency allow Node 24 (request-log REQ-020)
+  - 'Node v24.24.0 / npm 11.21.3: bash scripts/validate.sh exit 0 (233/233 tests, 98.04% lines, no open handles, soak +0.32
+    MB)'
+  - 'CI validate on e4a05e4 ran Node v24.24.0 (setup-node resolved .nvmrc as 24): success, https://github.com/cnavta/sc-link/actions/runs/52632675012'
+  - 'validate_deliverable.sh under Node 24: exit 0'
+  updated_at: '2026-12-29T23:00:55Z'
+  history:
+  - at: '2026-12-29T22:59:53Z'
+    from: null
+    to: todo
+    reason: 'Human follow-up: fold the Node 24 move into sprint 3 (approved by the request itself)'
+    turn_id: REQ-020
+  - at: '2026-12-29T22:59:53Z'
+    from: todo
+    to: in-progress
+    reason: Starting Node 24 move
+    turn_id: REQ-020
+  - at: '2026-12-29T23:00:55Z'
+    from: in-progress
+    to: done
+    reason: Node 24 toolchain validated locally; CI result recorded with the PR head
+    turn_id: REQ-020

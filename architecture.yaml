@@ -43,7 +43,7 @@ llm_guidance:
     v1_technical_architecture: planning/sprint-1-c8ce67/technical-architecture.md
 runtime:
   language: TypeScript (strict)
-  node: '>=22'
+  node: '>=24'  # current LTS; moved from 22 in sprint-3-88b7f0 (REQ-020)
   test_framework: jest
   deployment: Runs as a local process on the player's machine (no cloud deployment).
   toolchain:
@@ -57,6 +57,7 @@ runtime:
     test: Jest 30 + ts-jest, projects unit (*.test.ts) and component (*.component.test.ts); ts-jest type-checks tests.
     lint: ESLint 10 flat config + typescript-eslint; production code may not import src/testing/.
     coverage: 85% lines overall, 90% lines for src/filter/; src/testing/ excluded.
+    soak: npm run soak:telemetry (src/testing/soak-telemetry.ts), run by scripts/validate.sh (sprint-3 P-6).
   validation:
     entry_point: scripts/validate.sh
     ci: .github/workflows/validate.yml runs scripts/validate.sh on every push and pull request.
@@ -71,6 +72,31 @@ components:
       - Default stream rate is 20 frames per second; discrete events are in each frame's events list.
       - The six native events (GameEventType) carry a type only; context comes from the same frame.
       - The .proto files are vendored unmodified under proto/ with the SDK LICENSE and NOTICE, and loaded at runtime.
+    implementation: src/telemetry/ (sprint-3-88b7f0)
+    transport: >-
+      Plaintext gRPC (insecure channel credentials): the game's service does not encrypt (SDK
+      docs/telemetry-service.md). One channel per attempt, closed with its call, so grpc-js never retries on its
+      own and the state table's waits are the only retry policy.
+    states:
+      table: >-
+        src/telemetry/telemetry-state.ts, a pure transition function the client executes (sprint-3 P-1).
+        connecting, streaming, waiting_for_game (UNAVAILABLE, clean end, any unknown code; backoff 1 s to 30 s,
+        x2, +/-20% jitter), auth_failed (UNAUTHENTICATED on connect or mid-stream; fixed 30 s), throttled
+        (RESOURCE_EXHAUSTED; fixed 2 s), stalled, stopped.
+      stall: >-
+        SC_TELEMETRY_STALL_MS without a frame. In streaming it is a stall (reconnect at once); in connecting it
+        is a first-frame timeout (sprint-3 P-3, reconnect with backoff), so a call that opens but never sends
+        a frame can't hang.
+      logging: One line per real state change (auth_failed at error); retry attempts and frames at debug only.
+    frame_context: >-
+      Per linkSessionId (UUID v4 per successful connect) and reset on reconnect (sprint-3 P-4): last
+      header.sequence (compared as BigInt; not greater = resend, events dropped and counted) and the last
+      ActorContract.details by revision.
+    decoding: >-
+      proto-loader with the technical-architecture 4.5 options and keepCase left false, so decoded frames,
+      fixtures and rawPayload use lowerCamelCase field names (sprint-3 P-5); SC_LINK_RAW_DROP paths use the
+      same spelling (actor.state.uecBalance). The decoder strips the synthetic oneof markers (_field) that
+      oneofs:true adds for proto3 optional fields (sprint-3 DEV-001).
   event-filter:
     description: Applies the whitelist to telemetry events.
     config: Whitelist is configuration, not code (SC_LINK_WHITELIST, default config/whitelist.yaml).
@@ -120,7 +146,7 @@ configuration:
     - SC_LINK_PLAYER_ID            # required, identity.external.id (never the in-game name)
     - SC_LINK_CHANNEL              # optional routing hint
     - SC_LINK_EGRESS_DESTINATION   # optional, default api-gateway
-    - SC_LINK_RAW_DROP             # optional, comma list of frame paths dropped from rawPayload
+    - SC_LINK_RAW_DROP             # optional, comma list of camelCase frame paths dropped from rawPayload
     - SC_LINK_MAX_EVENTS_PER_SEC   # default 10
     - SC_LINK_BUFFER_SIZE          # default 500
     - LOG_LEVEL                    # default info

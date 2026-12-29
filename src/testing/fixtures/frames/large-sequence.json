@@ -1,0 +1,10 @@
+{
+  "header": {
+    "sequence": "9007199254740993",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  }
+}

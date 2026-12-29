@@ -1,0 +1,12 @@
+branch: claude/project-thread-cx6kaf
+headCommit: e4a05e40cc746feacef85295eb2e3bf1888a05cb  # Node 24 follow-up commit; PR #5 head
+pushStatus: "succeeded"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Commits were pushed as made (environment requirement, as in sprints 1 and 2).
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-7, approved REQ-003)
+  status: "created"  # open and green at sprint completion; merge is the human's
+  url: "https://github.com/cnavta/sc-link/pull/5"

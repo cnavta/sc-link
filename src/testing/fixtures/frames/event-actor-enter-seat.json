@@ -1,0 +1,47 @@
+{
+  "header": {
+    "sequence": "204",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+      "crewRole": "ACTOR_CREW_ROLE_PILOT",
+      "seatName": "Pilot Seat",
+      "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+      "playerName": "FixturePilot",
+      "uecBalance": "125000",
+      "location": {
+        "hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.crusader",
+            "displayName": "Crusader"
+          }
+        ]
+      }
+    }
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_ENTER_SEAT"
+      }
+    ]
+  },
+  "vehicle": {
+    "state": {
+      "name": "Fixture Runner",
+      "className": "FIXT_Runner",
+      "manufacturer": "Fixture Works",
+      "type": "VEHICLE_TYPE_SPACESHIP"
+    }
+  }
+}
