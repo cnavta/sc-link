@@ -1,0 +1,80 @@
+name: sc-link
+description: >-
+  A local Node/TypeScript relay that reads the Star Citizen telemetry API on the player's machine and forwards
+  whitelisted events to a BitBrat Platform through its api-gateway.
+project:
+  name: sc-link
+  version: 0.0.0
+  status: planning
+  description: >
+    Runs beside the Star Citizen client. Subscribes to the local telemetry gRPC stream, keeps only whitelisted
+    discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
+  owners:
+    - cnavta
+llm_guidance:
+  intent: >
+    Give coding agents the architectural context, invariants and open decisions for sc-link. This file is the
+    canonical source of truth (see AGENTS.md precedence).
+  default_system_prompt: >
+    You are an experienced Lead Engineer building sc-link. Follow architecture.yaml strictly and justify any
+    deviation clearly.
+  glossary:
+    telemetry_api: The Star Citizen SDK telemetry gRPC service exposed by the game client on the local machine.
+    frame: One message on the telemetry stream; discrete events arrive in the frame's events list.
+    whitelist: The explicit list of telemetry event types sc-link may relay. Anything not listed is dropped.
+    gateway_frame: The JSON message sc-link sends to BitBrat api-gateway over /ws/v1.
+    bitbrat: The target event-driven LLM orchestration platform (https://github.com/cnavta/BitBrat).
+  invariants:
+    - Never relay an event type that is not on the whitelist.
+    - Never log or relay the telemetry passphrase or the gateway token.
+    - The telemetry API is only reached on the local machine; sc-link does not expose it to the network.
+    - A dropped telemetry or gateway connection must never crash the process; reconnect with backoff.
+    - Every relayed event carries a unique metadata.id so BitBrat can dedupe (delivery is at-least-once).
+  references:
+    telemetry_api_docs: https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry
+    bitbrat_repo: https://github.com/cnavta/BitBrat
+    bitbrat_api_gateway: src/apps/api-gateway.ts (in the BitBrat repo)
+    bitbrat_prior_brief: planning/sprint-383-04iv4m/technical-architecture.md (in the BitBrat repo; reference only)
+runtime:
+  language: TypeScript (strict)
+  node: '>=22'
+  test_framework: jest
+  deployment: Runs as a local process on the player's machine (no cloud deployment).
+components:
+  telemetry-client:
+    description: gRPC client for the local Star Citizen telemetry stream.
+    protocol: gRPC
+    default_endpoint: 127.0.0.1:2942
+    auth: Bearer passphrase sent as gRPC metadata.
+    notes:
+      - Default stream rate is 20 frames per second; discrete events are in each frame's events list.
+      - The .proto files ship in the SDK download and are vendored under proto/.
+  event-filter:
+    description: Applies the whitelist and maps telemetry events to gateway frames.
+    config: Whitelist is configuration, not code.
+  gateway-relay:
+    description: WebSocket client for the BitBrat api-gateway.
+    protocol: WebSocket
+    path: /ws/v1
+    auth: Bearer API token.
+    frame_shape:
+      type: Event type string; each whitelisted type needs a matching BitBrat event-router rule.
+      payload: Normalized event fields.
+      metadata.id: Unique id per event.
+    notes:
+      - The gateway sends no success ack and has no app-level rate limit; sc-link must pace itself.
+      - BitBrat's ApiGatewayClient (tools/brat) is not a published package; do not depend on it.
+configuration:
+  env:
+    - SC_TELEMETRY_ENDPOINT      # default 127.0.0.1:2942
+    - SC_TELEMETRY_PASSPHRASE    # secret
+    - BITBRAT_GATEWAY_URL        # e.g. wss://<host>/ws/v1
+    - BITBRAT_API_TOKEN          # secret
+    - SC_LINK_WHITELIST          # path to whitelist file
+    - LOG_LEVEL
+open_decisions:
+  D1: >-
+    SDK Developer Terms may limit moving telemetry off the player's device. Check the terms before relaying
+    anything beyond the local machine.
+  D2: Initial event whitelist.
+  D3: Event type naming and the BitBrat routing rules for each whitelisted type.

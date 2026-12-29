@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Builds
+/dist/
+coverage/
+
+# Env files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Star Citizen SDK download (licensed; vendor only the .proto files under proto/)
+/sdk/
+
+# Sprint worktrees
+.worktrees/
+
+# IDE / OS
+.idea
+*.iml
+.vscode
+.DS_Store
