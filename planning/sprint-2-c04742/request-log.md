@@ -127,3 +127,11 @@
 - **Note:** the component test runs the child from an empty temp directory, so a developer's `.env` can't
   change its result.
 - **Validation:** 87 tests pass (unit + component); coverage 97.22% lines; typecheck and lint ok.
+
+## REQ-011 — 2026-12-29T20:29:48Z — BL-010: .env.example and README
+
+- **Files:** `.env.example`, `README.md` (status, development, configuration, layout),
+  `src/config/env-example.test.ts`.
+- **Note:** the test also pins the Zod schema's variable list to `architecture.yaml` `configuration.env`, so a new
+  variable must land in all three places.
+- **Validation:** 91 tests pass; lint ok.

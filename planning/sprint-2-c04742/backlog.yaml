@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:29:03Z'
+  updated_at: '2026-12-29T20:29:48Z'
   status_values:
   - todo
   - in-progress
@@ -423,7 +423,7 @@ items:
 - id: BL-010
   title: .env.example and README developer section
   priority: P2
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -433,8 +433,13 @@ items:
   - .env.example lists every configuration variable with placeholder secrets and default values
   - README status updated from Planning; README documents npm ci, build, lint, test, start and how to configure
   - No real secret in either file (validation secret scan)
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - .env.example (all 14 variables, secrets as <placeholders>)
+  - 'src/config/env-example.test.ts: 4 passing (.env.example = schema vars, schema = architecture.yaml configuration.env,
+    both secrets are placeholders)'
+  - 'README.md: status, development commands, configuration, layout'
+  - Secret scan in scripts/validate.sh covers both files (BL-011)
+  updated_at: '2026-12-29T20:29:48Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -447,6 +452,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:29:16Z'
+    from: todo
+    to: in-progress
+    reason: BL-005 done
+    turn_id: REQ-011
+  - at: '2026-12-29T20:29:48Z'
+    from: in-progress
+    to: done
+    reason: .env.example and README written; tests pin the variable list
+    turn_id: REQ-011
 - id: BL-011
   title: Validation script
   priority: P0
