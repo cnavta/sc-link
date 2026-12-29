@@ -51,3 +51,20 @@
   P-2 wire the client into `npm start`; P-3 first-frame timeout; P-4 contract cache per session; P-5 camelCase
   field names; P-6 accelerated soak check; P-7 PR at handoff.
 - **State change:** sprint stays `planning`, waiting for approval.
+
+## REQ-003 — 2026-12-29T22:10:58Z — Plan approved, implementation begins
+
+- **Human intent (Chris):** "Approved, please begin implementation, being sure to keep backlog items up to date as
+  they are worked on"
+- **LLM interpretation:** Approval of `execution-plan.md` and `backlog.yaml` as presented, including P-1 to P-7.
+  The backlog is updated at every item transition, not only at the end.
+- **State change:** all 16 items `approval: approved`; manifest and backlog sprint status `in-progress`. Work
+  proceeds in backlog order with WIP limit 1.
+
+## REQ-004 — 2026-12-29T22:20:00Z — BL-001 proto loader
+
+- **Work:** `src/telemetry/proto-loader.ts` (loads `api.proto` once with the §4.5 options; exports the service
+  definition, client constructor, stream path, frame encode/decode), `src/telemetry/frame-types.ts` (typed view of
+  the decoded frame, camelCase per P-5). `proto-files.test.ts` now uses the shared options and adds two tests.
+- **Validation:** typecheck, eslint, build pass; `proto-files.test.ts` 11/11.
+- **Commit:** `sprint(sprint-3-88b7f0): add shared telemetry proto loader` (with the REQ-003 approval records).

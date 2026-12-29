@@ -1,6 +1,6 @@
 # Execution Plan — sprint-3-88b7f0: Telemetry client
 
-Status: **proposed**, waiting for human approval (AGENTS.md 2.4) · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-29T22:10:58Z (REQ-003), including P-1 to P-7 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: sc-link opens the Star Citizen `TelemetryStream`, emits decoded frames, and survives every documented failure (game absent, wrong passphrase, throttling, stalls, restarts) with the waits the architecture specifies, never crashing and never retry-storming. Built and proven against an in-process mock `GameTelemetryService`. **No filtering, mapping or gateway I/O** this sprint.
 

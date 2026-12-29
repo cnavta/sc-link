@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:12:02Z'
   status_values:
   - todo
   - in-progress
@@ -17,14 +17,14 @@ sprint:
   id: sprint-3-88b7f0
   goal: sc-link holds a stable TelemetryStream to the game and emits decoded frames, handling every documented failure without
     crashing or retry-storming.
-  status: planning
+  status: in-progress
   wip_limit: 1
 items:
 - id: BL-001
   title: Proto loader module for the vendored telemetry service
   priority: P0
-  status: todo
-  approval: pending
+  status: done
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -36,8 +36,10 @@ items:
   - Resolves proto/ relative to the package root so it works from src/ (ts-jest) and dist/ (node)
   - src/telemetry/proto-files.test.ts uses the shared options instead of its own copy; existing hash and load tests still
     pass
-  evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  evidence:
+  - src/telemetry/proto-loader.ts, src/telemetry/frame-types.ts
+  - 'src/telemetry/proto-files.test.ts: 11 tests pass (adds loader and camelCase option tests)'
+  updated_at: '2026-12-29T22:12:02Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -45,11 +47,26 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting proto loader
+    turn_id: REQ-003
+  - at: '2026-12-29T22:12:02Z'
+    from: in-progress
+    to: done
+    reason: Proto loader shared by production code and tests; tests pass
+    turn_id: REQ-004
 - id: BL-002
   title: Fixture frames with an encode/decode schema check
   priority: P0
-  status: todo
-  approval: pending
+  status: in-progress
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -63,7 +80,7 @@ items:
     after the round trip
   - Sequences above 2^53 are written as strings and survive the round trip
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:12:02Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -71,11 +88,21 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
+  - at: '2026-12-29T22:12:02Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done; starting fixtures
+    turn_id: REQ-004
 - id: BL-003
   title: Reconnect backoff with jitter
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -86,7 +113,7 @@ items:
   - 'Unit: at random=0 and random close to 1 every delay is within +/-20% of its base and never above 30 s'
   - Module has no telemetry-specific imports so sprint 5 can reuse it for the gateway
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -94,11 +121,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-004
   title: Pure connection state-transition table (P-1)
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-003
@@ -113,7 +145,7 @@ items:
   - auth_failed wait is always >= 30000 ms and throttled wait >= 2000 ms, asserted over many random() values
   - Entering streaming resets backoff; unknown codes behave like waiting_for_game and report the code
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -121,11 +153,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-005
   title: 'Frame context: sequence tracking, resend detection, contract cache (P-4)'
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-002
@@ -140,7 +177,7 @@ items:
     frame count
   - Unit tests cover each rule with fixture frames, including sequences above 2^53
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -148,11 +185,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-006
   title: Mock telemetry server with every technical-architecture 7.2 capability
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -166,7 +208,7 @@ items:
     a sequence; can stop and restart on the same port; records connect count and received metadata
   - close() releases the port and all timers; a self-test exercises each capability with a raw grpc-js client
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -174,11 +216,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-007
   title: 'Telemetry client: metadata auth, typed events, linkSessionId, timers, clean stop'
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -199,7 +246,7 @@ items:
   - Unit tests with a fake stream factory and Jest fake timers cover stall, first-frame timeout, every status path and stop()
     in every state
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -207,11 +254,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-008
   title: State-change logging, hints and status counters
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-007
@@ -224,7 +276,7 @@ items:
   - frames and droppedAsResend status counters are incremented by the client
   - 'Unit test with CaptureStream: a 200-frame run at LOG_LEVEL=info yields only state-change lines'
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -232,11 +284,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-009
   title: Component tests against the mock telemetry server
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-006
@@ -251,7 +308,7 @@ items:
     is clean
   - Waits use shortened constructor options and event waits, never real sleeps over 100 ms
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -259,11 +316,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-010
   title: Secret invariant over every telemetry path
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-008
@@ -275,7 +337,7 @@ items:
   - Covers a gRPC error whose details string contains the passphrase (scrubbed by the logger)
   - Runs at both unit and component level
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -283,11 +345,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-011
   title: Wire the telemetry client into npm start (P-2)
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-007
@@ -300,7 +367,7 @@ items:
   - 'Component: spawned dist/index.js with no game logs telemetry state waiting_for_game once and exits 0 on SIGTERM with
     no secret in output'
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -308,11 +375,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-012
   title: 'Soak check: 60 s of frames at 20 frames/s with stable memory (P-6)'
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-006
@@ -325,7 +397,7 @@ items:
     and the frame context size is unchanged
   - npm run soak:telemetry runs it; --realtime runs 1200 frames at 50 ms (60 s) for a manual check
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -333,11 +405,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-013
   title: Validation and CI extended
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-009
@@ -350,7 +427,7 @@ items:
   - planning/sprint-3-88b7f0/validate_deliverable.sh checks sprint artifacts, YAML and backlog evidence, then calls scripts/validate.sh
   - validate_deliverable.sh passes locally; the GitHub Actions run on the pushed branch passes
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -358,11 +435,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-014
   title: architecture.yaml and README updated for the telemetry client
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-007
@@ -375,7 +457,7 @@ items:
   - README explains enabling game telemetry, the passphrase and each telemetry state with what to do
   - .env.example shows a camelCase SC_LINK_RAW_DROP example
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -383,11 +465,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-015
   title: Optional manual check against the running game
   priority: P3
   status: todo
-  approval: pending
+  approval: approved
   owner: partnership
   dependencies:
   - BL-011
@@ -397,7 +484,7 @@ items:
     game shows waiting_for_game and reopening it reconnects
   - Observations logged in request-log.md without any secret; never blocks sprint completion (may be deferred by Chris)
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -405,11 +492,16 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
 - id: BL-016
   title: Verification, retro, learnings, publication and sprint index
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-013
@@ -420,7 +512,7 @@ items:
   - publication.yaml records branch, head commit, push status and PR (P-7)
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
   evidence: []
-  updated_at: '2026-12-29T20:50:00Z'
+  updated_at: '2026-12-29T22:11:17Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -428,3 +520,8 @@ items:
     reason: Derived from the Sprint 3 bootstrap (implementation-plan.md section 3), the technical architecture and the code
       on main b2516fe
     turn_id: REQ-002
+  - at: '2026-12-29T22:11:17Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
+    turn_id: REQ-003
