@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:31:02Z'
+  updated_at: '2026-12-29T20:31:47Z'
   status_values:
   - todo
   - in-progress
@@ -510,7 +510,7 @@ items:
 - id: BL-012
   title: GitHub Actions CI workflow
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -521,7 +521,7 @@ items:
   - A run on the sprint branch succeeds; run URL recorded as evidence
   - If the workflow push is refused for token scope, item is blocked and the file handed to the human
   evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  updated_at: '2026-12-29T20:31:13Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -534,10 +534,15 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:31:13Z'
+    from: todo
+    to: in-progress
+    reason: BL-011 done
+    turn_id: REQ-013
 - id: BL-013
   title: Bring architecture.yaml up to date
   priority: P2
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -547,8 +552,11 @@ items:
   - project.status moves from planning to in-development
   - runtime records the pinned toolchain (TypeScript 6.x, Jest 30, ESLint flat config) and the validation entry point scripts/validate.sh
   - Approved P-2 and P-3 recorded; YAML parses
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - 'architecture.yaml: project.status in-development; runtime.toolchain (TS 6.0.x and why, CommonJS + uuid 11.1.x, Jest/ESLint/coverage);
+    runtime.validation (scripts/validate.sh, CI, never-shrink rule = P-2); event-filter.type_names (P-3)'
+  - YAML parses; src/config tests that read architecture.yaml pass (58/58)
+  updated_at: '2026-12-29T20:31:47Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -561,6 +569,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:31:47Z'
+    from: todo
+    to: in-progress
+    reason: 'BL-011 done; BL-012 waiting on its CI run (WIP exception: no work left on BL-012 but observing)'
+    turn_id: REQ-014
+  - at: '2026-12-29T20:31:47Z'
+    from: in-progress
+    to: done
+    reason: architecture.yaml updated and parses
+    turn_id: REQ-014
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1

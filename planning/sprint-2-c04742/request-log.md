@@ -146,3 +146,17 @@
 - **Also:** silenced ts-jest advisory TS151002 (it wants `isolatedModules`, which disables type-checking; see
   REQ-009) and re-proved that a deliberate type error still fails.
 - **Validation:** `bash scripts/validate.sh` passed locally (2026-12-29T20:31:02Z).
+
+## REQ-013 — 2026-12-29T20:31:47Z — BL-012: CI workflow
+
+- **Files:** `.github/workflows/validate.yml` (push + pull_request, Node from `.nvmrc`, npm cache, runs
+  `scripts/validate.sh`, read-only permissions, per-ref concurrency).
+- **Push:** accepted (c0ff73f); the workflow-scope risk in execution-plan section 12 did not occur.
+
+## REQ-014 — 2026-12-29T20:31:47Z — BL-013: architecture.yaml
+
+- `project.status` `planning` → `in-development`. Added `runtime.toolchain` (TypeScript 6.0.x pin and reason,
+  CommonJS output and the uuid 11.1.x consequence, Jest/ESLint/coverage), `runtime.validation` (P-2) and
+  `components.event-filter.type_names` (P-3).
+- **WIP note:** BL-013 ran while BL-012 waited on its first CI run; BL-012 had no remaining work, only the
+  run result to observe.
