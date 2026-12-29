@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:18:55Z'
+  updated_at: '2026-12-29T22:20:02Z'
   status_values:
   - todo
   - in-progress
@@ -345,7 +345,7 @@ items:
 - id: BL-008
   title: State-change logging, hints and status counters
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -358,8 +358,13 @@ items:
   - Unknown gRPC codes are logged with their code; frames are logged only at debug
   - frames and droppedAsResend status counters are incremented by the client
   - 'Unit test with CaptureStream: a 200-frame run at LOG_LEVEL=info yields only state-change lines'
-  evidence: []
-  updated_at: '2026-12-29T22:18:55Z'
+  evidence:
+  - src/telemetry/telemetry-log.ts (attachTelemetryLogging, STATE_HINTS)
+  - 'src/telemetry/telemetry-log.test.ts: 6 tests pass (200 frames at info = 3 state lines only; outage over 6 retries logged
+    once with all three causes; auth_failed one error per episode naming SC_TELEMETRY_PASSPHRASE, value absent; UNKNOWN_99
+    by name; frames/eventsSeen/droppedAsResend counters; frames at debug only; linkSessionId on streaming)'
+  - src/testing/fake-telemetry-transport.ts shared by the client and logging unit tests
+  updated_at: '2026-12-29T22:20:02Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -377,10 +382,15 @@ items:
     to: in-progress
     reason: BL-007 done; starting state logging and counters
     turn_id: REQ-010
+  - at: '2026-12-29T22:20:02Z'
+    from: in-progress
+    to: done
+    reason: State logging suppresses per-attempt lines; counters wired
+    turn_id: REQ-011
 - id: BL-009
   title: Component tests against the mock telemetry server
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -396,7 +406,7 @@ items:
     is clean
   - Waits use shortened constructor options and event waits, never real sleeps over 100 ms
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:20:02Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -409,6 +419,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:20:02Z'
+    from: todo
+    to: in-progress
+    reason: BL-006, BL-007, BL-008 done; starting component tests
+    turn_id: REQ-011
 - id: BL-010
   title: Secret invariant over every telemetry path
   priority: P0

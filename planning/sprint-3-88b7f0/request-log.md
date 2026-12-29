@@ -119,3 +119,12 @@
   attempt with `authorization: Bearer` metadata, closed together with its call, so grpc-js never retries on
   its own). `fixedWaitScale` lets component tests shorten the 30 s / 2 s waits without patching time.
 - **Validation:** typecheck, eslint pass; telemetry-client.test.ts 26/26; all `src/telemetry` unit tests pass.
+
+## REQ-011 — 2026-12-29T23:30:00Z — BL-008 logging and counters
+
+- **Work:** `src/telemetry/telemetry-log.ts`: one `info` line per real state change with the §5.1 hint
+  (`auth_failed` at `error`, naming `SC_TELEMETRY_PASSPHRASE`); retry attempts (`→ connecting`) and returns to
+  the last reported state go to `debug`, so an outage or a wrong passphrase logs once per episode. Counters
+  `frames`, `eventsSeen`, `droppedAsResend`. Frames and resends at `debug` only. The fake transport moved to
+  `src/testing/fake-telemetry-transport.ts`.
+- **Validation:** typecheck, eslint pass; telemetry unit tests 100/100.

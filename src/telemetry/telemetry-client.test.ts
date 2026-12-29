@@ -1,29 +1,8 @@
 import { status } from '@grpc/grpc-js';
 import { loadFixture, withSequence } from '../testing/fixtures';
 import type { TelemetryFrame } from './frame-types';
-import { TelemetryClient, type StateChange, type StreamCallbacks } from './telemetry-client';
-
-/** A fake transport: each open() records a call the test drives by hand. */
-class FakeTransport {
-  readonly calls: Array<{ cb: StreamCallbacks; closed: boolean }> = [];
-  factory = (cb: StreamCallbacks) => {
-    const call = { cb, closed: false };
-    this.calls.push(call);
-    return {
-      close: () => {
-        call.closed = true;
-        // A real cancel reports CANCELLED; the client must ignore it.
-        cb.onStatus(status.CANCELLED);
-      },
-    };
-  };
-  get last() {
-    return this.calls[this.calls.length - 1]!;
-  }
-  get open() {
-    return this.calls.filter((c) => !c.closed).length;
-  }
-}
+import { FakeTelemetryTransport as FakeTransport } from '../testing/fake-telemetry-transport';
+import { TelemetryClient, type StateChange } from './telemetry-client';
 
 const STALL = 5000;
 let seq = 0;
