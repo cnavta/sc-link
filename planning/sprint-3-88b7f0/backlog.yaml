@@ -740,6 +740,8 @@ items:
   - Engines of every pinned dependency allow Node 24 (request-log REQ-020)
   - 'Node v24.24.0 / npm 11.21.3: bash scripts/validate.sh exit 0 (233/233 tests, 98.04% lines, no open handles, soak +0.32
     MB)'
+  - 'CI validate on e4a05e4 ran Node v24.24.0 (setup-node resolved .nvmrc as 24): success, https://github.com/cnavta/sc-link/actions/runs/52632675012'
+  - 'validate_deliverable.sh under Node 24: exit 0'
   updated_at: '2026-12-29T23:00:55Z'
   history:
   - at: '2026-12-29T22:59:53Z'

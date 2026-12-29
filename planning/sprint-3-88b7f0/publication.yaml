@@ -1,5 +1,5 @@
 branch: claude/project-thread-cx6kaf
-headCommit: aa74fb73552a2396d0ccd8086fe9a8585002d9d1  # handoff commit; PR head moves with the record commit below
+headCommit: e4a05e40cc746feacef85295eb2e3bf1888a05cb  # Node 24 follow-up commit; PR #5 head
 pushStatus: "succeeded"
 notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
