@@ -11,6 +11,9 @@ project:
     discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
   owners:
     - cnavta
+  license: >-
+    MIT (LICENSE). Vendored Star Citizen SDK files under proto/ keep the Star Citizen Developer Terms, which
+    also require the tool to stay free and non-commercial.
 llm_guidance:
   intent: >
     Give coding agents the architectural context, invariants and open decisions for sc-link. This file is the
@@ -35,6 +38,9 @@ llm_guidance:
     bitbrat_repo: https://github.com/cnavta/BitBrat
     bitbrat_api_gateway: src/apps/api-gateway.ts (in the BitBrat repo)
     bitbrat_prior_brief: planning/sprint-383-04iv4m/technical-architecture.md (in the BitBrat repo; reference only)
+    sc_sdk_repo: https://github.com/cig-oss/starcitizen-sdk
+    sc_sdk_version: sc-5.0.5 (schema sc.game.telemetry.v1)
+    v1_technical_architecture: planning/sprint-1-c8ce67/technical-architecture.md
 runtime:
   language: TypeScript (strict)
   node: '>=22'
@@ -48,33 +54,67 @@ components:
     auth: Bearer passphrase sent as gRPC metadata.
     notes:
       - Default stream rate is 20 frames per second; discrete events are in each frame's events list.
-      - The .proto files ship in the SDK download and are vendored under proto/.
+      - The six native events (GameEventType) carry a type only; context comes from the same frame.
+      - The .proto files are vendored unmodified under proto/ with the SDK LICENSE and NOTICE, and loaded at runtime.
   event-filter:
-    description: Applies the whitelist and maps telemetry events to gateway frames.
-    config: Whitelist is configuration, not code.
+    description: Applies the whitelist to telemetry events.
+    config: Whitelist is configuration, not code (SC_LINK_WHITELIST).
+    v1_whitelist:
+      - external.sc.actor.spawned.v1
+      - external.sc.actor.dead.v1
+      - external.sc.actor.downed.v1
+      - external.sc.actor.respawned.v1
+      - external.sc.seat.entered.v1
+      - external.sc.seat.left.v1
+  event-mapper:
+    description: >-
+      Maps each whitelisted telemetry event to a BitBrat InternalEventV2 (EnvelopeV2). Normalized context from
+      the event's frame goes in payload and externalEvent.metadata; the full frame, minus SC_LINK_RAW_DROP
+      fields, goes in externalEvent.rawPayload.
+    type_naming: external.sc.<subject>.<verb>.v1
+    correlation_id: UUID v5 of (linkSessionId, header.sequence, eventIndex), so resent frames dedupe.
+    spec: planning/sprint-1-c8ce67/technical-architecture.md section 4
   gateway-relay:
     description: WebSocket client for the BitBrat api-gateway.
     protocol: WebSocket
     path: /ws/v1
     auth: Bearer API token.
-    frame_shape:
-      type: Event type string; each whitelisted type needs a matching BitBrat event-router rule.
-      payload: Normalized event fields.
-      metadata.id: Unique id per event.
+    modes:
+      inject: >-
+        Default. Sends {type: event.inject.v2, payload: {event: InternalEventV2}, metadata: {id}}. The token needs
+        the event:inject permission. BitBrat must keep externalEvent in event.inject.v2 (one-field gateway patch).
+      frame: >-
+        Fallback (SC_LINK_GATEWAY_MODE=frame). Sends {type, payload, metadata: {id}}; the gateway builds the
+        envelope, so identity and externalEvent travel inside payload.
     notes:
+      - Each whitelisted type needs a matching BitBrat event-router rule, or the event goes to internal.router.dlq.v1.
       - The gateway sends no success ack and has no app-level rate limit; sc-link must pace itself.
       - BitBrat's ApiGatewayClient (tools/brat) is not a published package; do not depend on it.
 configuration:
   env:
-    - SC_TELEMETRY_ENDPOINT      # default 127.0.0.1:2942
-    - SC_TELEMETRY_PASSPHRASE    # secret
-    - BITBRAT_GATEWAY_URL        # e.g. wss://<host>/ws/v1
-    - BITBRAT_API_TOKEN          # secret
-    - SC_LINK_WHITELIST          # path to whitelist file
-    - LOG_LEVEL
+    - SC_TELEMETRY_ENDPOINT        # default 127.0.0.1:2942
+    - SC_TELEMETRY_PASSPHRASE      # secret, required
+    - SC_TELEMETRY_STALL_MS        # default 5000, reconnect after this long without a frame
+    - BITBRAT_GATEWAY_URL          # required, ws(s)://<host>/ws/v1
+    - BITBRAT_API_TOKEN            # secret, required; needs event:inject in inject mode
+    - SC_LINK_GATEWAY_MODE         # inject (default) | frame
+    - SC_LINK_WHITELIST            # default ./config/whitelist.yaml
+    - SC_LINK_PLAYER_ID            # required, identity.external.id (never the in-game name)
+    - SC_LINK_CHANNEL              # optional routing hint
+    - SC_LINK_EGRESS_DESTINATION   # optional, default api-gateway
+    - SC_LINK_RAW_DROP             # optional, comma list of frame paths dropped from rawPayload
+    - SC_LINK_MAX_EVENTS_PER_SEC   # default 10
+    - SC_LINK_BUFFER_SIZE          # default 500
+    - LOG_LEVEL                    # default info
 open_decisions:
   D1: >-
-    SDK Developer Terms may limit moving telemetry off the player's device. Check the terms before relaying
-    anything beyond the local machine.
-  D2: Initial event whitelist.
-  D3: Event type naming and the BitBrat routing rules for each whitelisted type.
+    Deferred for the v1 POC (human direction 2026-12-29, sprint-1-c8ce67 REQ-002): the SDK Developer Terms wording
+    on moving telemetry off the player's device is not a concern while the BitBrat target is on the player's
+    local network. Revisit before any public release or a non-LAN target.
+  D3: >-
+    Naming resolved (external.sc.<subject>.<verb>.v1). Open: the BitBrat event-router rules for each whitelisted
+    type (BitBrat-side task).
+resolved_decisions:
+  D2: Initial whitelist is the six native SDK events, all on by default (sprint-1-c8ce67 A3).
+  A1: Gateway mode inject (event.inject.v2) by default, plain frames as fallback (sprint-1-c8ce67).
+  A4: Raw section is the full frame the event arrived in, minus configured drop fields (sprint-1-c8ce67).
