@@ -5,7 +5,7 @@ description: >-
 project:
   name: sc-link
   version: 0.0.0
-  status: planning
+  status: in-development
   description: >
     Runs beside the Star Citizen client. Subscribes to the local telemetry gRPC stream, keeps only whitelisted
     discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
@@ -46,6 +46,21 @@ runtime:
   node: '>=22'
   test_framework: jest
   deployment: Runs as a local process on the player's machine (no cloud deployment).
+  toolchain:
+    # Pinned exactly in package.json / package-lock.json (sprint-2-c04742).
+    typescript: >-
+      6.0.x. TypeScript 7 is not supported by ts-jest 29 (<7) or typescript-eslint 8 (<6.1.0); revisit when
+      both support it.
+    module_system: >-
+      CommonJS output (tsconfig module nodenext). ESM-only dependencies can't be loaded by Jest's CommonJS
+      runtime, so uuid stays on its CommonJS 11.1.x line.
+    test: Jest 30 + ts-jest, projects unit (*.test.ts) and component (*.component.test.ts); ts-jest type-checks tests.
+    lint: ESLint 10 flat config + typescript-eslint; production code may not import src/testing/.
+    coverage: 85% lines overall, 90% lines for src/filter/; src/testing/ excluded.
+  validation:
+    entry_point: scripts/validate.sh
+    ci: .github/workflows/validate.yml runs scripts/validate.sh on every push and pull request.
+    rule: Each sprint's validate_deliverable.sh calls scripts/validate.sh; later sprints extend it and never shrink it.
 components:
   telemetry-client:
     description: gRPC client for the local Star Citizen telemetry stream.
@@ -58,7 +73,10 @@ components:
       - The .proto files are vendored unmodified under proto/ with the SDK LICENSE and NOTICE, and loaded at runtime.
   event-filter:
     description: Applies the whitelist to telemetry events.
-    config: Whitelist is configuration, not code (SC_LINK_WHITELIST).
+    config: Whitelist is configuration, not code (SC_LINK_WHITELIST, default config/whitelist.yaml).
+    type_names: >-
+      The six v1 type names live in src/types/sc-event-types.ts (shared by the whitelist loader and the filter);
+      a test pins them to v1_whitelist below.
     v1_whitelist:
       - external.sc.actor.spawned.v1
       - external.sc.actor.dead.v1

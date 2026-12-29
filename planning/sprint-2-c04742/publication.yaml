@@ -1,0 +1,12 @@
+branch: claude/project-thread-iwm4yv
+headCommit: 7bb5021c  # last implementation commit before the completion artifacts; the completion commit is in request-log REQ-015
+pushStatus: "succeeded"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Commits were pushed as made (environment requirement, as in sprint 1).
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-4, approved REQ-003)
+  status: "created"
+  url: "https://github.com/cnavta/sc-link/pull/3"
