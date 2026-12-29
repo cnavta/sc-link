@@ -141,3 +141,10 @@
   details (`failDetails`), used to send details containing the passphrase. The client never propagates status
   details, and the logger's value scrubber is the second line of defence.
 - **Validation:** eslint pass; 4/4 (3 unit + 1 component), component test stable over 3 runs.
+
+## REQ-014 — 2026-12-29T23:58:00Z — BL-011 wire into npm start (P-2)
+
+- **Work:** `src/app.ts` creates the telemetry client (gRPC transport by default, injectable for tests), attaches
+  logging and counters, starts it after the startup summary, and on SIGINT/SIGTERM logs, stops it and exits 0.
+  The sprint-2 keep-alive interval is gone: the client's timers and channel keep the process alive.
+- **Validation:** typecheck, eslint pass; full Jest run with coverage passes thresholds.

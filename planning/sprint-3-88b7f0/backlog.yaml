@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:22:15Z'
+  updated_at: '2026-12-29T22:23:26Z'
   status_values:
   - todo
   - in-progress
@@ -481,7 +481,7 @@ items:
 - id: BL-011
   title: Wire the telemetry client into npm start (P-2)
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -494,8 +494,14 @@ items:
   - 'Unit: injected signal stops the client, exit 0, no live timers; config error still exits 1 without starting it'
   - 'Component: spawned dist/index.js with no game logs telemetry state waiting_for_game once and exits 0 on SIGTERM with
     no secret in output'
-  evidence: []
-  updated_at: '2026-12-29T22:22:15Z'
+  evidence:
+  - 'src/app.ts: TelemetryClient + attachTelemetryLogging started after the startup summary; shutdown logs, awaits telemetry.stop(),
+    exits 0; telemetryTransport injectable'
+  - 'src/app.test.ts: 9 tests pass (adds: client started after summary and counts frames; SIGTERM/SIGINT stop with 0 timers;
+    config error opens no connection)'
+  - 'src/index.component.test.ts: spawned dist/index.js with SC_TELEMETRY_ENDPOINT at a closed loopback port logs waiting_for_game,
+    exits 0 on SIGTERM, logs telemetry state stopped, no secret'
+  updated_at: '2026-12-29T22:23:26Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -513,10 +519,15 @@ items:
     to: in-progress
     reason: BL-007, BL-008 done; starting app wiring
     turn_id: REQ-013
+  - at: '2026-12-29T22:23:26Z'
+    from: in-progress
+    to: done
+    reason: npm start now runs the telemetry client and stops it on signals
+    turn_id: REQ-014
 - id: BL-012
   title: 'Soak check: 60 s of frames at 20 frames/s with stable memory (P-6)'
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -530,7 +541,7 @@ items:
     and the frame context size is unchanged
   - npm run soak:telemetry runs it; --realtime runs 1200 frames at 50 ms (60 s) for a manual check
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:23:26Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -543,6 +554,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:23:26Z'
+    from: todo
+    to: in-progress
+    reason: BL-006, BL-007 done; starting soak check
+    turn_id: REQ-014
 - id: BL-013
   title: Validation and CI extended
   priority: P0

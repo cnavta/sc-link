@@ -1,6 +1,8 @@
 import { EventEmitter } from 'node:events';
 import path from 'node:path';
 import { CaptureStream } from './testing/capture-stream';
+import { FakeTelemetryTransport } from './testing/fake-telemetry-transport';
+import { loadFixture, withSequence } from './testing/fixtures';
 import { startApp } from './app';
 
 const PASSPHRASE = 'pp-SECRET-entry-test';
@@ -16,6 +18,8 @@ const validEnv = (): NodeJS.ProcessEnv => ({
 });
 
 function run(env: NodeJS.ProcessEnv) {
+  const transport = new FakeTelemetryTransport();
+  const transportFor = jest.fn(() => transport.factory);
   const signals = new EventEmitter();
   const exit = jest.fn<void, [number]>();
   const errors: string[] = [];
@@ -28,8 +32,9 @@ function run(env: NodeJS.ProcessEnv) {
     exit,
     writeError: (t) => errors.push(t),
     logDestination: out,
+    telemetryTransport: transportFor,
   });
-  return { app, signals, exit, errors, out };
+  return { app, signals, exit, errors, out, transport, transportFor };
 }
 
 describe('startApp', () => {
@@ -47,7 +52,7 @@ describe('startApp', () => {
     await expect(app.stopped).resolves.toBe(0);
     expect(exit).toHaveBeenCalledTimes(1);
     expect(exit).toHaveBeenCalledWith(0);
-    expect(out.records().at(-1)).toMatchObject({ msg: 'sc-link stopping', signal });
+    expect(out.records().find((r) => r.msg === 'sc-link stopping')).toMatchObject({ signal });
     expect(errors).toEqual([]);
     expect(out.text).not.toContain(PASSPHRASE);
     expect(out.text).not.toContain(TOKEN);
@@ -86,5 +91,42 @@ describe('startApp', () => {
     expect(warnings.map((w) => w.msg)).toEqual([expect.stringContaining('not loopback')]);
     signals.emit('SIGTERM');
     await app.stopped;
+  });
+});
+
+describe('startApp telemetry wiring (P-2)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('starts the telemetry client after the startup summary and counts frames', async () => {
+    const { app, signals, out, transport, transportFor } = run(validEnv());
+    expect(transportFor).toHaveBeenCalledTimes(1);
+    expect(transportFor.mock.calls[0]).toEqual([expect.objectContaining({ telemetry: expect.objectContaining({ stallMs: 5000 }) })]);
+    expect(transport.calls).toHaveLength(1);
+    const msgs = out.records().map((r) => String(r.msg));
+    expect(msgs.findIndex((m) => m === 'sc-link started')).toBeLessThan(msgs.findIndex((m) => m.startsWith('telemetry state connecting')));
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
+    expect(app.telemetry?.state).toBe('streaming');
+    expect(app.counters).toMatchObject({ frames: 1, eventsSeen: 1 });
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it.each(['SIGTERM', 'SIGINT'] as const)('%s stops the client, leaves no timers and exits 0', async (signal) => {
+    const { app, signals, exit, transport } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('in-menu'), 1));
+    signals.emit(signal);
+    await expect(app.stopped).resolves.toBe(0);
+    expect(exit).toHaveBeenCalledWith(0);
+    expect(app.telemetry?.state).toBe('stopped');
+    expect(transport.open).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('a config error exits 1 without opening any telemetry connection', async () => {
+    const { app, transportFor } = run({});
+    await expect(app.stopped).resolves.toBe(1);
+    expect(transportFor).not.toHaveBeenCalled();
+    expect(app.telemetry).toBeUndefined();
   });
 });

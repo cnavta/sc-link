@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -37,6 +38,18 @@ function startProcess(env: NodeJS.ProcessEnv, onStdout?: (text: string, kill: ()
   });
 }
 
+/** A loopback port with nothing listening: stands in for "the game is not running". */
+function closedPort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const srv = createServer();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address() as { port: number };
+      srv.close(() => resolve(port));
+    });
+  });
+}
+
 describe('sc-link process (dist/index.js)', () => {
   beforeAll(() => {
     if (!existsSync(entry)) throw new Error(`${entry} missing: run npm run build first`);
@@ -44,10 +57,12 @@ describe('sc-link process (dist/index.js)', () => {
   });
   afterAll(() => rmSync(cwd, { recursive: true, force: true }));
 
-  it('starts with a valid env, logs the redacted summary, and exits 0 on SIGTERM', async () => {
+  it('starts, reports waiting_for_game once with no game running, and exits 0 on SIGTERM', async () => {
     let signalled = false;
+    const port = await closedPort();
     const run = await startProcess(
       {
+        SC_TELEMETRY_ENDPOINT: `127.0.0.1:${port}`,
         SC_TELEMETRY_PASSPHRASE: PASSPHRASE,
         BITBRAT_GATEWAY_URL: 'ws://localhost:3000/ws/v1',
         BITBRAT_API_TOKEN: TOKEN,
@@ -55,7 +70,7 @@ describe('sc-link process (dist/index.js)', () => {
         SC_LINK_WHITELIST: WHITELIST,
       },
       (text, kill) => {
-        if (!signalled && text.includes('"msg":"sc-link started"')) {
+        if (!signalled && text.includes('"msg":"sc-link started"') && text.includes('telemetry state waiting_for_game')) {
           signalled = true;
           kill();
         }
@@ -64,6 +79,8 @@ describe('sc-link process (dist/index.js)', () => {
     expect(signalled).toBe(true);
     expect(run.code).toBe(0);
     expect(run.stdout).toContain('"msg":"sc-link stopping"');
+    expect(run.stdout.match(/telemetry state waiting_for_game/g)).toHaveLength(1);
+    expect(run.stdout).toContain('telemetry state stopped');
     expect(run.stdout + run.stderr).not.toContain(PASSPHRASE);
     expect(run.stdout + run.stderr).not.toContain(TOKEN);
   });
