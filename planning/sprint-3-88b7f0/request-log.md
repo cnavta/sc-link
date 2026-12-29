@@ -180,3 +180,14 @@
 - **Validation:** architecture.yaml parses; src/config tests 58/58 (incl. the .env.example check).
 - **BL-015 (optional manual game check):** not run; needs Chris at the game. Left `todo` for Chris to run or
   defer (AGENTS.md 2.3.1: deferral needs human direction).
+
+## REQ-018 — 2026-12-30T00:40:00Z — BL-016 verification and completion handoff
+
+- **Work:** `verification-report.md`, `retro.md`, `key-learnings.md`, `publication.yaml`; manifest and backlog
+  sprint status `ready-for-handoff`; sprint index regenerated.
+- **Validation:** `bash planning/sprint-3-88b7f0/validate_deliverable.sh`: exit 0. Artifacts present, YAML
+  parses, no done item without evidence; `scripts/validate.sh`: 233/233 tests, 98.04% lines, component run with
+  no open handles (28), soak 1 200 frames +0.26 MB, runtime `waiting_for_game` then exit 0 on SIGTERM, config
+  check exit 1 naming all four variables, secret scan clean.
+- **Open:** BL-015 (optional manual game check), for Chris to run or defer.
+- **Handoff:** push the branch and open the PR to `main` (P-7), assign Chris and request review.

@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:26:49Z'
+  updated_at: '2026-12-29T22:28:25Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-3-88b7f0
   goal: sc-link holds a stable TelemetryStream to the game and emits decoded frames, handling every documented failure without
     crashing or retry-storming.
-  status: in-progress
+  status: ready-for-handoff
   wip_limit: 1
 items:
 - id: BL-001
@@ -497,7 +497,7 @@ items:
   evidence:
   - 'src/app.ts: TelemetryClient + attachTelemetryLogging started after the startup summary; shutdown logs, awaits telemetry.stop(),
     exits 0; telemetryTransport injectable'
-  - 'src/app.test.ts: 9 tests pass (adds: client started after summary and counts frames; SIGTERM/SIGINT stop with 0 timers;
+  - 'src/app.test.ts: 10 tests pass (adds: client started after summary and counts frames; SIGTERM/SIGINT stop with 0 timers;
     config error opens no connection)'
   - 'src/index.component.test.ts: spawned dist/index.js with SC_TELEMETRY_ENDPOINT at a closed loopback port logs waiting_for_game,
     exits 0 on SIGTERM, logs telemetry state stopped, no secret'
@@ -682,7 +682,7 @@ items:
 - id: BL-016
   title: Verification, retro, learnings, publication and sprint index
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -693,8 +693,12 @@ items:
   - verification-report.md reconciles every backlog item; retro.md and key-learnings.md follow AGENTS.md 2.9.1
   - publication.yaml records branch, head commit, push status and PR (P-7)
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
-  evidence: []
-  updated_at: '2026-12-29T22:26:49Z'
+  evidence:
+  - verification-report.md, retro.md, key-learnings.md, publication.yaml; planning/sprint-index.yaml regenerated (3 sprints,
+    0 problems)
+  - 'bash planning/sprint-3-88b7f0/validate_deliverable.sh: exit 0 (233 tests, 98.04% lines, 28 component tests no open handles,
+    soak ok, runtime waiting_for_game ok, config check ok, secret scan ok)'
+  updated_at: '2026-12-29T22:28:25Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -712,3 +716,8 @@ items:
     to: in-progress
     reason: BL-013, BL-014 done; starting verification and completion artifacts
     turn_id: REQ-017
+  - at: '2026-12-29T22:28:25Z'
+    from: in-progress
+    to: done
+    reason: Completion artifacts written; validate_deliverable.sh passes
+    turn_id: REQ-018

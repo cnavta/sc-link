@@ -2,7 +2,7 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-29T20:47:53Z'
+generatedAt: '2026-12-29T22:27:55Z'
 totalSprints: 3
 activeSprints: 1
 completedSprints: 2
@@ -33,7 +33,7 @@ sprints:
   worktreePath: .worktrees/sprint-2-c04742
 - id: sprint-3-88b7f0
   title: 'Telemetry client: stable TelemetryStream with decoded frames'
-  status: planning
+  status: ready-for-handoff
   owner: '@cnavta'
   createdAt: '2026-12-29T20:44:25Z'
   startedAt: '2026-12-29T20:44:25Z'
@@ -46,7 +46,7 @@ sprints:
 statistics:
   byStatus:
     complete: 2
-    planning: 1
+    ready-for-handoff: 1
   byCompletionMode:
     normal: 2
   averageSprintDuration: PT1H30M44S
