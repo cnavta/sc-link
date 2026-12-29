@@ -168,3 +168,15 @@
 - **Validation:** `bash scripts/validate.sh`: exit 0 (233 tests, 98.04% lines, 28 component tests with no open
   handles, soak ok, runtime and config checks ok). `validate_deliverable.sh` stops at "missing
   verification-report.md" until BL-016 writes the completion artifacts, as designed; it is re-run then.
+
+## REQ-017 — 2026-12-30T00:22:00Z — BL-014 docs and architecture.yaml
+
+- **Work:** `architecture.yaml` `components.telemetry-client` records the implementation, plaintext transport,
+  state table and timings (P-1, P-3), per-session frame context (P-4), camelCase decoding and the DEV-001 marker
+  stripping (P-5), and the soak in `runtime` (P-6). README: status, a "Connecting to Star Citizen" section with
+  each state and what to do, soak command, layout. `.env.example`: passphrase source, camelCase
+  `SC_LINK_RAW_DROP` example. `technical-architecture.md` (sprint-1 artifact) is left as accepted; where it
+  differs (P-3 row, camelCase raw paths), `architecture.yaml` now wins and records the change.
+- **Validation:** architecture.yaml parses; src/config tests 58/58 (incl. the .env.example check).
+- **BL-015 (optional manual game check):** not run; needs Chris at the game. Left `todo` for Chris to run or
+  defer (AGENTS.md 2.3.1: deferral needs human direction).

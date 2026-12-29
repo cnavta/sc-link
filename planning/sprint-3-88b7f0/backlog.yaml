@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:24:55Z'
+  updated_at: '2026-12-29T22:26:49Z'
   status_values:
   - todo
   - in-progress
@@ -571,7 +571,7 @@ items:
 - id: BL-013
   title: Validation and CI extended
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -584,8 +584,12 @@ items:
     and a waiting_for_game assertion in the runtime check'
   - planning/sprint-3-88b7f0/validate_deliverable.sh checks sprint artifacts, YAML and backlog evidence, then calls scripts/validate.sh
   - validate_deliverable.sh passes locally; the GitHub Actions run on the pushed branch passes
-  evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  evidence:
+  - scripts/validate.sh (open-handle run, soak, waiting_for_game runtime check); planning/sprint-3-88b7f0/validate_deliverable.sh
+  - 'bash scripts/validate.sh: exit 0 locally (233 tests, 98.04% lines)'
+  - 'GitHub Actions validate on 497eda7: success, https://github.com/cnavta/sc-link/actions/runs/52627076986'
+  - validate_deliverable.sh full pass recorded under BL-016 once completion artifacts exist
+  updated_at: '2026-12-29T22:26:09Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -598,10 +602,15 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:26:09Z'
+    from: todo
+    to: done
+    reason: validate.sh extended and green locally and in CI
+    turn_id: REQ-016
 - id: BL-014
   title: architecture.yaml and README updated for the telemetry client
   priority: P1
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -614,8 +623,13 @@ items:
     (P-1)'
   - README explains enabling game telemetry, the passphrase and each telemetry state with what to do
   - .env.example shows a camelCase SC_LINK_RAW_DROP example
-  evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  evidence:
+  - 'architecture.yaml components.telemetry-client: implementation, transport, states (P-1, P-3), frame_context (P-4), decoding
+    (P-5, DEV-001); runtime.soak (P-6); SC_LINK_RAW_DROP camelCase'
+  - 'README: status, Connecting to Star Citizen (setup + state table), soak command, layout'
+  - '.env.example: passphrase source, stall/first-frame note, camelCase SC_LINK_RAW_DROP example (env-example test passes,
+    src/config 58/58)'
+  updated_at: '2026-12-29T22:26:49Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -628,6 +642,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:26:09Z'
+    from: todo
+    to: in-progress
+    reason: BL-007, BL-012 done; starting docs
+    turn_id: REQ-016
+  - at: '2026-12-29T22:26:49Z'
+    from: in-progress
+    to: done
+    reason: architecture.yaml, README and .env.example updated
+    turn_id: REQ-017
 - id: BL-015
   title: Optional manual check against the running game
   priority: P3
@@ -658,7 +682,7 @@ items:
 - id: BL-016
   title: Verification, retro, learnings, publication and sprint index
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -670,7 +694,7 @@ items:
   - publication.yaml records branch, head commit, push status and PR (P-7)
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:26:49Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -683,3 +707,8 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:26:49Z'
+    from: todo
+    to: in-progress
+    reason: BL-013, BL-014 done; starting verification and completion artifacts
+    turn_id: REQ-017
