@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:15:33Z'
+  updated_at: '2026-12-29T22:17:09Z'
   status_values:
   - todo
   - in-progress
@@ -245,7 +245,7 @@ items:
 - id: BL-006
   title: Mock telemetry server with every technical-architecture 7.2 capability
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -259,8 +259,12 @@ items:
   - Can fail with UNAUTHENTICATED, RESOURCE_EXHAUSTED or UNAVAILABLE on connect or after N frames; can go silent; can repeat
     a sequence; can stop and restart on the same port; records connect count and received metadata
   - close() releases the port and all timers; a self-test exercises each capability with a raw grpc-js client
-  evidence: []
-  updated_at: '2026-12-29T22:15:33Z'
+  evidence:
+  - src/testing/mock-telemetry-server.ts
+  - 'src/testing/mock-telemetry-server.component.test.ts: 14 tests pass, --detectOpenHandles clean, stable over 3 repeated
+    runs (order + interval, auth check, 3 codes on connect, 3 codes mid-stream, silence, resend, clean end, restart on same
+    port with sequence reset, regenerate passphrase, dropAll, stop)'
+  updated_at: '2026-12-29T22:17:09Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -278,10 +282,15 @@ items:
     to: in-progress
     reason: BL-001, BL-002 done; starting mock telemetry server
     turn_id: REQ-008
+  - at: '2026-12-29T22:17:09Z'
+    from: in-progress
+    to: done
+    reason: Every 7.2 capability exercised by a raw grpc-js client
+    turn_id: REQ-009
 - id: BL-007
   title: 'Telemetry client: metadata auth, typed events, linkSessionId, timers, clean stop'
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -303,7 +312,7 @@ items:
   - Unit tests with a fake stream factory and Jest fake timers cover stall, first-frame timeout, every status path and stop()
     in every state
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:17:09Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -316,6 +325,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:17:09Z'
+    from: todo
+    to: in-progress
+    reason: BL-001, BL-003, BL-004, BL-005 done; starting telemetry client
+    turn_id: REQ-009
 - id: BL-008
   title: State-change logging, hints and status counters
   priority: P1

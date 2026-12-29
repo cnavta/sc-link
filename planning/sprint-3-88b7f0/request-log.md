@@ -100,3 +100,13 @@
   of dropped events, contract cache by revision (kept, replaced, held without details, cleared), `reset()` per
   `linkSessionId` (P-4), constant `size`.
 - **Validation:** typecheck, eslint pass; frame-context.test.ts 11/11.
+
+## REQ-009 — 2026-12-29T23:05:00Z — BL-006 mock telemetry server
+
+- **Work:** `src/testing/mock-telemetry-server.ts`: grpc-js server on `127.0.0.1:0` with the vendored service;
+  auth check; scripted per-connection behaviours (fail on connect, fail after N, silent after N, end after N,
+  repeat a sequence); `restart()` on the same port with the sequence reset; `regeneratePassphrase()` ends open
+  calls with `UNAUTHENTICATED`; `dropAll()`; records connections and authorization values. The self-test uses a
+  generic `grpc.Client.makeServerStreamRequest` with the shared decoder (the typed constructor from
+  `loadPackageDefinition` doesn't type its methods, and its default deserializer keeps the DEV-001 markers).
+- **Validation:** typecheck, eslint pass; self-test 14/14 with `--detectOpenHandles`, 3 repeated runs stable.
