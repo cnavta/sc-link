@@ -52,3 +52,21 @@
   and P-4 (LLM opens the PR at handoff). Backlog is updated at every item transition, not only at the end.
 - **State change:** all 14 items `approval: approved`; manifest and backlog sprint status `in-progress`.
   Work proceeds in backlog order with WIP limit 1.
+
+## REQ-004 — 2026-12-29T20:35:00Z — BL-001 to BL-003: scaffold, Jest, ESLint
+
+- **Work:** `package.json` (MIT, Node >=22, exact pins), `package-lock.json`, strict `tsconfig.json` +
+  `tsconfig.build.json` (CommonJS output via `module: nodenext`), `jest.config.js` (unit and component
+  projects, coverage thresholds), `eslint.config.mjs` (typescript-eslint, `src/testing/` import boundary),
+  `src/__tests__/esm-interop.test.ts`, `src/__tests__/lint-boundary.test.ts`.
+- **DEV-001 (deviation, reversible):** uuid is pinned to **11.1.1**, not 14.0.3. uuid 12+ is ESM-only; Jest's
+  CommonJS runtime fails to `require` it (`createRequireEsmError`). 11.1.1 is the CommonJS line, patched
+  2026-04-29. The alternative is a 15-line UUID v5 on `node:crypto` and dropping the dependency; that can be
+  chosen in sprint 4 if wanted.
+- **DEV-002 (note):** ESLint 10 loads its config with a dynamic import that Jest's VM refuses, so the
+  boundary test spawns the ESLint CLI. `@eslint/js` is not installed (not in the dependency set); only
+  typescript-eslint rules are used.
+- **Audit:** `npm audit` reports moderate advisories in `glob`/`minimatch` pulled in by Jest 30.5 (dev only,
+  not shipped). The suggested fix downgrades Jest; left as is and noted for the retro.
+- **Validation:** `npm run build` exit 0; `npx jest` 4 tests pass; `npm run lint` exit 0; coverage threshold
+  failure demonstrated with a temporary file, then removed.

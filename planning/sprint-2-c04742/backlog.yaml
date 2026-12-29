@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:19:28Z'
+  updated_at: '2026-12-29T20:21:56Z'
   status_values:
   - todo
   - in-progress
@@ -23,7 +23,7 @@ items:
 - id: BL-001
   title: 'Project scaffold: package.json, lockfile, strict tsconfig, source layout'
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -37,8 +37,12 @@ items:
   - Folders follow AGENTS.md section 6 (src/config, src/logging, src/types, src/testing; telemetry, filter and relay created
     when first used)
   - npm ci && npm run build succeed from a clean checkout
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - package.json, package-lock.json, tsconfig.json, tsconfig.build.json
+  - 'npm run build: exit 0 (tsc 6.0.3)'
+  - 'DEV-001: uuid pinned to 11.1.1 instead of 14.0.3, because uuid 12+ is ESM-only and Jest''s CommonJS runtime can''t load
+    it (src/__tests__/esm-interop.test.ts)'
+  updated_at: '2026-12-29T20:21:55Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -51,10 +55,20 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:19:35Z'
+    from: todo
+    to: in-progress
+    reason: Dependencies none; starting scaffold
+    turn_id: REQ-003
+  - at: '2026-12-29T20:21:55Z'
+    from: in-progress
+    to: done
+    reason: Scaffold builds; deps pinned (uuid at 11.1.1, see DEV-001)
+    turn_id: REQ-004
 - id: BL-002
   title: Jest and ts-jest with unit and component projects and coverage thresholds
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -66,8 +80,12 @@ items:
   - 'Coverage thresholds: 85% lines global, 90% lines for src/filter/ (technical-architecture 7.4); src/testing/ excluded
     from coverage'
   - A run below threshold fails (shown once by evidence, then reverted)
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - jest.config.js (projects unit/component; 85% global lines; 90% src/filter/ added automatically once the folder exists)
+  - 'Threshold demo: a temporary uncovered file gave ''Jest: Coverage for lines (0%) does not meet global threshold (85%)'';
+    file removed'
+  - npm run test:component selects only *.component.test.ts (first one lands with BL-009)
+  updated_at: '2026-12-29T20:21:55Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -80,10 +98,20 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:21:55Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done
+    turn_id: REQ-004
+  - at: '2026-12-29T20:21:55Z'
+    from: in-progress
+    to: done
+    reason: Unit and component projects run; threshold enforced
+    turn_id: REQ-004
 - id: BL-003
   title: ESLint flat config with a production-must-not-import-src/testing rule
   priority: P1
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -95,8 +123,11 @@ items:
   - 'Test: linting a production-path snippet that imports src/testing/ reports the rule; the same import from a *.test.ts
     file does not'
   - npm run lint passes on the repo
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - eslint.config.mjs (defineConfig + typescript-eslint recommended; no-restricted-imports for src/testing/)
+  - 'src/__tests__/lint-boundary.test.ts: 3 passing (production import reported; test file and src/testing/ allowed)'
+  - 'npm run lint: exit 0'
+  updated_at: '2026-12-29T20:21:56Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -109,6 +140,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:21:55Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done
+    turn_id: REQ-004
+  - at: '2026-12-29T20:21:56Z'
+    from: in-progress
+    to: done
+    reason: Lint passes; boundary rule proven by test
+    turn_id: REQ-004
 - id: BL-004
   title: Vendor SDK sc-5.0.5 protos unmodified with licence files
   priority: P0
