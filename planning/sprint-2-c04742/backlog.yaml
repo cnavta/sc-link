@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:22:44Z'
+  updated_at: '2026-12-29T20:24:23Z'
   status_values:
   - todo
   - in-progress
@@ -197,7 +197,7 @@ items:
 - id: BL-005
   title: Config schema and loader for every architecture variable
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -214,8 +214,12 @@ items:
   - SC_LINK_RAW_DROP parsed into a trimmed list, empty entries ignored (test)
   - Non-loopback SC_TELEMETRY_ENDPOINT produces a warning; 127.0.0.1, localhost and ::1 do not (test)
   - Config errors never contain secret values (test)
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - src/config/schema.ts, src/config/load-config.ts
+  - 'src/config/load-config.test.ts: 38 passing (all missing in one error, each missing alone, empty=missing, invalid URL
+    scheme/path/credentials, non-integer/zero/negative numbers, unknown mode and LOG_LEVEL, bad endpoint, defaults, every
+    optional var, RAW_DROP parsing, loopback warnings, .env read and precedence, no secret in errors)'
+  updated_at: '2026-12-29T20:24:23Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -228,6 +232,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:23:05Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done
+    turn_id: REQ-006
+  - at: '2026-12-29T20:24:23Z'
+    from: in-progress
+    to: done
+    reason: Schema, loader and tests complete
+    turn_id: REQ-006
 - id: BL-006
   title: Whitelist loader and default whitelist file
   priority: P0

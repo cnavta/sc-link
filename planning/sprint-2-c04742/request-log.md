@@ -79,3 +79,13 @@
 - **Files:** `proto/**`, `proto/SOURCE.md`, `src/telemetry/proto-files.test.ts`.
 - **Validation:** 9 tests pass (hashes, SOURCE.md completeness, `TelemetryStream` resolves as a server stream with
   the technical-architecture 4.5 loader options, `types.proto` loads). `npm run lint` exit 0.
+
+## REQ-006 — 2026-12-29T20:24:23Z — BL-005: config schema and loader
+
+- **Files:** `src/config/schema.ts` (Zod schema for all 14 variables, endpoint/loopback/raw-drop helpers),
+  `src/config/load-config.ts` (`loadConfig`, `ConfigError`), `src/config/load-config.test.ts`.
+- **Design notes:** `loadConfig` never mutates `process.env`; `.env` is parsed with `dotenv.parse` and the
+  real environment wins. Empty values count as unset. Warnings are returned, not logged, because the log level
+  comes from the config. Messages name the variable and rule only, never the value. Added one rule beyond the
+  plan: credentials inside `BITBRAT_GATEWAY_URL` are rejected so the token can't hide in the URL and get logged.
+- **Validation:** 38 tests pass; lint ok.
