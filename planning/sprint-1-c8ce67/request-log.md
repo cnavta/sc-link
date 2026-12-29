@@ -46,3 +46,17 @@
 - **Output:** `planning/sprint-1-c8ce67/technical-architecture.md` (draft). Decisions A1-A4 put to the human.
   architecture.yaml not changed; proposed updates listed in section 8 of the document.
 - **Backlog:** BL-001 created and moved to in-progress; stays in-progress until the human reviews the draft.
+
+## REQ-003 — 2026-12-29T17:56:48Z — Decisions A1-A4 accepted
+
+- **Human intent (Chris):** "All recommendations accepted for the open questions. Please update the
+  documentation accordingly."
+- **Decisions recorded:** A1 event.inject.v2 by default with plain-frame fallback; A2 naming
+  `external.sc.<subject>.<verb>.v1`; A3 whitelist = the six native SDK events; A4 raw section = full frame
+  minus configured drop fields.
+- **Changes:** technical-architecture.md status set to accepted, section 1 rewritten as the decision record,
+  section 8 marked applied. architecture.yaml: D1 marked deferred for the LAN POC (REQ-002 direction), D2
+  moved to resolved_decisions, D3 naming resolved (router rules still open), new event-mapper component, v1
+  whitelist, gateway-relay modes replacing frame_shape, configuration.env expanded, SDK references added.
+- **Validation:** architecture.yaml parses as YAML (python yaml.safe_load).
+- **Backlog:** BL-001 done (all acceptance criteria met).

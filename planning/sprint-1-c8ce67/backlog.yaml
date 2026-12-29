@@ -1,6 +1,6 @@
 meta:
   backlog_id: sprint-1-c8ce67-backlog
-  updated_at: "2026-12-29T18:05:00Z"
+  updated_at: "2026-12-29T18:00:00Z"
   status_values: [todo, in-progress, blocked, done, deferred, cancelled]
   approval_values: [not-required, pending, approved]
 
@@ -14,7 +14,7 @@ items:
   - id: BL-001
     title: "Technical Architecture document for sc-link v1"
     priority: P1
-    status: in-progress
+    status: done
     approval: approved
     owner: partnership
     dependencies: []
@@ -25,8 +25,9 @@ items:
       - "States the POC scope and the D1 deferral for a local-network BitBrat target"
       - "Human has reviewed the draft and the decisions in it (A1-A4) are answered or explicitly deferred"
     evidence:
-      - "planning/sprint-1-c8ce67/technical-architecture.md (draft)"
-    updated_at: "2026-12-29T18:05:00Z"
+      - "planning/sprint-1-c8ce67/technical-architecture.md (accepted, REQ-003)"
+      - "architecture.yaml updated with decisions A1-A4 (REQ-003)"
+    updated_at: "2026-12-29T18:00:00Z"
     history:
       - at: "2026-12-29T17:52:00Z"
         from: null
@@ -38,3 +39,8 @@ items:
         to: in-progress
         reason: "Task explicitly assigned by the human"
         turn_id: REQ-002
+      - at: "2026-12-29T18:00:00Z"
+        from: in-progress
+        to: done
+        reason: "Human accepted all recommendations A1-A4; document and architecture.yaml updated"
+        turn_id: REQ-003

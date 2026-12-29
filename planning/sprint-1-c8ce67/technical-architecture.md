@@ -1,6 +1,6 @@
 # sc-link v1: Technical Architecture
 
-Sprint `sprint-1-c8ce67` · BL-001 · REQ-002 · Status: **draft for review** (2026-12-29)
+Sprint `sprint-1-c8ce67` · BL-001 · REQ-002 · Status: **accepted** (decisions A1-A4 approved 2026-12-29, REQ-003)
 
 **What**: sc-link is a Node.js process that runs on the same PC as Star Citizen. It reads the game's local telemetry gRPC stream, keeps only whitelisted discrete events, turns each one into a BitBrat **InternalEventV2** (the "EnvelopeV2") with type `external.sc.*`, and publishes it to a configured BitBrat api-gateway over WebSocket (`/ws/v1`).
 
@@ -18,14 +18,16 @@ Sources checked for this document:
 
 ---
 
-## 1. Decisions needed from the human
+## 1. Decisions
 
-| # | Decision | Options | Recommendation |
+All four were accepted as recommended by the human on 2026-12-29 (REQ-003).
+
+| # | Decision | Accepted choice | Rejected alternatives |
 |---|---|---|---|
-| **A1** | How sc-link hands the envelope to the gateway | **(a)** Send each event as an `event.inject.v2` frame carrying the full InternalEventV2 built by sc-link. Needs a gateway token with the `event:inject` permission, and a small BitBrat patch so the gateway keeps `externalEvent` (§4.3). **(b)** Send plain `{type, payload}` frames. Works today with any token, but the gateway builds the envelope itself, so identity, ingress source and `externalEvent` can't be set; everything goes into `payload` (§4.4). | **(a)** with (b) as fallback. Only (a) gives a real EnvelopeV2 mapping, which is the stated goal. sc-link builds the full envelope either way, so switching later is a config flag (`SC_LINK_GATEWAY_MODE`). |
-| **A2** | Event type naming (closes architecture.yaml D3, naming part) | `external.sc.<subject>.<verb>.v1` / `external.sc.<native_name>` / no version suffix | **`external.sc.<subject>.<verb>.v1`**, e.g. `external.sc.actor.dead.v1`. Matches BitBrat's `chat.message.v1` style and leaves room for a v2 when the SDK schema breaks. |
-| **A3** | v1 whitelist (closes architecture.yaml D2) | The 6 native SDK events / native events plus events derived from state changes | **The 6 native events, all on by default**, in a config file. Derived events (arrived at a location, quantum travel started, contract objective done) are the obvious v2 feature but need frame-to-frame state tracking (§9). |
-| **A4** | How much of the frame goes in the raw section | Event only / event plus the frame it arrived in / event plus the latest value of every sub-frame | **The frame the event arrived in**, as JSON, with a configurable list of fields to drop. Events are rare (a few per session), so size is not a concern, and this keeps "the rest" as Chris asked. |
+| **A1** | How sc-link hands the envelope to the gateway | **`event.inject.v2` frames carrying the full InternalEventV2 built by sc-link (mode a, default).** Needs a gateway token with `event:inject` and a one-field BitBrat patch so the gateway keeps `externalEvent` (§4.3). Plain `{type, payload}` frames (mode b, §4.4) stay available as a fallback via `SC_LINK_GATEWAY_MODE=frame`. | Plain frames only: works with any token, but identity, ingress source and `externalEvent` can't be set. |
+| **A2** | Event type naming (closes architecture.yaml D3, naming part) | **`external.sc.<subject>.<verb>.v1`**, e.g. `external.sc.actor.dead.v1`. Matches BitBrat's `chat.message.v1` style and leaves room for a v2 when the SDK schema breaks. | `external.sc.<native_name>`; no version suffix. |
+| **A3** | v1 whitelist (closes architecture.yaml D2) | **The 6 native SDK events, all on by default**, in a config file. | Native plus events derived from state changes (moved to v2 candidates, §9). |
+| **A4** | How much of the frame goes in the raw section | **The full frame the event arrived in**, as JSON, with a configurable list of fields to drop (`SC_LINK_RAW_DROP`). | Event only; event plus last value of every sub-frame. |
 
 ---
 
@@ -69,7 +71,7 @@ Sources checked for this document:
 
 ## 4. Mapping a telemetry event to InternalEventV2
 
-### 4.1 Type names (A2)
+### 4.1 Type names (A2, accepted)
 
 | SDK `GameEventType` | BitBrat `type` | `externalEvent.kind` |
 |---|---|---|
@@ -113,7 +115,7 @@ The table lives in code. The **whitelist** (config) chooses which of these rows 
 | `routing` | `{ stage: 'initial', slip: [], history: [] }` | The gateway resets it anyway. |
 | `qos`, `metadata` | not set | The gateway drops them in both modes. |
 
-### 4.3 Mode (a): `event.inject.v2` (recommended)
+### 4.3 Mode (a): `event.inject.v2` (default, A1)
 
 Frame sent: `{ type: 'event.inject.v2', payload: { event: <InternalEventV2> }, metadata: { id: <correlationId>, timestamp } }`.
 
@@ -245,7 +247,7 @@ A new `linkSessionId` is made on each successful connect.
 | `SC_LINK_MAX_EVENTS_PER_SEC`, `SC_LINK_BUFFER_SIZE` | `10`, `500` | |
 | `LOG_LEVEL` | `info` | |
 
-A `.env` file is read if present (it is git-ignored). This list replaces `configuration.env` in architecture.yaml once approved.
+A `.env` file is read if present (it is git-ignored). architecture.yaml `configuration.env` holds this list.
 
 ---
 
@@ -273,7 +275,7 @@ Fixture frames are hand-written JSON that follows the vendored schema. No real g
 
 ---
 
-## 8. Proposed architecture.yaml updates (after approval)
+## 8. architecture.yaml updates (applied with REQ-003)
 
 | Section | Change |
 |---|---|
