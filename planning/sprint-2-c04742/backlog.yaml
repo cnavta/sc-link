@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   status_values:
   - todo
   - in-progress
@@ -17,14 +17,14 @@ sprint:
   id: sprint-2-c04742
   goal: A real, buildable, testable TypeScript project with config loading, logging, the vendored SDK protos and CI, so later
     sprints only add features.
-  status: planning
+  status: in-progress
   wip_limit: 1
 items:
 - id: BL-001
   title: 'Project scaffold: package.json, lockfile, strict tsconfig, source layout'
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -38,7 +38,7 @@ items:
     when first used)
   - npm ci && npm run build succeed from a clean checkout
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -46,11 +46,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-002
   title: Jest and ts-jest with unit and component projects and coverage thresholds
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -62,7 +67,7 @@ items:
     from coverage'
   - A run below threshold fails (shown once by evidence, then reverted)
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -70,11 +75,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-003
   title: ESLint flat config with a production-must-not-import-src/testing rule
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -86,7 +96,7 @@ items:
     file does not'
   - npm run lint passes on the repo
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -94,11 +104,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-004
   title: Vendor SDK sc-5.0.5 protos unmodified with licence files
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -111,7 +126,7 @@ items:
   - 'Test: api.proto loads with @grpc/proto-loader (technical-architecture 4.5 options) and sc.game.telemetry.v1.GameTelemetryService.TelemetryStream
     resolves; types.proto loads'
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -119,11 +134,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-005
   title: Config schema and loader for every architecture variable
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -140,7 +160,7 @@ items:
   - Non-loopback SC_TELEMETRY_ENDPOINT produces a warning; 127.0.0.1, localhost and ::1 do not (test)
   - Config errors never contain secret values (test)
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -148,11 +168,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-006
   title: Whitelist loader and default whitelist file
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-005
@@ -165,7 +190,7 @@ items:
   - 'Test: an empty list is allowed and logs a warning'
   - 'Test: a missing file gives an error naming the path; malformed YAML gives a clear error'
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -173,11 +198,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-007
   title: Logger with secret redaction and status-line helper
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-005
@@ -192,7 +222,7 @@ items:
   - Status-line helper formats telemetry state, gateway state and every counter in technical-architecture 5.4 (test); no timer
     wiring this sprint
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -200,11 +230,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-008
   title: InternalEventV2 subset types
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -215,7 +250,7 @@ items:
   - A typed constant equal to the technical-architecture 4.6 example compiles (type test under ts-jest)
   - No runtime code in the file
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -223,11 +258,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-009
   title: Entry point with redacted startup summary and graceful shutdown
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-005
@@ -241,7 +281,7 @@ items:
   - Component test spawns node dist/index.js with a test env, waits for the startup line, sends SIGTERM, expects exit 0 and
     no secret in output
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -249,11 +289,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-010
   title: .env.example and README developer section
   priority: P2
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-005
@@ -263,7 +308,7 @@ items:
   - README status updated from Planning; README documents npm ci, build, lint, test, start and how to configure
   - No real secret in either file (validation secret scan)
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -271,11 +316,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-011
   title: Validation script
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-002
@@ -289,7 +339,7 @@ items:
   - planning/sprint-2-c04742/validate_deliverable.sh checks sprint artifacts and YAML, then calls scripts/validate.sh
   - validate_deliverable.sh passes locally; output recorded in verification-report.md
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -297,11 +347,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-012
   title: GitHub Actions CI workflow
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-011
@@ -311,7 +366,7 @@ items:
   - A run on the sprint branch succeeds; run URL recorded as evidence
   - If the workflow push is refused for token scope, item is blocked and the file handed to the human
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -319,11 +374,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-013
   title: Bring architecture.yaml up to date
   priority: P2
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-011
@@ -333,7 +393,7 @@ items:
   - runtime records the pinned toolchain (TypeScript 6.x, Jest 30, ESLint flat config) and the validation entry point scripts/validate.sh
   - Approved P-2 and P-3 recorded; YAML parses
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -341,11 +401,16 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: partnership
   dependencies:
   - BL-001
@@ -369,7 +434,7 @@ items:
   - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
   - Branch pushed
   evidence: []
-  updated_at: '2026-12-29T19:05:00Z'
+  updated_at: '2026-12-29T20:19:28Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -377,3 +442,8 @@ items:
     reason: Derived from the Sprint 2 bootstrap (implementation-plan.md section 2), the technical architecture and the empty
       repo state
     turn_id: REQ-002
+  - at: '2026-12-29T20:19:28Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
+    turn_id: REQ-003

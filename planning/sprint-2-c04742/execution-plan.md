@@ -1,6 +1,6 @@
 # Execution Plan — sprint-2-c04742: Foundation
 
-Status: **awaiting human approval** (AGENTS.md 2.4) · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-29T20:19:00Z (REQ-003), including P-1 to P-4 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: turn the empty sc-link repo into a real TypeScript project that builds, lints, tests and runs (load config, log a redacted summary, stop cleanly), with the SDK protos vendored and CI running the validation script. **No network I/O** this sprint.
 

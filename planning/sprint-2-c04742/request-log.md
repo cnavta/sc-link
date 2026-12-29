@@ -42,3 +42,13 @@
   P-3 the six v1 type names live in `src/types/sc-event-types.ts` so the whitelist loader can validate before
   sprint 4's mapper exists; P-4 PR policy.
 - **State change:** sprint stays `planning`, waiting for approval.
+
+## REQ-003 — 2026-12-29T20:19:00Z — Plan approved, implementation begins
+
+- **Human intent (Chris):** "Sprint planning approved, begin implementation, being sure to keep the backlog up to
+  date as items change."
+- **LLM interpretation:** Approval of `execution-plan.md` and `backlog.yaml` as presented, including proposals
+  P-1 (TypeScript 6.0.3 + typescript-eslint), P-2 (`scripts/validate.sh`), P-3 (`src/types/sc-event-types.ts`)
+  and P-4 (LLM opens the PR at handoff). Backlog is updated at every item transition, not only at the end.
+- **State change:** all 14 items `approval: approved`; manifest and backlog sprint status `in-progress`.
+  Work proceeds in backlog order with WIP limit 1.
