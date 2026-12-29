@@ -1,0 +1,21 @@
+id: sprint-1-c8ce67
+title: "Define sc-link v1 scope and planning docs"
+goal: "Define the scope and basic planning documentation for the first version of sc-link."
+owner: "@cnavta"
+createdAt: "2026-12-29T17:25:00Z"
+status: planning
+completionMode: null
+blockers: []
+links:
+  branch: "claude/project-thread-24k7a8"
+  pr: null
+notes: |
+  Planning/discovery sprint (AGENTS.md section 5): deliverables are expected to be documentation only, so
+  validation will check structure and links rather than build code.
+  Branch deviation: AGENTS.md 2.2 step 4 names the branch feature/<sprint-id>-<desc>. This session may only
+  push to claude/project-thread-24k7a8, so the worktree uses that branch (created from main at 189860e).
+  architecture.yaml open decisions carried into the sprint: D1 SDK Developer Terms, D2 initial whitelist,
+  D3 event naming and BitBrat routing.
+  The templates AGENTS.md cites under documentation/reference/ do not exist in this repo yet, and there is
+  no sprint-index tooling; planning/sprint-index.yaml is not generated.
+  Waiting for the human's first task before writing execution-plan.md or backlog.yaml.
