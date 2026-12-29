@@ -1,0 +1,10 @@
+# sc-link event whitelist (SC_LINK_WHITELIST). Only the types listed here are relayed to BitBrat.
+# Allowed values are the six v1 types below (technical-architecture 4.1); any other entry stops sc-link at startup.
+# Remove a line to stop relaying that event. An empty list relays nothing.
+events:
+  - external.sc.actor.spawned.v1
+  - external.sc.actor.dead.v1
+  - external.sc.actor.downed.v1
+  - external.sc.actor.respawned.v1
+  - external.sc.seat.entered.v1
+  - external.sc.seat.left.v1

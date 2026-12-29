@@ -89,3 +89,11 @@
   comes from the config. Messages name the variable and rule only, never the value. Added one rule beyond the
   plan: credentials inside `BITBRAT_GATEWAY_URL` are rejected so the token can't hide in the URL and get logged.
 - **Validation:** 38 tests pass; lint ok.
+
+## REQ-007 — 2026-12-29T20:25:05Z — BL-006: whitelist loader
+
+- **Files:** `src/types/sc-event-types.ts` (P-3), `src/config/whitelist.ts`, `config/whitelist.yaml`,
+  `src/config/whitelist.test.ts`.
+- **Notes:** a test pins `SC_EVENT_TYPES` to `architecture.yaml` `event-filter.v1_whitelist`, so the code list and
+  the canonical list can't drift. `events:` with no items counts as an empty list (warning), not an error.
+- **Validation:** 16 tests pass; lint ok.

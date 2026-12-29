@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-2-c04742 (AGENTS.md 2.3.1). Order = execution order; priority P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-2-c04742-backlog
-  updated_at: '2026-12-29T20:24:23Z'
+  updated_at: '2026-12-29T20:25:05Z'
   status_values:
   - todo
   - in-progress
@@ -245,7 +245,7 @@ items:
 - id: BL-006
   title: Whitelist loader and default whitelist file
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -258,8 +258,12 @@ items:
   - 'Test: an unknown type is a startup error naming the entry'
   - 'Test: an empty list is allowed and logs a warning'
   - 'Test: a missing file gives an error naming the path; malformed YAML gives a clear error'
-  evidence: []
-  updated_at: '2026-12-29T20:19:28Z'
+  evidence:
+  - src/types/sc-event-types.ts (P-3), src/config/whitelist.ts, config/whitelist.yaml
+  - 'src/config/whitelist.test.ts: 16 passing (valid file, duplicates, unknown type named, non-string entries, empty list
+    warning, missing file names path, unreadable path, malformed YAML, wrong shapes, default file = six types, list = architecture.yaml
+    v1_whitelist)'
+  updated_at: '2026-12-29T20:25:05Z'
   history:
   - at: '2026-12-29T19:05:00Z'
     from: null
@@ -272,6 +276,16 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-4 included)
     turn_id: REQ-003
+  - at: '2026-12-29T20:24:52Z'
+    from: todo
+    to: in-progress
+    reason: BL-005 done
+    turn_id: REQ-007
+  - at: '2026-12-29T20:25:05Z'
+    from: in-progress
+    to: done
+    reason: Loader, default file and type list complete
+    turn_id: REQ-007
 - id: BL-007
   title: Logger with secret redaction and status-line helper
   priority: P0
