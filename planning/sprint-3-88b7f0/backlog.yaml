@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-3-88b7f0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-3-88b7f0-backlog
-  updated_at: '2026-12-29T22:13:26Z'
+  updated_at: '2026-12-29T22:14:08Z'
   status_values:
   - todo
   - in-progress
@@ -111,7 +111,7 @@ items:
 - id: BL-003
   title: Reconnect backoff with jitter
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -122,8 +122,11 @@ items:
   - 'Unit: at random=0.5 the sequence is 1, 2, 4, 8, 16, 30, 30 s; reset() returns to 1 s'
   - 'Unit: at random=0 and random close to 1 every delay is within +/-20% of its base and never above 30 s'
   - Module has no telemetry-specific imports so sprint 5 can reuse it for the gateway
-  evidence: []
-  updated_at: '2026-12-29T22:13:26Z'
+  evidence:
+  - src/telemetry/backoff.ts (no telemetry imports; reusable by sprint 5)
+  - 'src/telemetry/backoff.test.ts: 9 tests pass (1,2,4,8,16,30,30 s; reset; ±20% bounds at 4 random values; extremes; finite
+    after 5000 attempts)'
+  updated_at: '2026-12-29T22:14:07Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -141,10 +144,15 @@ items:
     to: in-progress
     reason: No dependencies; starting backoff
     turn_id: REQ-005
+  - at: '2026-12-29T22:14:07Z'
+    from: in-progress
+    to: done
+    reason: Backoff sequence, cap and jitter bounds verified
+    turn_id: REQ-006
 - id: BL-004
   title: Pure connection state-transition table (P-1)
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -160,7 +168,7 @@ items:
   - auth_failed wait is always >= 30000 ms and throttled wait >= 2000 ms, asserted over many random() values
   - Entering streaming resets backoff; unknown codes behave like waiting_for_game and report the code
   evidence: []
-  updated_at: '2026-12-29T22:11:17Z'
+  updated_at: '2026-12-29T22:14:08Z'
   history:
   - at: '2026-12-29T20:50:00Z'
     from: null
@@ -173,6 +181,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-7 included)
     turn_id: REQ-003
+  - at: '2026-12-29T22:14:08Z'
+    from: todo
+    to: in-progress
+    reason: BL-003 done; starting state table
+    turn_id: REQ-006
 - id: BL-005
   title: 'Frame context: sequence tracking, resend detection, contract cache (P-4)'
   priority: P0

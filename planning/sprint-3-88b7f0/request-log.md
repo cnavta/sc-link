@@ -79,3 +79,9 @@
   These would pollute frames and `rawPayload`, so `decodeFrame` strips them (`stripSyntheticOneofs`); the §4.5
   options are unchanged. To be recorded in `architecture.yaml` with BL-014.
 - **Validation:** typecheck, eslint pass; fixtures.test.ts 18/18; proto-files.test.ts 13/13.
+
+## REQ-006 — 2026-12-29T22:36:00Z — BL-003 backoff
+
+- **Work:** `src/telemetry/backoff.ts` (`backoffDelay`, `Backoff` with `next`/`reset`, injectable `random`,
+  cap applied after jitter) and its tests.
+- **Validation:** typecheck, eslint pass; backoff.test.ts 9/9.
