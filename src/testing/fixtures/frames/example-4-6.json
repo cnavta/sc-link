@@ -1,0 +1,40 @@
+{
+  "header": {
+    "sequence": "918273",
+    "gameTimeUnixMs": "1798575243050"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+      "playerName": "PlayerHandle",
+      "uecBalance": "48210",
+      "location": {
+        "hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          },
+          {
+            "id": "stanton.hurston.lorville",
+            "displayName": "Lorville"
+          }
+        ]
+      }
+    }
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_DEAD"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "header": {
+    "sequence": "222",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+      "playerName": "FixturePilot"
+    }
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_RESPAWN"
+      }
+    ]
+  }
+}

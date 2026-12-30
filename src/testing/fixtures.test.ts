@@ -24,6 +24,13 @@ describe('fixture frames', () => {
         'event-actor-leave-seat',
         'event-two',
         'large-sequence',
+        // sprint 4 (BL-007): the mapper's situations
+        'example-4-6',
+        'event-in-menu',
+        'event-contract',
+        'event-location-unknown',
+        'event-no-jurisdiction',
+        'event-unknown-type',
       ]),
     );
   });
