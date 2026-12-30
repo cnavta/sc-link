@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T01:51:56Z
+  updated_at: 2026-12-30T01:53:04Z
   status_values:
     - todo
     - in-progress
@@ -105,7 +105,7 @@ items:
   - id: BL-003
     title: Bounded FIFO with drop-oldest
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies: []
@@ -114,8 +114,11 @@ items:
       - src/relay/fifo.ts BoundedFifo keeps insertion order across push/shift and ring wrap-around
       - push on a full FIFO drops and returns the oldest item; size never exceeds capacity (capacity 1 and 500 tested)
       - peek returns the head without removing it
-    evidence: []
-    updated_at: 2026-12-30T01:51:56Z
+    evidence:
+      - src/relay/fifo.ts
+      - "src/relay/fifo.test.ts: 9 tests pass (order, drop-oldest returns the dropped item, capacity 1 and 500 with 2
+        000 pushes and wrap-around, peek, invalid capacity)"
+    updated_at: 2026-12-30T01:53:04Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -132,6 +135,11 @@ items:
         from: todo
         to: in-progress
         reason: No dependencies; starting the FIFO
+        turn_id: REQ-003
+      - at: 2026-12-30T01:53:04Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
         turn_id: REQ-003
   - id: BL-004
     title: Token-bucket pacer
