@@ -1,6 +1,6 @@
 # Execution Plan — sprint-4-903354: Filter and envelope mapper
 
-Status: **pending approval** · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-30T01:13:56Z (REQ-003), including P-1 to P-6 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: sc-link turns each whitelisted telemetry event, plus the frame it arrived in, into the exact `external.sc.*` InternalEventV2 that technical-architecture §4 specifies, and drops every other event. The core is a pure mapper `(event, eventIndex, frame, context, config) → InternalEventV2`, proven by unit tests over fixture frames. **Nothing is sent** this sprint; the gateway relay is sprint 5.
 

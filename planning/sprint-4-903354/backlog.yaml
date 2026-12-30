@@ -1,8 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
-# approval: pending until Chris approves execution-plan.md (AGENTS.md 2.4).
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   status_values:
   - todo
   - in-progress
@@ -18,14 +17,14 @@ sprint:
   id: sprint-4-903354
   goal: A pure, fully tested function that turns one telemetry event plus its frame into the exact InternalEventV2 the architecture
     specifies, and a whitelist that drops everything else.
-  status: planning
+  status: in-progress
   wip_limit: 1
 items:
 - id: BL-001
   title: SDK GameEventType to external.sc.* type and kind map
   priority: P0
-  status: todo
-  approval: pending
+  status: in-progress
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -36,7 +35,7 @@ items:
   - Every GameEventType value in the vendored proto except UNSPECIFIED is mapped (test reads the enum from loadTelemetryProto)
   - GAME_EVENT_TYPE_UNSPECIFIED, an unknown name and an unknown enum number map to nothing
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -44,11 +43,21 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting the event type map
+    turn_id: REQ-003
 - id: BL-002
   title: Whitelist filter with the never-relay invariant table test
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -62,7 +71,7 @@ items:
   - eventIndex keeps the original position when earlier events in the frame are dropped
   - Returns counts of events dropped by the whitelist and of unmapped events
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -70,11 +79,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-003
   title: Deterministic UUID v5 correlation ids
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -85,7 +99,7 @@ items:
   - Ids pass uuid.validate and uuid.version is 5; sequences above 2^53 (decimal strings) are supported
   - The namespace and name encoding are recorded in architecture.yaml event-mapper.correlation_id (BL-012)
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -93,11 +107,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-004
   title: Raw section drop list over camelCase frame paths
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -107,7 +126,7 @@ items:
   - An empty drop list keeps the full frame; a path that does not exist is ignored; a top-level path removes the whole sub-frame
   - The input frame is never mutated (asserted), because every event in a frame shares it
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -115,11 +134,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-005
   title: Normalized context builder (technical-architecture 4.5)
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -137,7 +161,7 @@ items:
   - contract.title and contract.objective come from the carried-over KnownContract details, so they are present on frames
     that omit details
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -145,11 +169,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-006
   title: Zod schema of the emitted InternalEventV2
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -160,7 +189,7 @@ items:
   - Accepts the technical-architecture 4.6 example; rejects a missing required field and a wrong type
   - A type test checks that z.infer of the schema is assignable to InternalEventV2
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -168,11 +197,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-007
   title: Fixture frames for every bootstrap situation
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -185,7 +219,7 @@ items:
     names them
   - No real game capture is committed
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -193,11 +227,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-008
   title: Envelope mapper (technical-architecture 4.2)
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -219,7 +258,7 @@ items:
   - A frame with a missing or non-decimal header.sequence or header.gameTimeUnixMs throws MalformedFrameError (P-5)
   - For each of the six event fixtures the output validates against the BL-006 schema
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -227,11 +266,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-009
   title: Snapshot of the 4.6 example and per-type mapping tests
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-008
@@ -242,7 +286,7 @@ items:
   - A table test checks type and kind for each of the six types end to end through selectEvents and mapEvent
   - A two-event frame yields two envelopes with different correlationIds and the same rawPayload.frame
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -250,11 +294,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-010
   title: Frame processor with per-event error handling and counters
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-002
@@ -269,7 +318,7 @@ items:
     the status line
   - Neither secret appears in the error line when the config holds them (capture-stream test)
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -277,11 +326,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-011
   title: Wire the filter and mapper into npm start (nothing sent)
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-010
@@ -293,7 +347,7 @@ items:
     droppedByWhitelist; a resend is still dropped before mapping'
   - Spawned dist/index.js with no game still logs waiting_for_game and exits 0 on SIGTERM (existing component test passes)
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -301,11 +355,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-012
   title: Document the filter and mapper decisions
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-008
@@ -318,7 +377,7 @@ items:
     sprint-3 FOLLOW-003
   - README describes what a mapped event looks like and how SC_LINK_RAW_DROP paths are spelled
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -326,11 +385,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-013
   title: 'Validation: filter coverage gate and sprint script'
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-011
@@ -340,7 +404,7 @@ items:
   - planning/sprint-4-903354/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - Both pass locally and the CI workflow passes on the pushed branch
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -348,11 +412,16 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-013
@@ -363,7 +432,7 @@ items:
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
   - Branch pushed and the handoff PR opened and assigned to Chris (P-6)
   evidence: []
-  updated_at: '2026-12-30T00:10:00Z'
+  updated_at: '2026-12-30T01:14:21Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -371,3 +440,8 @@ items:
     reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
       code on main 870d40f
     turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003

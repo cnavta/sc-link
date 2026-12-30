@@ -41,3 +41,13 @@
 - **Output:** `execution-plan.md` (decisions P-1 to P-6 for the human) and `backlog.yaml` (BL-001..BL-014, all
   `todo`, `approval: pending`).
 - **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-6.
+
+## REQ-003 — 2026-12-30T01:13:56Z — Plan approved
+
+- **Human intent (Chris):** "Approved, begin implementation and be sure to keep backlog items up to date as they
+  change"
+- **LLM interpretation:** approval of `execution-plan.md` and `backlog.yaml` as presented, including P-1 to P-6
+  (P-6 assigns the handoff PR to the LLM). Backlog state is updated at every start and completion, not only at
+  verification.
+- **Changes:** every item `approval: approved`; manifest and backlog sprint status `in-progress`; BL-001
+  `in-progress` (WIP limit 1).
