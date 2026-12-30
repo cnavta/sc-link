@@ -9,6 +9,7 @@ import { TelemetryClient, grpcStreamFactory, type StreamFactory } from './teleme
 import { attachTelemetryLogging } from './telemetry/telemetry-log';
 import { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 import { processFrame } from './filter/frame-processor';
+import { DerivedState } from './derive/derived-state';
 import { GatewayRelay, wsSocketFactory, type RelayTimings, type SocketFactory } from './relay/gateway-client';
 import { attachRelayLogging } from './relay/relay-log';
 import type { InternalEventV2 } from './types/internal-event-v2';
@@ -123,8 +124,11 @@ export function startApp(deps: AppDeps): RunningApp {
     rawDrop: config.link.rawDrop,
     ...(config.link.channel ? { channel: config.link.channel } : {}),
   };
+  // Derived events (sprint-7-648e35): one memory for the process; processFrame resets it on each new connection.
+  const derived = new DerivedState();
   telemetry.on('frame', (frameEvent) => {
     const events = processFrame(frameEvent, {
+      derived,
       whitelist: whitelist.types,
       config: mapperConfig,
       logger,

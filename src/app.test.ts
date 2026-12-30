@@ -3,7 +3,7 @@ import path from 'node:path';
 import { CaptureStream } from './testing/capture-stream';
 import { FakeTelemetryTransport } from './testing/fake-telemetry-transport';
 import { fakeSocketFactory } from './testing/fake-gateway-socket';
-import { loadFixture, withSequence } from './testing/fixtures';
+import { loadFixture, loadSeries, withSequence } from './testing/fixtures';
 import { startApp } from './app';
 import type { InternalEventV2 } from './types/internal-event-v2';
 import { internalEventV2Schema } from './types/internal-event-v2.schema';
@@ -368,6 +368,7 @@ describe('startApp status line (sprint-6-53fdd0 BL-005)', () => {
         uptimeSec: 60,
         frames: 1,
         eventsSeen: 1,
+        derived: 0,
         relayed: 0,
         droppedByWhitelist: 0,
         mapErrors: 0,
@@ -376,7 +377,7 @@ describe('startApp status line (sprint-6-53fdd0 BL-005)', () => {
         gatewayErrors: 0,
       },
     });
-    expect(String(first!.msg)).toContain('frames=1 events=1 relayed=0');
+    expect(String(first!.msg)).toContain('frames=1 events=1 derived=0 relayed=0');
     jest.advanceTimersByTime(60_000);
     expect(statusLines(out)).toHaveLength(2);
     signals.emit('SIGTERM');
@@ -420,6 +421,21 @@ describe('startApp status line (sprint-6-53fdd0 BL-005)', () => {
     });
     jest.advanceTimersByTime(3_000);
     expect(statusLines(out)).toHaveLength(3);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+});
+
+describe('startApp derived events (sprint-7-648e35 BL-012)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('relays a whitelisted derived event after the frames that confirm it and counts it', async () => {
+    const { app, signals, transport, mapped } = run(validEnv());
+    for (const frame of loadSeries('quantum-jump').frames) transport.last.cb.onFrame(frame);
+    expect(mapped.map((e) => e.type)).toEqual(['external.sc.quantum.started.v1', 'external.sc.quantum.ended.v1']);
+    expect(app.relay!.queued).toBe(2);
+    expect(app.counters).toMatchObject({ derived: 2, droppedByWhitelist: 0 });
     signals.emit('SIGTERM');
     await app.stopped;
   });

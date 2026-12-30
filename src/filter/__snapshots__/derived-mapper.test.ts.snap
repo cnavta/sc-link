@@ -1,0 +1,1092 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.fuel.low.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "686d4005-bed7-5842-a31d-3368d6649be4",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:01.000Z",
+    "id": "686d4005-bed7-5842-a31d-3368d6649be4",
+    "kind": "fuel_low",
+    "metadata": {
+      "actor": {
+        "locomotion": "SEATED",
+        "operatorMode": "FLIGHT",
+        "seat": "Pilot Seat",
+      },
+      "change": {
+        "kind": "hydrogen",
+        "ratio": 0.140625,
+        "threshold": 0.15,
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:01.000Z",
+        "sequence": "2002",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "fuel_low",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+      "vehicle": {
+        "className": "FIXT_Runner",
+        "name": "Fixture Runner",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "kind": "hydrogen",
+          "ratio": 0.140625,
+          "threshold": 0.15,
+        },
+        "rule": "fuel_low",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "crewRole": "ACTOR_CREW_ROLE_PILOT",
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+            "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+            "playerName": "FixturePilot",
+            "seatName": "Pilot Seat",
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038401000",
+          "sequence": "2002",
+        },
+        "vehicle": {
+          "state": {
+            "className": "FIXT_Runner",
+            "flight": {
+              "instruments": {
+                "hydrogenFuel": 0.140625,
+              },
+            },
+            "manufacturer": "Fixture Works",
+            "name": "Fixture Runner",
+            "type": "VEHICLE_TYPE_SPACESHIP",
+          },
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "SEATED",
+      "operatorMode": "FLIGHT",
+      "seat": "Pilot Seat",
+    },
+    "change": {
+      "kind": "hydrogen",
+      "ratio": 0.140625,
+      "threshold": 0.15,
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:01.000Z",
+      "sequence": "2002",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "fuel_low",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+    "vehicle": {
+      "className": "FIXT_Runner",
+      "name": "Fixture Runner",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.fuel.low.v1",
+  "v": "2",
+}
+`;
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.location.changed.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "6a286f9e-b9b2-5d7c-8a4b-3de525b2b4a2",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:02.500Z",
+    "id": "6a286f9e-b9b2-5d7c-8a4b-3de525b2b4a2",
+    "kind": "location_changed",
+    "metadata": {
+      "actor": {
+        "locomotion": "ON_FOOT",
+      },
+      "change": {
+        "from": {
+          "ids": [
+            "stanton",
+            "stanton.crusader",
+            "stanton.crusader.orison",
+          ],
+          "path": [
+            "Stanton",
+            "Crusader",
+            "Orison",
+          ],
+        },
+        "to": {
+          "ids": [
+            "stanton",
+            "stanton.crusader",
+            "stanton.crusader.cru-l1",
+          ],
+          "path": [
+            "Stanton",
+            "Crusader",
+            "Cru-L1",
+          ],
+        },
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:02.500Z",
+        "sequence": "1004",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "location_changed",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+          "stanton.crusader.cru-l1",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+          "Cru-L1",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "from": {
+            "ids": [
+              "stanton",
+              "stanton.crusader",
+              "stanton.crusader.orison",
+            ],
+            "path": [
+              "Stanton",
+              "Crusader",
+              "Orison",
+            ],
+          },
+          "to": {
+            "ids": [
+              "stanton",
+              "stanton.crusader",
+              "stanton.crusader.cru-l1",
+            ],
+            "path": [
+              "Stanton",
+              "Crusader",
+              "Cru-L1",
+            ],
+          },
+        },
+        "rule": "location_changed",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+                {
+                  "displayName": "Cru-L1",
+                  "id": "stanton.crusader.cru-l1",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+            "playerName": "FixturePilot",
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038402500",
+          "sequence": "1004",
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "ON_FOOT",
+    },
+    "change": {
+      "from": {
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+          "stanton.crusader.orison",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+          "Orison",
+        ],
+      },
+      "to": {
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+          "stanton.crusader.cru-l1",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+          "Cru-L1",
+        ],
+      },
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:02.500Z",
+      "sequence": "1004",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "location_changed",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+        "stanton.crusader.cru-l1",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+        "Cru-L1",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.location.changed.v1",
+  "v": "2",
+}
+`;
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.missile.incoming.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "79ba8b7a-5d2b-59a2-90e8-d9d127afcab7",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:01.000Z",
+    "id": "79ba8b7a-5d2b-59a2-90e8-d9d127afcab7",
+    "kind": "missile_incoming",
+    "metadata": {
+      "actor": {
+        "locomotion": "SEATED",
+        "operatorMode": "FLIGHT",
+        "seat": "Pilot Seat",
+      },
+      "change": {
+        "state": "MAJOR_FLASHING",
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:01.000Z",
+        "sequence": "2001",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "missile_incoming",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+      "vehicle": {
+        "className": "FIXT_Runner",
+        "name": "Fixture Runner",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "state": "MAJOR_FLASHING",
+        },
+        "rule": "missile_incoming",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "crewRole": "ACTOR_CREW_ROLE_PILOT",
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+            "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+            "playerName": "FixturePilot",
+            "seatName": "Pilot Seat",
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038401000",
+          "sequence": "2001",
+        },
+        "vehicle": {
+          "state": {
+            "annunciators": {
+              "misl": "ANNUNCIATOR_STATE_MAJOR_FLASHING",
+              "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+            },
+            "className": "FIXT_Runner",
+            "manufacturer": "Fixture Works",
+            "name": "Fixture Runner",
+            "type": "VEHICLE_TYPE_SPACESHIP",
+          },
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "SEATED",
+      "operatorMode": "FLIGHT",
+      "seat": "Pilot Seat",
+    },
+    "change": {
+      "state": "MAJOR_FLASHING",
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:01.000Z",
+      "sequence": "2001",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "missile_incoming",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+    "vehicle": {
+      "className": "FIXT_Runner",
+      "name": "Fixture Runner",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.missile.incoming.v1",
+  "v": "2",
+}
+`;
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.objective.completed.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "0a3e77d7-7fae-533d-9992-30facd8e00f9",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:01.000Z",
+    "id": "0a3e77d7-7fae-533d-9992-30facd8e00f9",
+    "kind": "objective_completed",
+    "metadata": {
+      "actor": {
+        "locomotion": "ON_FOOT",
+      },
+      "change": {
+        "completed": 2,
+        "contract": "Fixture Delivery",
+        "objective": "Deliver the fixture box",
+        "total": 3,
+      },
+      "contract": {
+        "objective": "Return to the giver",
+        "title": "Fixture Delivery",
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:01.000Z",
+        "sequence": "1002",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "objective_completed",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+          "stanton.crusader.orison",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+          "Orison",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "completed": 2,
+          "contract": "Fixture Delivery",
+          "objective": "Deliver the fixture box",
+          "total": 3,
+        },
+        "rule": "objective_completed",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+                {
+                  "displayName": "Orison",
+                  "id": "stanton.crusader.orison",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+            "playerName": "FixturePilot",
+            "trackedContract": {
+              "details": {
+                "contractId": "contract-0001",
+                "currentObjective": {
+                  "text": "Return to the giver",
+                },
+                "giverName": "Fixture Giver",
+                "objectivesCompleted": 2,
+                "objectivesTotal": 3,
+                "title": "Fixture Delivery",
+              },
+              "revision": 4,
+            },
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038401000",
+          "sequence": "1002",
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "ON_FOOT",
+    },
+    "change": {
+      "completed": 2,
+      "contract": "Fixture Delivery",
+      "objective": "Deliver the fixture box",
+      "total": 3,
+    },
+    "contract": {
+      "objective": "Return to the giver",
+      "title": "Fixture Delivery",
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:01.000Z",
+      "sequence": "1002",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "objective_completed",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+        "stanton.crusader.orison",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+        "Orison",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.objective.completed.v1",
+  "v": "2",
+}
+`;
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.quantum.ended.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "451ec366-484c-5501-9a51-edb7956692a1",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:20.000Z",
+    "id": "451ec366-484c-5501-9a51-edb7956692a1",
+    "kind": "quantum_ended",
+    "metadata": {
+      "actor": {
+        "locomotion": "SEATED",
+        "operatorMode": "FLIGHT",
+        "seat": "Pilot Seat",
+      },
+      "change": {
+        "destination": {
+          "id": "stanton.hurston",
+          "name": "Hurston",
+        },
+        "durationMs": 17000,
+        "state": "COOLDOWN",
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:20.000Z",
+        "sequence": "2004",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "quantum_ended",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+      "vehicle": {
+        "className": "FIXT_Runner",
+        "name": "Fixture Runner",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "destination": {
+            "id": "stanton.hurston",
+            "name": "Hurston",
+          },
+          "durationMs": 17000,
+          "state": "COOLDOWN",
+        },
+        "rule": "quantum_ended",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "crewRole": "ACTOR_CREW_ROLE_PILOT",
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+            "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+            "playerName": "FixturePilot",
+            "seatName": "Pilot Seat",
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038420000",
+          "sequence": "2004",
+        },
+        "vehicle": {
+          "state": {
+            "className": "FIXT_Runner",
+            "manufacturer": "Fixture Works",
+            "name": "Fixture Runner",
+            "quantumTravel": {
+              "state": "QUANTUM_TRAVEL_STATE_COOLDOWN",
+            },
+            "type": "VEHICLE_TYPE_SPACESHIP",
+          },
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "SEATED",
+      "operatorMode": "FLIGHT",
+      "seat": "Pilot Seat",
+    },
+    "change": {
+      "destination": {
+        "id": "stanton.hurston",
+        "name": "Hurston",
+      },
+      "durationMs": 17000,
+      "state": "COOLDOWN",
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:20.000Z",
+      "sequence": "2004",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "quantum_ended",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+    "vehicle": {
+      "className": "FIXT_Runner",
+      "name": "Fixture Runner",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.quantum.ended.v1",
+  "v": "2",
+}
+`;
+
+exports[`mapDerivedEvent (execution-plan 4.3) external.sc.quantum.started.v1 matches its committed snapshot and the schema 1`] = `
+{
+  "annotations": [],
+  "correlationId": "8093c9cb-5125-5a3c-9bb6-56399f6252c6",
+  "egress": {
+    "connector": "api",
+    "destination": "api-gateway",
+    "type": "event",
+  },
+  "externalEvent": {
+    "createdAt": "2025-12-29T20:00:03.000Z",
+    "id": "8093c9cb-5125-5a3c-9bb6-56399f6252c6",
+    "kind": "quantum_started",
+    "metadata": {
+      "actor": {
+        "locomotion": "SEATED",
+        "operatorMode": "FLIGHT",
+        "seat": "Pilot Seat",
+      },
+      "change": {
+        "destination": {
+          "id": "stanton.hurston",
+          "name": "Hurston",
+        },
+        "etaSeconds": 17,
+        "remainingDistanceM": 41000000,
+        "state": "TRAVELING",
+      },
+      "frame": {
+        "gameTime": "2025-12-29T20:00:03.000Z",
+        "sequence": "2002",
+      },
+      "game": {
+        "mode": "SC_Default",
+        "state": "IN_GAME",
+      },
+      "kind": "quantum_started",
+      "location": {
+        "armistice": false,
+        "ids": [
+          "stanton",
+          "stanton.crusader",
+        ],
+        "path": [
+          "Stanton",
+          "Crusader",
+        ],
+      },
+      "player": {
+        "name": "FixturePilot",
+      },
+      "vehicle": {
+        "className": "FIXT_Runner",
+        "name": "Fixture Runner",
+      },
+    },
+    "rawPayload": {
+      "derived": {
+        "change": {
+          "destination": {
+            "id": "stanton.hurston",
+            "name": "Hurston",
+          },
+          "etaSeconds": 17,
+          "remainingDistanceM": 41000000,
+          "state": "TRAVELING",
+        },
+        "rule": "quantum_started",
+      },
+      "frame": {
+        "actor": {
+          "state": {
+            "crewRole": "ACTOR_CREW_ROLE_PILOT",
+            "location": {
+              "hierarchy": [
+                {
+                  "displayName": "Stanton",
+                  "id": "stanton",
+                },
+                {
+                  "displayName": "Crusader",
+                  "id": "stanton.crusader",
+                },
+              ],
+            },
+            "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+            "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+            "playerName": "FixturePilot",
+            "seatName": "Pilot Seat",
+          },
+        },
+        "game": {
+          "gameMode": "SC_Default",
+          "state": "GAME_STATE_IN_GAME",
+        },
+        "header": {
+          "gameTimeUnixMs": "1767038403000",
+          "sequence": "2002",
+        },
+        "vehicle": {
+          "state": {
+            "className": "FIXT_Runner",
+            "manufacturer": "Fixture Works",
+            "name": "Fixture Runner",
+            "quantumTravel": {
+              "calibrationRatio": 1,
+              "destination": {
+                "displayName": "Hurston",
+                "id": "stanton.hurston",
+              },
+              "etaSeconds": 17,
+              "remainingDistanceM": 41000000,
+              "spoolRatio": 1,
+              "state": "QUANTUM_TRAVEL_STATE_TRAVELING",
+            },
+            "type": "VEHICLE_TYPE_SPACESHIP",
+          },
+        },
+      },
+    },
+    "source": "star-citizen.telemetry",
+    "version": "sc.game.telemetry.v1@sc-5.0.5",
+  },
+  "identity": {
+    "external": {
+      "displayName": "FixturePilot",
+      "id": "player-1",
+      "platform": "star-citizen",
+    },
+  },
+  "ingress": {
+    "connector": "api",
+    "ingressAt": "2026-12-30T23:00:00.000Z",
+    "source": "sc-link",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "SEATED",
+      "operatorMode": "FLIGHT",
+      "seat": "Pilot Seat",
+    },
+    "change": {
+      "destination": {
+        "id": "stanton.hurston",
+        "name": "Hurston",
+      },
+      "etaSeconds": 17,
+      "remainingDistanceM": 41000000,
+      "state": "TRAVELING",
+    },
+    "frame": {
+      "gameTime": "2025-12-29T20:00:03.000Z",
+      "sequence": "2002",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "quantum_started",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.crusader",
+      ],
+      "path": [
+        "Stanton",
+        "Crusader",
+      ],
+    },
+    "player": {
+      "name": "FixturePilot",
+    },
+    "vehicle": {
+      "className": "FIXT_Runner",
+      "name": "Fixture Runner",
+    },
+  },
+  "routing": {
+    "history": [],
+    "slip": [],
+    "stage": "initial",
+  },
+  "traceId": "00000000-0000-4000-8000-000000000001",
+  "type": "external.sc.quantum.started.v1",
+  "v": "2",
+}
+`;

@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-7-648e35-backlog
-  updated_at: 2026-12-30T23:23:17Z
+  updated_at: 2026-12-30T23:26:20Z
   status_values:
     - todo
     - in-progress
@@ -453,7 +453,7 @@ items:
   - id: BL-011
     title: Derived changes map to InternalEventV2 envelopes
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -466,8 +466,13 @@ items:
       - SC_LINK_RAW_DROP applies to rawPayload.frame; identity, egress, ingress and routing match native events
       - Every derived envelope passes src/types/internal-event-v2.schema.ts; a snapshot per derived type pins the shape
       - The existing native envelope snapshot is unchanged
-    evidence: []
-    updated_at: 2026-12-30T23:23:17Z
+    evidence:
+      - src/filter/derived-mapper.ts mapDerivedEvent; src/filter/envelope-mapper.ts assembleEnvelope (shared by native
+        and derived)
+      - "src/filter/derived-mapper.test.ts: 16 tests, 6 snapshots (one per derived type), schema valid, rawPayload
+        {derived, frame} without event, raw drop, MalformedFrameError"
+      - native 4.6 snapshot unchanged
+    updated_at: 2026-12-30T23:26:20Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -485,10 +490,15 @@ items:
         to: in-progress
         reason: BL-002 and BL-010 done; starting derived envelope mapping
         turn_id: REQ-006
+      - at: 2026-12-30T23:26:20Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-007
   - id: BL-012
     title: npm start relays whitelisted derived events after the native ones
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -501,8 +511,14 @@ items:
       - src/app.ts resets the derived state when linkSessionId changes; mapped derived events go to relay.enqueue and
         AppDeps.onEvent
       - The status line has a derived counter; status-line and app tests pass
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/filter/frame-processor.ts processDerived (reset on new linkSessionId, whitelist, counters)
+      - src/app.ts DerivedState passed to processFrame
+      - src/logging/status-line.ts derived counter (derived=N)
+      - "frame-processor.test.ts: 9 derived tests (order, whitelist drop, reset, malformed, detector and mapper
+        failures, secrets); app.test.ts: derived events reach the relay queue"
+      - full jest 46 suites pass
+    updated_at: 2026-12-30T23:26:20Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -515,10 +531,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:26:20Z
+        from: todo
+        to: in-progress
+        reason: BL-011 done; starting wiring
+        turn_id: REQ-007
+      - at: 2026-12-30T23:26:20Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-007
   - id: BL-013
     title: dev:mock proves derived events end to end
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -531,7 +557,7 @@ items:
       - The derived counter in the final status line matches; the --break=whitelist run still exits 1; dev:mock passes
         in scripts/validate.sh
     evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    updated_at: 2026-12-30T23:26:20Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -544,6 +570,11 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:26:20Z
+        from: todo
+        to: in-progress
+        reason: BL-012 done; starting dev:mock derived segment
+        turn_id: REQ-007
   - id: BL-014
     title: Invariant tests cover all twelve types, secrets and soak
     priority: P0

@@ -5,6 +5,8 @@
 export interface StatusCounters {
   frames: number;
   eventsSeen: number;
+  /** Events produced by the derived-event detectors (sprint-7-648e35), before the whitelist. */
+  derived: number;
   relayed: number;
   droppedByWhitelist: number;
   /** Events dropped because mapping them failed (technical-architecture 5.2, sprint-4-903354 P-2). */
@@ -32,6 +34,7 @@ export function emptyCounters(): StatusCounters {
   return {
     frames: 0,
     eventsSeen: 0,
+    derived: 0,
     relayed: 0,
     droppedByWhitelist: 0,
     mapErrors: 0,
@@ -51,6 +54,7 @@ export function formatStatusLine(snapshot: StatusSnapshot): StatusLine {
     `uptime=${uptimeSec}s`,
     `frames=${c.frames}`,
     `events=${c.eventsSeen}`,
+    `derived=${c.derived}`,
     `relayed=${c.relayed}`,
     `dropped.whitelist=${c.droppedByWhitelist}`,
     `dropped.maperror=${c.mapErrors}`,

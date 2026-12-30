@@ -83,3 +83,15 @@
   (without `durationMs`); `objective.completed` also carries the contract title.
 - **Validation:** `npx jest src/derive src/filter/context.test.ts`: 83 tests pass, `src/derive/` lines 98.87%;
   typecheck and lint clean.
+
+## REQ-007 — 2026-12-31T00:25:00Z — BL-011, BL-012 derived envelope and wiring
+
+- **Work:** `assembleEnvelope` extracted from `mapEvent` and shared with the new `mapDerivedEvent`, so identity,
+  egress, ingress and routing are the same code for both (native snapshot unchanged). `processFrame` runs the
+  detectors after native mapping when given a `DerivedState`, resets it on a new `linkSessionId`, whitelists,
+  maps and counts (`derived`, `droppedByWhitelist`, `mapErrors`). `npm start` passes one `DerivedState`.
+  Status line gets `derived=N` after `events=N`.
+- **Interpretation:** the execution plan put the session reset in `src/app.ts`; it lives in `processFrame`
+  instead (same behaviour, testable without the app). A malformed frame with no events is counted once in
+  `mapErrors` and logged at `debug`, not `error`, so a stream of them can't flood the log at 20 frames/s.
+- **Validation:** `npm run build && npx jest --ci`: all suites pass; eslint clean.
