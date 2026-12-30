@@ -9,5 +9,5 @@ pr:
   desired: true
   owner: llm
   timing: at completion handoff (P-6, approved REQ-003)
-  status: "created"  # open and green; merge is the human's
+  status: "created"  # open and green at sprint completion (REQ-006); merge is the human's
   url: "https://github.com/cnavta/sc-link/pull/6"

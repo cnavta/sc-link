@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:29:12Z'
+  updated_at: '2026-12-30T01:36:37Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-4-903354
   goal: A pure, fully tested function that turns one telemetry event plus its frame into the exact InternalEventV2 the architecture
     specifies, and a whitelist that drops everything else.
-  status: ready-for-handoff
+  status: complete
   wip_limit: 1
 items:
 - id: BL-001

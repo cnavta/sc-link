@@ -77,3 +77,13 @@
   cnavta (review request refused with 422, Chris is the author). CI `validate` succeeded on 90d67c3 for the push
   and pull_request runs. BL-013 and BL-014 `done`. Sprint `ready-for-handoff`; completion needs Chris's
   declaration.
+
+## REQ-006 — 2026-12-30T01:36:19Z — Sprint complete
+
+- **Human intent (Chris):** "Sprint complete. Please finalize all sprint artifacts, complete the sprint, then commit
+  and push all remaining changes"
+- **LLM interpretation:** normal completion (AGENTS.md 2.9): record the declaration, set the manifest to `complete`
+  with `completionMode: normal`, regenerate the sprint index, commit and push. No release. PR #6 stays open for
+  Chris to merge; the worktree is removed after the merge.
+- **Changes:** manifest `complete` (2026-12-30T01:36:37Z), backlog sprint status `complete`, publication and verification notes,
+  sprint index regenerated.

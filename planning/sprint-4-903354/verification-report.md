@@ -61,3 +61,7 @@ install; build; typecheck; lint; coverage gate check (global 85%, `src/filter/` 
 - Refactor: `SDK_SCHEMA_VERSION` now lives in `src/telemetry/sdk-version.ts` (re-exported from `src/app.ts`), so production code has no app → filter → app cycle.
 - New test helper `src/testing/proto-enums.ts` reads enum values from the vendored protos, including enums nested in a message (proto-loader exposes those only through the message), so code tables are pinned to the schema.
 - Sprint 3's deferred live game check (FOLLOW-001) stays open; with P-1, such a run now also exercises the mapper (`LOG_LEVEL=debug` shows `telemetry event mapped`).
+
+## 6. Completion
+
+Chris declared "Sprint complete" at 2026-12-30T01:36:19Z (REQ-006); manifest `complete`, `completionMode: normal`. PR #6 was open and green at that time; merging it is Chris's.

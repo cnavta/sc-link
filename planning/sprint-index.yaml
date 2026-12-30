@@ -2,10 +2,10 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T01:26:33Z'
+generatedAt: '2026-12-30T01:36:38Z'
 totalSprints: 4
-activeSprints: 1
-completedSprints: 3
+activeSprints: 0
+completedSprints: 4
 sprints:
 - id: sprint-1-c8ce67
   title: Define sc-link v1 scope and planning docs
@@ -46,23 +46,22 @@ sprints:
 - id: sprint-4-903354
   title: 'Filter and envelope mapper: whitelisted telemetry events to external.sc.*
     InternalEventV2'
-  status: ready-for-handoff
+  status: complete
   owner: '@cnavta'
   createdAt: '2026-12-30T00:02:00Z'
   startedAt: '2026-12-30T00:02:00Z'
-  completedAt: null
-  completionMode: null
+  completedAt: '2026-12-30T01:36:37Z'
+  completionMode: normal
   manifestPath: planning/sprint-4-903354/sprint-manifest.yaml
   branch: claude/project-thread-055ef9
-  pr: null
+  pr: https://github.com/cnavta/sc-link/pull/6
   worktreePath: .worktrees/sprint-4-903354
 statistics:
   byStatus:
-    complete: 3
-    ready-for-handoff: 1
+    complete: 4
   byCompletionMode:
-    normal: 3
-  averageSprintDuration: PT2H4M16S
+    normal: 4
+  averageSprintDuration: PT1H56M51S
 validation:
   ok: true
   problems: []
