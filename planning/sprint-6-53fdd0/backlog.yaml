@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:44:43Z'
+  updated_at: '2026-12-30T17:48:10Z'
   status_values:
   - todo
   - in-progress
@@ -384,7 +384,7 @@ items:
 - id: BL-009
   title: Validation runs dev:mock as the runtime health check, locally and in CI
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -395,8 +395,12 @@ items:
     still runs
   - planning/sprint-6-53fdd0/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - CI (validate.yml, Node 24) passes on the pushed branch with the dev:mock step in its log
-  evidence: []
-  updated_at: '2026-12-30T17:44:43Z'
+  evidence:
+  - scripts/validate.sh step 12 (dev:mock + deliberately broken run that must exit 1); planning/sprint-6-53fdd0/validate_deliverable.sh
+  - bash scripts/validate.sh exit 0 locally (559 tests; dev:mock passed; broken run exit 1)
+  - 'CI validate run 52805838291 on ae51f01 (Node 24): success, log shows dev:mock passed and the broken run failing as
+    expected'
+  updated_at: '2026-12-30T17:48:07Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -414,10 +418,15 @@ items:
     to: in-progress
     reason: BL-008 done; adding dev:mock to validation
     turn_id: REQ-005
+  - at: '2026-12-30T17:48:07Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified, CI included
+    turn_id: REQ-005
 - id: BL-010
   title: Example BitBrat routing rules for the six types
   priority: P1
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -429,8 +438,16 @@ items:
     new dependency)
   - The actor.dead rule routes to llm-bot with a prompt annotation; the others give a short candidate response
   - The README says how to load them into a local BitBrat (SQL against routing_rules) (P-6)
-  evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  evidence:
+  - 'config/bitbrat/routing-rules/*.json: six rules in BitBrat RuleLoader shape (validateRule at ee2c386: enabled, numeric
+    priority, logic JSON string, routing.stage + slip of {id, nextTopic})'
+  - 'sc-link-actor-dead routes to internal.llmbot.v1 with a kind: prompt annotation; the other five answer with a text candidate
+    and an empty slip (egress)'
+  - scripts/routing-rules-sql.js prints BEGIN; one INSERT ... ON CONFLICT (id) DO UPDATE per rule into routing_rules (id,
+    data jsonb); COMMIT;
+  - 'src/__tests__/routing-rules.test.ts: 11 tests pass (shape, each rule matches only its own type, coverage equals config/whitelist.yaml,
+    llm-bot rule, SQL output with escaping)'
+  updated_at: '2026-12-30T17:48:10Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -443,10 +460,20 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:48:07Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting the example routing rules
+    turn_id: REQ-005
+  - at: '2026-12-30T17:48:10Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified except the README text, which BL-011 carries (acceptance 4 checked there)
+    turn_id: REQ-005
 - id: BL-011
   title: README runbook from game setup to a running relay
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -460,7 +487,7 @@ items:
     DLQ for an unrouted type
   - Status section describes the v1 pipeline as wired; no stale 'relay not attached' text remains
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:48:10Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -473,6 +500,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:48:10Z'
+    from: todo
+    to: in-progress
+    reason: BL-005 and BL-010 done; starting the README runbook
+    turn_id: REQ-005
 - id: BL-012
   title: Manual POC checklist in the README
   priority: P0

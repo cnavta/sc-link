@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-actor-respawned",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player respawned (external.sc.actor.respawned.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.actor.respawned.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Back in the fight."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

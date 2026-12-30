@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-seat-entered",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player entered a seat (external.sc.seat.entered.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.seat.entered.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Took a seat."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

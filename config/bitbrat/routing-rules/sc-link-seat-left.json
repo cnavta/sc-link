@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-seat-left",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player left a seat (external.sc.seat.left.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.seat.left.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Left the seat."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

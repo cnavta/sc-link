@@ -106,3 +106,12 @@ Per-item commits below; each lists staged scope and validation.
   Validation: `bash scripts/validate.sh` exit 0 locally (559 tests, open-handle run, soak, runtime check, dev:mock
   pass, broken run exit 1, config check, secret scan). The branch is pushed now, earlier than handoff, to collect
   the CI evidence BL-009 requires (AGENTS.md 2.5.1 allows a push the sprint needs; recorded here as a deviation).
+- **BL-009 closed** with CI evidence: validate run 52805838291 on `ae51f01` (Node 24) succeeded; its log shows
+  `dev:mock passed` and the broken run failing as expected.
+- **BL-010** (example routing rules): checked BitBrat `ee2c386` first: rules live in PostgreSQL
+  `routing_rules (id VARCHAR PRIMARY KEY, data JSONB)` (`infrastructure/postgres/init/02-create-tables.sql`);
+  `RuleLoader.validateRule` needs `enabled: true`, numeric `priority`, `logic` (JSON string), `routing.stage`
+  and `routing.slip` steps with `id` and `nextTopic`; llm-bot prompts are annotations of `kind: 'prompt'`
+  (`documentation/guides/llm-bot-prompt-assembly.md`, `documentation/reference/setup/progress_to_llm_bot_rule.json`).
+  Staged `config/bitbrat/routing-rules/*.json`, `scripts/routing-rules-sql.js`,
+  `src/__tests__/routing-rules.test.ts`, backlog. Validation: lint, typecheck, 11/11 tests.

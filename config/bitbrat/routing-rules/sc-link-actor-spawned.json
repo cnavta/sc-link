@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-actor-spawned",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player spawned (external.sc.actor.spawned.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.actor.spawned.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Spawned in."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}
