@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-7-648e35-backlog
-  updated_at: 2026-12-30T23:17:44Z
+  updated_at: 2026-12-30T23:19:42Z
   status_values:
     - todo
     - in-progress
@@ -107,7 +107,7 @@ items:
   - id: BL-003
     title: Frame-series fixtures cover every derived rule
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies: []
@@ -118,8 +118,13 @@ items:
       - A loader in src/testing/fixtures.ts returns decoded frames; a test encodes and decodes every series frame
         through the vendored protos
       - No real game captures are committed
-    evidence: []
-    updated_at: 2026-12-30T23:17:44Z
+    evidence:
+      - "src/testing/fixtures/series/*.json: 15 hand-written series (location 4, quantum 3, objective 3, fuel 3, missile
+        2) with expected kinds per step"
+      - src/testing/fixtures.ts loadSeries/seriesNames
+      - "src/testing/fixtures.test.ts: every series frame round-trips through the vendored protos; sequences/times
+        increase; 56 tests pass"
+    updated_at: 2026-12-30T23:19:42Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -137,10 +142,15 @@ items:
         to: in-progress
         reason: No dependencies; starting frame-series fixtures
         turn_id: REQ-004
+      - at: 2026-12-30T23:19:42Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-005
   - id: BL-004
     title: Per-connection derived state with a baseline and reset
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -154,7 +164,7 @@ items:
         (P-4, P-7)
       - A frame without a valid sequence or gameTimeUnixMs is skipped by the detectors and reported as a map error
     evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    updated_at: 2026-12-30T23:19:42Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -167,6 +177,11 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:19:42Z
+        from: todo
+        to: in-progress
+        reason: BL-001 done; starting derived state
+        turn_id: REQ-005
   - id: BL-005
     title: Location changed fires once per settled location change
     priority: P0

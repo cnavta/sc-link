@@ -1,0 +1,91 @@
+{
+  "description": "travel starts, then the vehicle sub-frame disappears (left the seat) and comes back idle: no ended (P-7)",
+  "base": {
+    "header": {
+      "sequence": "2000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_IDLE"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 1000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_TRAVELING",
+          "spoolRatio": 1,
+          "calibrationRatio": 1,
+          "destination": {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          }
+        }
+      }
+    },
+    {
+      "at": 2000,
+      "unset": [
+        "vehicle"
+      ]
+    },
+    {
+      "at": 3000,
+      "set": {
+        "vehicle": {
+          "state": {
+            "name": "Fixture Runner",
+            "className": "FIXT_Runner",
+            "type": "VEHICLE_TYPE_SPACESHIP",
+            "quantumTravel": {
+              "state": "QUANTUM_TRAVEL_STATE_IDLE"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": [
+    {
+      "step": 1,
+      "kind": "quantum_started"
+    }
+  ]
+}

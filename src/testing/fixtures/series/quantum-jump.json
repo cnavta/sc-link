@@ -1,0 +1,122 @@
+{
+  "description": "idle, aligning, traveling (started), cooldown (ended after 17 s), idle",
+  "base": {
+    "header": {
+      "sequence": "2000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_IDLE"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 1000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_ALIGNING",
+          "spoolRatio": 0.5,
+          "calibrationRatio": 0.375,
+          "destination": {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          }
+        }
+      }
+    },
+    {
+      "at": 3000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_TRAVELING",
+          "spoolRatio": 1,
+          "calibrationRatio": 1,
+          "destination": {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          },
+          "etaSeconds": 17,
+          "remainingDistanceM": 41000000
+        }
+      }
+    },
+    {
+      "at": 10000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_TRAVELING",
+          "spoolRatio": 1,
+          "calibrationRatio": 1,
+          "destination": {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          },
+          "etaSeconds": 10,
+          "remainingDistanceM": 19000000
+        }
+      }
+    },
+    {
+      "at": 20000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_COOLDOWN"
+        }
+      }
+    },
+    {
+      "at": 30000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_IDLE"
+        }
+      }
+    }
+  ],
+  "expect": [
+    {
+      "step": 2,
+      "kind": "quantum_started"
+    },
+    {
+      "step": 4,
+      "kind": "quantum_ended"
+    }
+  ]
+}

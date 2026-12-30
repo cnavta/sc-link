@@ -1,0 +1,98 @@
+{
+  "description": "1/3 then a new revision with 2/3: one objective.completed carrying the previous objective; later frames without details fire nothing",
+  "base": {
+    "header": {
+      "sequence": "1000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            },
+            {
+              "id": "stanton.crusader.orison",
+              "displayName": "Orison"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 3,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 1,
+            "objectivesTotal": 3,
+            "currentObjective": {
+              "text": "Deliver the fixture box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": 500,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 3
+        }
+      }
+    },
+    {
+      "at": 1000,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 4,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 2,
+            "objectivesTotal": 3,
+            "currentObjective": {
+              "text": "Return to the giver"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 4
+        }
+      }
+    },
+    {
+      "at": 2000
+    }
+  ],
+  "expect": [
+    {
+      "step": 2,
+      "kind": "objective_completed"
+    }
+  ]
+}

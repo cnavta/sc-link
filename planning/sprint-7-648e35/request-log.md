@@ -61,3 +61,12 @@
   leave a failing test; order deviation recorded in the backlog history); `derivedCorrelationId` (BL-002).
 - **Validation:** `npm run build && npx jest --ci`: 43 suites, 584 tests, 5 snapshots pass; `eslint .` clean.
   Native correlation-id snapshot unchanged (one snapshot added).
+
+## REQ-005 — 2026-12-30T23:45:00Z — BL-003 frame series
+
+- **Work:** 15 frame series as `base` + cumulative `steps` (`set`/`unset` dot paths) with expected kinds per step;
+  `loadSeries` expands them into frames with increasing sequence and game time.
+- **Finding:** the first round trip failed on 5 series: proto `float` fields lose precision (0.14 decodes as
+  0.14000000596…), a zero scalar (`speed: 0`) and an empty repeated field are dropped by `defaults: false`.
+  Fixtures now use float32-exact ratios and `unset` for an empty hierarchy.
+- **Validation:** `npx jest src/testing/fixtures.test.ts`: 56 tests pass; typecheck and lint clean.

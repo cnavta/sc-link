@@ -1,0 +1,96 @@
+{
+  "description": "A, an empty hierarchy, then B held: B is a new baseline (P-7); then C held 2 s fires B -> C",
+  "base": {
+    "header": {
+      "sequence": "1000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            },
+            {
+              "id": "stanton.crusader.orison",
+              "displayName": "Orison"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 500,
+      "unset": [
+        "actor.state.location.hierarchy"
+      ]
+    },
+    {
+      "at": 1000,
+      "set": {
+        "actor.state.location.hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.crusader",
+            "displayName": "Crusader"
+          },
+          {
+            "id": "stanton.crusader.cru-l1",
+            "displayName": "Cru-L1"
+          }
+        ]
+      }
+    },
+    {
+      "at": 4000
+    },
+    {
+      "at": 4500,
+      "set": {
+        "actor.state.location.hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          },
+          {
+            "id": "stanton.hurston.lorville",
+            "displayName": "Lorville"
+          }
+        ]
+      }
+    },
+    {
+      "at": 6500
+    }
+  ],
+  "expect": [
+    {
+      "step": 5,
+      "kind": "location_changed"
+    }
+  ]
+}

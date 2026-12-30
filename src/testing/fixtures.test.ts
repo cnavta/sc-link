@@ -1,5 +1,5 @@
 import { loadTelemetryProto } from '../telemetry/proto-loader';
-import { fixtureNames, frameSequence, loadFixture, withSequence } from './fixtures';
+import { fixtureNames, frameSequence, loadFixture, loadSeries, seriesNames, withSequence } from './fixtures';
 
 // Every fixture must survive an encode/decode round trip through the vendored protos unchanged, so a fixture
 // can't drift from the schema: an unknown or misspelled field is dropped by the encoder and the
@@ -78,3 +78,55 @@ describe('fixture frames', () => {
     ]);
   });
 });
+
+// Frame series for the derived-event detectors (sprint-7-648e35 BL-003): same round-trip rule, frame by frame.
+describe('frame series', () => {
+  const proto = loadTelemetryProto();
+  const names = seriesNames();
+
+  it('cover every derived rule and its noise cases (execution-plan 8.1)', () => {
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'location-settled',
+        'location-flapping',
+        'location-unknown-gap',
+        'location-actor-missing',
+        'quantum-jump',
+        'quantum-traveling-at-baseline',
+        'quantum-vehicle-lost',
+        'objective-completed',
+        'objective-no-change',
+        'objective-decrease',
+        'fuel-hydrogen-low',
+        'fuel-low-at-baseline',
+        'fuel-both-low',
+        'missile-warning',
+        'missile-active-at-baseline',
+      ]),
+    );
+  });
+
+  it.each(names)('%s: every frame round-trips through the vendored protos unchanged', (name) => {
+    const series = loadSeries(name);
+    expect(series.frames.length).toBeGreaterThan(1);
+    for (const frame of series.frames) expect(proto.decodeFrame(proto.encodeFrame(frame))).toEqual(frame);
+  });
+
+  it.each(names)('%s: sequences and game times increase and expectations point at real steps', (name) => {
+    const { frames, expect: expected } = loadSeries(name);
+    for (let i = 1; i < frames.length; i += 1) {
+      expect(BigInt(frames[i]!.header!.sequence!)).toBe(BigInt(frames[i - 1]!.header!.sequence!) + 1n);
+      expect(BigInt(frames[i]!.header!.gameTimeUnixMs!)).toBeGreaterThan(BigInt(frames[i - 1]!.header!.gameTimeUnixMs!));
+    }
+    for (const e of expected) expect(e.step).toBeLessThan(frames.length);
+  });
+
+  it('applies unset and set cumulatively without changing earlier frames', () => {
+    const { frames } = loadSeries('location-actor-missing');
+    expect(frames[0]!.actor).toBeDefined();
+    expect(frames[1]!.actor).toBeUndefined();
+    expect(frames[2]!.actor?.state?.location).toBeDefined();
+    expect(frames[3]!.actor).toEqual(frames[2]!.actor);
+  });
+});
+

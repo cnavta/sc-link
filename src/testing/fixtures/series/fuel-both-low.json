@@ -1,0 +1,96 @@
+{
+  "description": "hydrogen and quantum fuel cross in the same frame: hydrogen fires there, quantum on the next frame (one fuel event per frame)",
+  "base": {
+    "header": {
+      "sequence": "2000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "flight": {
+          "instruments": {
+            "hydrogenFuel": 0.5,
+            "quantumFuel": 0.5
+          }
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.09375,
+            "quantumFuel": 0.09375
+          }
+        }
+      }
+    },
+    {
+      "at": 1000,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.0859375,
+            "quantumFuel": 0.0859375
+          }
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.078125,
+            "quantumFuel": 0.078125
+          }
+        }
+      }
+    }
+  ],
+  "expect": [
+    {
+      "step": 1,
+      "kind": "fuel_low"
+    },
+    {
+      "step": 2,
+      "kind": "fuel_low"
+    }
+  ]
+}

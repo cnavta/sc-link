@@ -1,0 +1,75 @@
+{
+  "description": "a warning already active on the first frame fires nothing; a later rising edge fires",
+  "base": {
+    "header": {
+      "sequence": "2000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "annunciators": {
+          "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+          "misl": "ANNUNCIATOR_STATE_MAJOR_ON"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 1000,
+      "set": {
+        "vehicle.state.annunciators": {
+          "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+          "misl": "ANNUNCIATOR_STATE_NOMINAL"
+        }
+      }
+    },
+    {
+      "at": 2000,
+      "set": {
+        "vehicle.state.annunciators": {
+          "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+          "misl": "ANNUNCIATOR_STATE_MINOR_FLASHING"
+        }
+      }
+    }
+  ],
+  "expect": [
+    {
+      "step": 2,
+      "kind": "missile_incoming"
+    }
+  ]
+}
