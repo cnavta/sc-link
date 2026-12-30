@@ -1,4 +1,5 @@
 import type { DestinationStream } from 'pino';
+import { v4 as uuidv4 } from 'uuid';
 import { ConfigError, loadConfig } from './config/load-config';
 import { WhitelistError, loadWhitelist } from './config/whitelist';
 import { createLogger } from './logging/logger';
@@ -7,6 +8,8 @@ import { emptyCounters, type StatusCounters } from './logging/status-line';
 import { TelemetryClient, grpcStreamFactory, type StreamFactory } from './telemetry/telemetry-client';
 import { attachTelemetryLogging } from './telemetry/telemetry-log';
 import { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
+import { processFrame } from './filter/frame-processor';
+import type { InternalEventV2 } from './types/internal-event-v2';
 
 export { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 
@@ -27,6 +30,8 @@ export interface AppDeps {
   logDestination?: DestinationStream;
   /** Telemetry transport; defaults to gRPC to SC_TELEMETRY_ENDPOINT. Tests inject a fake. */
   telemetryTransport?: (config: Config) => StreamFactory;
+  /** Receives every mapped event (tests; the gateway relay attaches here in sprint 5). */
+  onEvent?: (event: InternalEventV2) => void;
 }
 
 export interface RunningApp {
@@ -40,7 +45,7 @@ export interface RunningApp {
 
 /**
  * sc-link entry logic: load and validate config and whitelist, log a redacted startup summary, then run the
- * telemetry client (sprint 3; frames are counted and logged at debug, nothing is relayed yet) until SIGINT or
+ * telemetry client (sprint 3) and map whitelisted events (sprint 4; logged at debug, nothing is relayed yet) until SIGINT or
  * SIGTERM, stop it and exit 0. A config or whitelist problem prints one message and exits 1 without opening
  * any connection.
  */
@@ -84,6 +89,29 @@ export function startApp(deps: AppDeps): RunningApp {
     ((c: Config) => grpcStreamFactory({ endpoint: c.telemetry.endpoint, passphrase: c.telemetry.passphrase }));
   const telemetry = new TelemetryClient({ streamFactory: transport(config), stallMs: config.telemetry.stallMs });
   attachTelemetryLogging(telemetry, logger, counters);
+
+  // Filter and map (sprint-4-903354 P-1): each whitelisted event becomes an InternalEventV2, logged at debug and
+  // counted. Nothing is sent yet; the gateway relay (sprint 5) consumes these events.
+  const mapperConfig = {
+    playerId: config.link.playerId,
+    egressDestination: config.link.egressDestination,
+    rawDrop: config.link.rawDrop,
+    ...(config.link.channel ? { channel: config.link.channel } : {}),
+  };
+  telemetry.on('frame', (frameEvent) => {
+    const events = processFrame(frameEvent, {
+      whitelist: whitelist.types,
+      config: mapperConfig,
+      logger,
+      counters,
+      newTraceId: uuidv4,
+      now: () => new Date(),
+    });
+    for (const event of events) {
+      logger.debug({ event: { type: event.type, correlationId: event.correlationId } }, 'telemetry event mapped');
+      deps.onEvent?.(event);
+    }
+  });
 
   let shuttingDown = false;
   const shutdown = (signal: Signal) => {

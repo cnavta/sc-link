@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:22:34Z'
+  updated_at: '2026-12-30T01:23:29Z'
   status_values:
   - todo
   - in-progress
@@ -463,7 +463,7 @@ items:
 - id: BL-011
   title: Wire the filter and mapper into npm start (nothing sent)
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -475,8 +475,14 @@ items:
   - 'App test with the fake transport: a whitelisted event produces one debug mapped line; a non-whitelisted one increments
     droppedByWhitelist; a resend is still dropped before mapping'
   - Spawned dist/index.js with no game still logs waiting_for_game and exits 0 on SIGTERM (existing component test passes)
-  evidence: []
-  updated_at: '2026-12-30T01:22:34Z'
+  evidence:
+  - 'src/app.ts: processFrame on every telemetry frame, ''telemetry event mapped'' at debug, AppDeps.onEvent hook for tests
+    and sprint 5; nothing sent'
+  - 'src/app.test.ts: 5 new wiring tests pass (debug-only mapped line, nothing at info, whitelist drop counted with src/testing/fixtures/whitelist-only-dead.yaml,
+    resend dropped before mapping, malformed frame -> mapErrors and stream continues)'
+  - 'npm test: 30 suites, 391 tests pass, incl. src/index.component.test.ts (spawned dist/index.js logs waiting_for_game,
+    exits 0 on SIGTERM)'
+  updated_at: '2026-12-30T01:23:29Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -494,10 +500,15 @@ items:
     to: in-progress
     reason: BL-010 done; starting the npm start wiring
     turn_id: REQ-003
+  - at: '2026-12-30T01:23:29Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-012
   title: Document the filter and mapper decisions
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -511,7 +522,7 @@ items:
     sprint-3 FOLLOW-003
   - README describes what a mapped event looks like and how SC_LINK_RAW_DROP paths are spelled
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:23:29Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -523,6 +534,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:23:29Z'
+    from: todo
+    to: in-progress
+    reason: BL-008 and BL-010 done; starting the documentation
     turn_id: REQ-003
 - id: BL-013
   title: 'Validation: filter coverage gate and sprint script'

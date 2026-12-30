@@ -1,0 +1,3 @@
+# Test whitelist (src/app.test.ts): relays only deaths.
+events:
+  - external.sc.actor.dead.v1
