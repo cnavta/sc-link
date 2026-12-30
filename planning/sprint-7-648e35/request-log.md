@@ -1,0 +1,47 @@
+# Request Log — sprint-7-648e35
+
+## REQ-001 — 2026-12-30T22:40:42Z — Sprint start
+
+- **Human intent (Chris):** "Start a new sprint. In this sprint we are going to execute 'Sprint 7' as defined in
+  the implementation-plan.md After initializing the new sprint, please create an Execution Plan and Trackable
+  Prioritized YAML Backlog based off of the plan, the technical-architecture.md and current state of code that
+  breaks it down into accomplishable, verifiable tasks."
+- **LLM interpretation:** Explicit sprint start (Rule S1). implementation-plan.md had no Sprint 7 section (it
+  covers sprints 2 to 6, the BitBrat package in §7 and unplanned "After v1" candidates in §8). Before creating
+  anything, the LLM asked which scope Sprint 7 should have (decision card, three options).
+- **Human decision (2026-12-30T22:41:49Z):** "Derived events from state" (location, quantum travel, contract
+  objectives, low fuel, missile warning; the first §8 candidate and technical-architecture §9 row).
+- **Baseline checks:**
+  - `origin/main` exists at afae989 (merge of PR #8, sprint-6-53fdd0 including its completion commits). Main
+    worktree switched to `main`.
+  - Manifests of sprint-1-c8ce67 to sprint-6-53fdd0 are all `complete` (Rule S3 satisfied).
+  - BitBrat `origin/main` = ee2c386, unchanged since sprint 1 (technical-architecture §7.4 drift check: none).
+- **Operations:**
+  - `git worktree add .worktrees/sprint-7-648e35 claude/project-thread-s5g577` (branch at afae989).
+  - Created `planning/sprint-7-648e35/sprint-manifest.yaml` (status `planning`) and this log.
+  - Added the Sprint 7 bootstrap to `planning/sprint-1-c8ce67/implementation-plan.md` (§9, overview row, §8
+    pointer) so the sprint has the same kind of input as sprints 2 to 6.
+- **Verification:** `pwd` = `.worktrees/sprint-7-648e35`; `git branch --show-current` =
+  `claude/project-thread-s5g577`; `git status --short --branch` clean before artifacts were added.
+- **Deviations recorded:** branch name (session push restriction); missing `documentation/reference/` templates.
+
+## REQ-002 — 2026-12-30T22:50:00Z — Execution plan and backlog
+
+- **Discovery, current state of code (main afae989):**
+  - Pipeline: `src/app.ts` runs telemetry client → `FrameContext` (sequence/resend, contract details by
+    revision) → `processFrame` (`src/filter/frame-processor.ts`: `selectEvents` whitelist, `mapEvent` per event in
+    its own try/catch) → `relay.enqueue`. Resent frames never reach `processFrame` (the client emits `resend`).
+  - Type names: `SC_EVENT_TYPES` (`src/types/sc-event-types.ts`, six native types) is the only list the whitelist
+    loader accepts; `MAPPED_TYPES` is pinned to it and to `architecture.yaml` `v1_whitelist`.
+  - Ids: `correlationId(linkSessionId, sequence, eventIndex)`, UUID v5, namespace and name format frozen.
+  - Context: `buildContext(frame, contract, kind)` gives location, vehicle, contract and frame keys (§4.5).
+  - Proto fields the rules need exist in sc-5.0.5: `actor.state.location.hierarchy[].id`,
+    `vehicle.state.quantumTravel.{state,destination,etaSeconds}`, `trackedContract.details.{contractId,
+    objectivesCompleted,objectivesTotal,currentObjective}`, `vehicle.state.flight.instruments.{hydrogenFuel,
+    quantumFuel}`, `vehicle.state.annunciators.misl`.
+  - Absent: any derived-event code, types, fixtures or rules.
+  - `npm ci && npm run build && npx jest --ci` on the worktree: 43 suites, 570 tests, 4 snapshots, all pass
+    (container Node 22.24.0; CI Node 24).
+- **Artifacts written:** `execution-plan.md` (decisions P-1 to P-9 for the human), `backlog.yaml` (BL-001 to
+  BL-018, all `todo`, approval `pending`).
+- **State:** stopped at the approval gate (AGENTS.md 2.4). No code written.

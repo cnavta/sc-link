@@ -1,0 +1,29 @@
+id: sprint-7-648e35
+title: "Derived events: relay state changes from the telemetry frame as their own whitelisted types"
+goal: >-
+  sc-link watches the state in each telemetry frame and relays the changes that matter as their own whitelisted
+  external.sc.* events (location changed, quantum travel started and ended, contract objective completed, fuel low,
+  incoming missile), proven by unit tests and dev:mock (implementation-plan.md section 9, Sprint 7 bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-30T22:45:00Z"
+startedAt: "2026-12-30T22:45:00Z"
+completedAt: null
+status: planning
+completionMode: null
+blockers: []
+links:
+  branch: "claude/project-thread-s5g577"
+  pr: null
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#9-sprint-7-derived-events"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for "Sprint 7" of the implementation plan (REQ-001). The plan had no
+  Sprint 7 section; the human chose "Derived events from state" (the first After-v1 candidate) on a decision card,
+  and the LLM added the Sprint 7 bootstrap as implementation-plan.md section 9.
+  Baseline: main = afae989 (PR #8 merged sprint-6-53fdd0, including its completion commits).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-s5g577, so the worktree .worktrees/sprint-7-648e35 uses that branch (from main afae989).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
+  follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-6-53fdd0's artifacts as the model.
+  BitBrat drift check (technical-architecture 7.4): BitBrat origin/main is still ee2c386, so no drift.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
