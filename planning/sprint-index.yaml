@@ -2,10 +2,10 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T01:36:38Z'
-totalSprints: 4
+generatedAt: '2026-12-30T17:08:54Z'
+totalSprints: 5
 activeSprints: 0
-completedSprints: 4
+completedSprints: 5
 sprints:
 - id: sprint-1-c8ce67
   title: Define sc-link v1 scope and planning docs
@@ -56,12 +56,25 @@ sprints:
   branch: claude/project-thread-055ef9
   pr: https://github.com/cnavta/sc-link/pull/6
   worktreePath: .worktrees/sprint-4-903354
+- id: sprint-5-f6d469
+  title: 'Gateway relay: mapped envelopes reliably reach a BitBrat api-gateway over
+    /ws/v1'
+  status: complete
+  owner: '@cnavta'
+  createdAt: '2026-12-30T01:40:02Z'
+  startedAt: '2026-12-30T01:40:02Z'
+  completedAt: '2026-12-30T17:08:29Z'
+  completionMode: normal
+  manifestPath: planning/sprint-5-f6d469/sprint-manifest.yaml
+  branch: claude/project-thread-pz0hia
+  pr: https://github.com/cnavta/sc-link/pull/7
+  worktreePath: .worktrees/sprint-5-f6d469
 statistics:
   byStatus:
-    complete: 4
+    complete: 5
   byCompletionMode:
-    normal: 4
-  averageSprintDuration: PT1H56M51S
+    normal: 5
+  averageSprintDuration: PT4H39M10S
 validation:
   ok: true
   problems: []

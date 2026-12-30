@@ -1,0 +1,28 @@
+id: sprint-5-f6d469
+title: "Gateway relay: mapped envelopes reliably reach a BitBrat api-gateway over /ws/v1"
+goal: >-
+  Envelopes from the mapper reliably reach a BitBrat api-gateway over /ws/v1, in inject mode by default and frame
+  mode as fallback (implementation-plan.md section 5, Sprint 5 bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-30T01:40:02Z"
+startedAt: "2026-12-30T01:40:02Z"
+completedAt: "2026-12-30T17:08:29Z"
+status: complete
+completionMode: normal
+blockers: []
+links:
+  branch: "claude/project-thread-pz0hia"
+  pr: "https://github.com/cnavta/sc-link/pull/7"
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#5-sprint-5-gateway-relay"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for Sprint 5 of the v1 implementation plan (REQ-001).
+  Baseline: main = 9ee5bf0 (PR #6 merged sprint-4-903354, including its completion commit).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-pz0hia, so the worktree .worktrees/sprint-5-f6d469 uses that branch (from main 9ee5bf0).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
+  follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-4-903354's artifacts as the model.
+  Out of scope by the bootstrap: wiring the relay to the telemetry client (sprint 6) and any BitBrat code.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
+  Completed 2026-12-30T17:08:29Z by human declaration "Sprint complete" (REQ-006). PR #7 open and green at completion;
+  merge is Chris's. Worktree removal waits for the merge (AGENTS.md 2.9).

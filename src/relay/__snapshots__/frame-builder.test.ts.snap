@@ -1,0 +1,277 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`buildFrame: frame mode (technical-architecture 4.4) matches the committed snapshot 1`] = `
+{
+  "metadata": {
+    "id": "348dbd10-787b-5f4d-9fc2-bcd31a645077",
+    "timestamp": "2026-12-29T20:14:03.200Z",
+  },
+  "payload": {
+    "actor": {
+      "locomotion": "ON_FOOT",
+    },
+    "externalEvent": {
+      "createdAt": "2026-12-29T20:14:03.050Z",
+      "id": "348dbd10-787b-5f4d-9fc2-bcd31a645077",
+      "kind": "actor_dead",
+      "metadata": {
+        "actor": {
+          "locomotion": "ON_FOOT",
+        },
+        "frame": {
+          "gameTime": "2026-12-29T20:14:03.050Z",
+          "sequence": "918273",
+        },
+        "game": {
+          "mode": "SC_Default",
+          "state": "IN_GAME",
+        },
+        "kind": "actor_dead",
+        "location": {
+          "armistice": false,
+          "ids": [
+            "stanton",
+            "stanton.hurston",
+            "stanton.hurston.lorville",
+          ],
+          "path": [
+            "Stanton",
+            "Hurston",
+            "Lorville",
+          ],
+        },
+        "player": {
+          "name": "PlayerHandle",
+        },
+      },
+      "rawPayload": {
+        "event": {
+          "type": "GAME_EVENT_TYPE_ACTOR_DEAD",
+        },
+        "frame": {
+          "actor": {
+            "state": {
+              "location": {
+                "hierarchy": [
+                  {
+                    "displayName": "Stanton",
+                    "id": "stanton",
+                  },
+                  {
+                    "displayName": "Hurston",
+                    "id": "stanton.hurston",
+                  },
+                  {
+                    "displayName": "Lorville",
+                    "id": "stanton.hurston.lorville",
+                  },
+                ],
+              },
+              "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+              "playerName": "PlayerHandle",
+              "uecBalance": "48210",
+            },
+          },
+          "events": {
+            "events": [
+              {
+                "type": "GAME_EVENT_TYPE_ACTOR_DEAD",
+              },
+            ],
+          },
+          "game": {
+            "gameMode": "SC_Default",
+            "state": "GAME_STATE_IN_GAME",
+          },
+          "header": {
+            "gameTimeUnixMs": "1798575243050",
+            "sequence": "918273",
+          },
+        },
+      },
+      "source": "star-citizen.telemetry",
+      "version": "sc.game.telemetry.v1@sc-5.0.5",
+    },
+    "frame": {
+      "gameTime": "2026-12-29T20:14:03.050Z",
+      "sequence": "918273",
+    },
+    "game": {
+      "mode": "SC_Default",
+      "state": "IN_GAME",
+    },
+    "kind": "actor_dead",
+    "location": {
+      "armistice": false,
+      "ids": [
+        "stanton",
+        "stanton.hurston",
+        "stanton.hurston.lorville",
+      ],
+      "path": [
+        "Stanton",
+        "Hurston",
+        "Lorville",
+      ],
+    },
+    "player": {
+      "name": "PlayerHandle",
+    },
+    "playerId": "player-1",
+  },
+  "type": "external.sc.actor.dead.v1",
+}
+`;
+
+exports[`buildFrame: inject mode (technical-architecture 4.3) matches the committed snapshot 1`] = `
+{
+  "metadata": {
+    "id": "348dbd10-787b-5f4d-9fc2-bcd31a645077",
+    "timestamp": "2026-12-29T20:14:03.200Z",
+  },
+  "payload": {
+    "event": {
+      "annotations": [],
+      "correlationId": "348dbd10-787b-5f4d-9fc2-bcd31a645077",
+      "egress": {
+        "connector": "api",
+        "destination": "api-gateway",
+        "type": "event",
+      },
+      "externalEvent": {
+        "createdAt": "2026-12-29T20:14:03.050Z",
+        "id": "348dbd10-787b-5f4d-9fc2-bcd31a645077",
+        "kind": "actor_dead",
+        "metadata": {
+          "actor": {
+            "locomotion": "ON_FOOT",
+          },
+          "frame": {
+            "gameTime": "2026-12-29T20:14:03.050Z",
+            "sequence": "918273",
+          },
+          "game": {
+            "mode": "SC_Default",
+            "state": "IN_GAME",
+          },
+          "kind": "actor_dead",
+          "location": {
+            "armistice": false,
+            "ids": [
+              "stanton",
+              "stanton.hurston",
+              "stanton.hurston.lorville",
+            ],
+            "path": [
+              "Stanton",
+              "Hurston",
+              "Lorville",
+            ],
+          },
+          "player": {
+            "name": "PlayerHandle",
+          },
+        },
+        "rawPayload": {
+          "event": {
+            "type": "GAME_EVENT_TYPE_ACTOR_DEAD",
+          },
+          "frame": {
+            "actor": {
+              "state": {
+                "location": {
+                  "hierarchy": [
+                    {
+                      "displayName": "Stanton",
+                      "id": "stanton",
+                    },
+                    {
+                      "displayName": "Hurston",
+                      "id": "stanton.hurston",
+                    },
+                    {
+                      "displayName": "Lorville",
+                      "id": "stanton.hurston.lorville",
+                    },
+                  ],
+                },
+                "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+                "playerName": "PlayerHandle",
+                "uecBalance": "48210",
+              },
+            },
+            "events": {
+              "events": [
+                {
+                  "type": "GAME_EVENT_TYPE_ACTOR_DEAD",
+                },
+              ],
+            },
+            "game": {
+              "gameMode": "SC_Default",
+              "state": "GAME_STATE_IN_GAME",
+            },
+            "header": {
+              "gameTimeUnixMs": "1798575243050",
+              "sequence": "918273",
+            },
+          },
+        },
+        "source": "star-citizen.telemetry",
+        "version": "sc.game.telemetry.v1@sc-5.0.5",
+      },
+      "identity": {
+        "external": {
+          "displayName": "PlayerHandle",
+          "id": "player-1",
+          "platform": "star-citizen",
+        },
+      },
+      "ingress": {
+        "connector": "api",
+        "ingressAt": "2026-12-29T20:14:03.112Z",
+        "source": "sc-link",
+      },
+      "payload": {
+        "actor": {
+          "locomotion": "ON_FOOT",
+        },
+        "frame": {
+          "gameTime": "2026-12-29T20:14:03.050Z",
+          "sequence": "918273",
+        },
+        "game": {
+          "mode": "SC_Default",
+          "state": "IN_GAME",
+        },
+        "kind": "actor_dead",
+        "location": {
+          "armistice": false,
+          "ids": [
+            "stanton",
+            "stanton.hurston",
+            "stanton.hurston.lorville",
+          ],
+          "path": [
+            "Stanton",
+            "Hurston",
+            "Lorville",
+          ],
+        },
+        "player": {
+          "name": "PlayerHandle",
+        },
+      },
+      "routing": {
+        "history": [],
+        "slip": [],
+        "stage": "initial",
+      },
+      "traceId": "00000000-0000-4000-8000-000000000001",
+      "type": "external.sc.actor.dead.v1",
+      "v": "2",
+    },
+  },
+  "type": "event.inject.v2",
+}
+`;

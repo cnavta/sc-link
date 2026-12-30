@@ -172,6 +172,30 @@ describe('loadConfig: loopback warning', () => {
   );
 });
 
+describe('loadConfig: ws:// gateway warning (technical-architecture 5.3)', () => {
+  it.each([
+    'ws://localhost:3000/ws/v1',
+    'ws://127.0.0.1:3000/ws/v1',
+    'ws://[::1]:3000/ws/v1',
+    'wss://bitbrat.lan:3000/ws/v1',
+    'wss://192.168.1.20/ws/v1',
+  ])('%s gives no warning', (url) => {
+    expect(load({ ...valid(), BITBRAT_GATEWAY_URL: url }).warnings).toEqual([]);
+  });
+
+  it.each(['ws://192.168.1.20:3000/ws/v1', 'ws://bitbrat.lan/ws/v1', 'ws://[fe80::1]:3000/ws/v1'])(
+    '%s warns once, naming the host and never the token',
+    (url) => {
+      const { warnings } = load({ ...valid(), BITBRAT_GATEWAY_URL: url });
+      expect(warnings).toHaveLength(1);
+      expect(warnings[0]).toContain('ws://');
+      expect(warnings[0]).toContain('wss://');
+      expect(warnings[0]).toContain(new URL(url).hostname.replace(/^\[(.*)\]$/, '$1'));
+      expect(warnings[0]).not.toContain(TOKEN);
+    },
+  );
+});
+
 describe('loadConfig: .env file', () => {
   let dir: string;
   beforeEach(() => {
