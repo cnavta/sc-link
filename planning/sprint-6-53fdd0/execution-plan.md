@@ -26,13 +26,13 @@ One `npm start` that relays real Star Citizen events to a local BitBrat as `exte
 | Docs | README covers both connection state tables and the relayed event shape; says the relay is not attached | runbook, routing rules, checklist (BL-009 to BL-011) |
 | Tests | 40 suites, 534 tests, all pass (container Node 22.24.0; CI Node 24) | extend |
 | Dependencies | all pinned since sprint 2 | **no new dependency** |
-| BitBrat | `origin/main` = `ee2c386` (no drift); the `externalEvent` patch has **not** landed and has no PR | P-1 |
+| BitBrat | `origin/main` = `ee2c386` (no drift); the `externalEvent` patch is on branch `feature/sprint-385-934upo-…` (`2446a53`) and deployed on staging, not on `main` (REQ-003) | P-1 |
 
 ## 3. Scope
 
 **In** (bootstrap *In scope*): pipeline wiring in `src/app.ts` (telemetry → frame context → filter → mapper → FIFO → relay); graceful shutdown (close stream, flush FIFO for up to 2 s, close socket, exit 0) and relay `fatal` → exit 1; the 60 s status line; `npm run dev:mock` (mock telemetry + sc-link as a child process + mock gateway, scripted scenario, non-zero exit on any failed assertion) in validation and CI; README runbook; example routing rules for the six types (one to `llm-bot` with a prompt annotation); manual POC checklist; one manual POC run with the game and evidence.
 
-**Out**: packaging, installers, derived events, game actions (technical-architecture §9); any BitBrat code change in this repo's sprint (the `externalEvent` patch runs under BitBrat's own protocol, P-1); a real release or tag (P-8); acknowledgement-based delivery (§5.3).
+**Out**: packaging, installers, derived events, game actions (technical-architecture §9); any BitBrat code change (the `externalEvent` patch is done in BitBrat sprint-385-934upo, P-1); a real release or tag (P-8); acknowledgement-based delivery (§5.3).
 
 ## 4. Design summary
 
@@ -134,7 +134,7 @@ Bootstrap: full `validate_deliverable.sh` with `dev:mock` as the runtime health 
 
 | ID | Proposal | Why |
 |---|---|---|
-| P-1 | **BitBrat `externalEvent` patch (open entry condition).** Proceed with sc-link now. Run the BitBrat patch (implementation-plan §7) as its own BitBrat sprint in a separate thread, before the manual POC run. If it hasn't landed by the run, the checklist's `externalEvent.rawPayload` row is checked in `frame` mode instead and recorded as an exception for you to accept | The bootstrap allows "BitBrat package done, or the human accepts running without `externalEvent`". Everything except one checklist row is independent of the patch, and the patch is a one-field change with its own tests in BitBrat |
+| P-1 | **BitBrat `externalEvent` patch (entry condition, resolved by REQ-003).** Chris reports the patch is on BitBrat branch `feature/sprint-385-934upo-preserve-raw-event-properties-` (head `2446a53`, not yet on `main`) and deployed on staging. `handleEventInject` there starts from the client's event, so `externalEvent.rawPayload` is kept, and the gateway still owns `v`, `correlationId` default, `ingress.principal`. Proposal: run the manual POC against a BitBrat that has this patch, either the staging gateway (`wss://`, already deployed) or a local stack on that branch; sc-link needs no change either way. `frame` mode stays the fallback only | The bootstrap's entry condition is met by a deployed BitBrat with the patch; which BitBrat to use for the run is Chris's call at BL-014 |
 | P-2 | Status line every 60 s, plus one final status line when sc-link stops. No new env var; tests shorten the interval through `AppDeps` | §5.4 fixes 60 s. The final line gives `dev:mock` and the manual run exact counters without waiting a minute, and is useful on every stop |
 | P-3 | Shutdown order: stop telemetry, flush up to 2 s (only while `ready`; it never waits to reconnect), stop the relay, final status line, exit 0. Leftover events are logged once at `warn` with the count. A second signal while stopping is ignored | §5 entry row fixes the steps and the 2 s; the rest keeps stop time bounded and the loss visible |
 | P-4 | Relay `fatal` (missing `event:inject` in `inject` mode) stops telemetry and the relay without a flush and exits 1 | Sprint 5 P-3 left the exit to the entry; a flush is pointless when the gateway refuses every event |
@@ -149,8 +149,8 @@ Bootstrap: full `validate_deliverable.sh` with `dev:mock` as the runtime health 
 | Item | Note |
 |---|---|
 | Sprints 3, 4, 5 | Complete (normal) on `main` 8efefc1 (entry condition met) |
-| BitBrat patch | Not landed (P-1). Without it, `inject` mode works but BitBrat drops `externalEvent` |
-| Local BitBrat stack and token | Chris needs a running local stack, an `api_tokens` row with `event:inject`, and the six rules loaded (BL-014) |
+| BitBrat patch | On BitBrat branch `feature/sprint-385-934upo-…` and on staging, not yet on `main` (P-1). A BitBrat without it drops `externalEvent` |
+| BitBrat target and token | Chris needs a BitBrat with the patch (staging, or a local stack on the patch branch), an `api_tokens` row with `event:inject`, and the six rules loaded (BL-014) |
 | Live game | First live run of sc-link with the game: sprint 3's check was never passed (WSL2 loopback). Windows Node on the gaming PC is the documented path |
 | `dev:mock` timing | Real processes and sockets in CI; waits use log-line polling with generous timeouts and short configured intervals, never fixed sleeps as assertions |
 | At-most-once | An event written just before a gateway drop can be lost (§5.3); `dev:mock` drops the socket while no event is in flight, and the manual run notes any loss through the counters |

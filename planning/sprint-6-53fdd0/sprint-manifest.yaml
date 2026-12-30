@@ -22,6 +22,6 @@ notes: |
   claude/project-thread-pn7rzb, so the worktree .worktrees/sprint-6-53fdd0 uses that branch (from main 8efefc1).
   Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
   follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-5-f6d469's artifacts as the model.
-  Entry condition open: the BitBrat externalEvent patch (implementation-plan section 7) has not landed; BitBrat
-  main is still ee2c386 and no BitBrat PR carries it. Execution-plan P-1 asks the human how to proceed.
+  Entry condition: the BitBrat externalEvent patch is on BitBrat branch feature/sprint-385-934upo-... (2446a53),
+  deployed on staging, not yet on BitBrat main (REQ-003). Execution-plan P-1 covers which BitBrat the POC run uses.
   Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).

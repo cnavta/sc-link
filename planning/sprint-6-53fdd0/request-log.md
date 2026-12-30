@@ -55,3 +55,16 @@
 - **Output:** `execution-plan.md` (decisions P-1 to P-9 for the human) and `backlog.yaml` (BL-001..BL-016, all
   `todo`, `approval: pending`).
 - **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-9.
+
+## REQ-003 — 2026-12-30T17:28:28Z — BitBrat externalEvent patch available
+
+- **Human intent (Chris):** "The raw properties fix is in the BitBrat branch
+  feature/sprint-385-934upo-preserve-raw-event-properties- and is currently deployed on staging."
+- **LLM interpretation:** answers the open entry condition behind P-1. Not yet approval of the plan.
+- **Checked:** BitBrat branch head `2446a53` (not on `main`, which is still `ee2c386`). `handleEventInject` in
+  `src/services/api-gateway/ingress.ts` now spreads the client's `partialEvent` first, so `externalEvent.rawPayload`
+  is kept, then applies the gateway-owned fields (`v`, `correlationId` default, `ingress.principal`); a new test
+  `ingress-inject-raw-properties.test.ts` covers it.
+- **Changes:** execution-plan P-1, §2 and §12 updated (the POC runs against a patched BitBrat: staging or a local
+  stack on the patch branch); BL-014 acceptance revised with a history entry. No sc-link code change needed.
+- **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-9.

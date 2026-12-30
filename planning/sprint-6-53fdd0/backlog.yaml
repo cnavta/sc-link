@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:31:00Z'
   status_values:
   - todo
   - in-progress
@@ -345,7 +345,7 @@ items:
       and the code on main 8efefc1
     turn_id: REQ-002
 - id: BL-014
-  title: 'BitBrat ready for the POC run: token, routing rules, externalEvent status'
+  title: 'BitBrat ready for the POC run: patched gateway, token, routing rules'
   priority: P0
   status: todo
   approval: pending
@@ -355,11 +355,13 @@ items:
   - BL-011
   blocked_reason: null
   acceptance:
-  - Chris's local BitBrat stack runs and an api_tokens row for sc-link has event:inject (connection.ready lists it)
+  - The BitBrat used for the run (staging or a local stack) runs and an api_tokens row for sc-link has event:inject
+    (connection.ready lists it)
   - The six routing rules are loaded and an injected event of each type matches its rule instead of internal.router.dlq.v1
-  - 'The externalEvent patch status is recorded: landed (BitBrat commit) or not, with the P-1 fallback chosen'
+  - That BitBrat runs the externalEvent patch (BitBrat sprint-385-934upo, 2446a53 or later); the target and commit
+    are recorded
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:31:00Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -367,6 +369,11 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:31:00Z'
+    from: todo
+    to: todo
+    reason: 'Material revision: Chris reported the externalEvent patch on BitBrat branch feature/sprint-385-934upo-preserve-raw-event-properties-, deployed on staging; acceptance now targets a patched BitBrat'
+    turn_id: REQ-003
 - id: BL-015
   title: Manual POC run with the game, with evidence
   priority: P0
