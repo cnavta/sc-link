@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T01:53:04Z
+  updated_at: 2026-12-30T01:53:52Z
   status_values:
     - todo
     - in-progress
@@ -183,7 +183,7 @@ items:
   - id: BL-005
     title: Relay state table with backoff, 401 and fatal policies
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies: []
@@ -196,8 +196,13 @@ items:
       - ready_ok -> ready and resets backoff; ready_missing_permission -> fatal with exit code 1 and no retry; stop ->
         stopped from every state
       - Table test covers every state x input pair
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - src/relay/gateway-state.ts (pure transition; wait.kind backoff is executed with src/telemetry/backoff.ts in
+        place, P-1, by the client in BL-007/BL-011)
+      - "src/relay/gateway-state.test.ts: 45 tests pass, covering every state x input pair (401 fixed 60 s, other
+        failures backoff, ready resets backoff, missing permission fatal exit 1 with no wait, stop from every state,
+        stopped/fatal terminal)"
+    updated_at: 2026-12-30T01:53:52Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -210,10 +215,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
         turn_id: REQ-003
+      - at: 2026-12-30T01:53:52Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting the state table
+        turn_id: REQ-003
+      - at: 2026-12-30T01:53:52Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-006
     title: Mock api-gateway with every technical-architecture 7.2 capability
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies: []
@@ -229,7 +244,7 @@ items:
       - Can drop every socket on command, stop answering pings, and send arbitrary raw frames
       - Its own component test proves each capability; close() leaves no open handle
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T01:53:52Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -241,6 +256,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T01:53:52Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting the mock gateway
         turn_id: REQ-003
   - id: BL-007
     title: "Gateway client: bearer connect, connection.ready handshake, permission check"
