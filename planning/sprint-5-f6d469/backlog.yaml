@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T01:55:10Z
+  updated_at: 2026-12-30T01:57:44Z
   status_values:
     - todo
     - in-progress
@@ -276,7 +276,7 @@ items:
   - id: BL-007
     title: "Gateway client: bearer connect, connection.ready handshake, permission check"
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -296,8 +296,13 @@ items:
       - frame mode connects and sends with an empty permission list
       - enqueue never throws; start/stop are idempotent like TelemetryClient; stop closes the socket and clears every
         timer
-    evidence: []
-    updated_at: 2026-12-30T01:55:10Z
+    evidence:
+      - src/relay/gateway-client.ts (GatewayRelay, injectable socket factory), src/testing/fake-gateway-socket.ts
+      - "src/relay/gateway-client.test.ts: 10 handshake unit tests pass (bearer header and URL as is, nothing before
+        ready, 10 s ready timeout to backoff, inject without event:inject fatal exit 1 once with no reconnect, frame
+        mode with no permissions, start/stop idempotence with zero timers left, enqueue never throws, throwing factory)"
+      - "src/relay/gateway-client.component.test.ts: 5 handshake tests against the mock gateway pass, no open handles"
+    updated_at: 2026-12-30T01:57:44Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -315,10 +320,15 @@ items:
         to: in-progress
         reason: Dependencies BL-002 to BL-006 done; starting the gateway client
         turn_id: REQ-003
+      - at: 2026-12-30T01:57:44Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-008
     title: "Send loop: FIFO to pacing to socket, order kept across reconnects"
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -332,7 +342,7 @@ items:
       - A full FIFO drops the oldest and emits dropped (droppedByBuffer)
       - A frame handed to ws.send without a callback error emits sent (relayed, P-7)
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T01:57:44Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -344,6 +354,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T01:57:44Z
+        from: todo
+        to: in-progress
+        reason: BL-007 done; starting the send loop tests
         turn_id: REQ-003
   - id: BL-009
     title: Heartbeat and ping/pong dead-socket detection
