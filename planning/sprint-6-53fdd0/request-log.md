@@ -1,0 +1,57 @@
+# Request Log — sprint-6-53fdd0
+
+## REQ-001 — 2026-12-30T17:10:31Z — Sprint start
+
+- **Human intent (Chris):** "Start a new sprint. In this sprint we are going to execute 'Sprint 6' as defined in
+  the implementation-plan.md After initializing the new sprint, please create an Execution Plan and Trackable
+  Prioritized YAML Backlog based off of the plan, the technical-architecture.md and current state of code that
+  breaks it down into accomplishable, verifiable tasks."
+- **LLM interpretation:** Explicit sprint start (Rule S1) for the End to end and POC run sprint
+  (planning/sprint-1-c8ce67/implementation-plan.md section 6). Initialize per AGENTS.md 2.2, then write
+  `execution-plan.md` and `backlog.yaml` (AGENTS.md 2.4) and stop at the approval gate. No code before approval.
+- **Baseline checks:**
+  - `origin/main` exists at 8efefc1 (merge of PR #7, sprint-5-f6d469 including its completion commits). Main
+    worktree switched to `main`.
+  - Manifests of sprint-1-c8ce67 to sprint-5-f6d469 are all `complete` (Rule S3 satisfied).
+- **Operations:**
+  - `git worktree add .worktrees/sprint-6-53fdd0 claude/project-thread-pn7rzb` (branch at 8efefc1).
+  - Created `planning/sprint-6-53fdd0/sprint-manifest.yaml` (status `planning`) and this log.
+- **Verification:** `pwd` = `.worktrees/sprint-6-53fdd0`; `git branch --show-current` =
+  `claude/project-thread-pn7rzb`; `git status --short --branch` clean before artifacts were added.
+- **Deviations recorded:** branch name (session push restriction); missing `documentation/reference/` templates.
+
+## REQ-002 — 2026-12-30T17:15:00Z — Execution plan and backlog
+
+- **Discovery, current state of code (main 8efefc1):**
+  - Present: telemetry client with state logging (`src/telemetry/`), filter and mapper via
+    `processFrame` (`src/filter/`), mapped events handed to `AppDeps.onEvent` in `src/app.ts` and logged at
+    `debug`; `GatewayRelay` (`src/relay/gateway-client.ts`: `start`, `stop`, `enqueue`, `queued`, events `state`,
+    `ready`, `sent`, `sendFailed`, `dropped`, `gatewayError`, `inbound`, `fatal`) and `attachRelayLogging`, not
+    attached to `npm start`; `formatStatusLine` and `StatusCounters`, no timer; shutdown on SIGINT/SIGTERM stops
+    only the telemetry client and exits 0; `MockTelemetryServer` (one frame script for every connection,
+    behaviours for fail/stall/end/repeat, `stop`/`restart`), `MockGateway` (401, ready permissions, frame record,
+    `failId`, `dropAll`, `answerPings`, `sendRaw`); `scripts/validate.sh` with a runtime check that expects
+    `waiting_for_game` and exit 0; CI runs `scripts/validate.sh`.
+  - Absent: relay wiring, FIFO flush on shutdown, status-line timer, `npm run dev:mock`, README runbook, example
+    routing rules, manual POC checklist.
+  - Gap found: `MockTelemetryServer` replays the same frame list on every connection, so a scenario with a
+    telemetry reconnect would emit the same events again under a new `linkSessionId` (new correlation ids).
+    `dev:mock` needs per-connection frame scripts (BL-001).
+  - `npm ci && npm run build && npx jest --ci` on the worktree: 40 suites, 534 tests, all pass (container
+    Node 22.24.0; CI Node 24).
+  - No new dependency is needed.
+- **Discovery, external facts checked 2026-12-30:**
+  - BitBrat drift check (technical-architecture 7.4): BitBrat `origin/main` is still `ee2c386`; nothing to record.
+  - BitBrat externalEvent patch (implementation-plan section 7): not landed. `handleEventInject` in
+    `src/services/api-gateway/ingress.ts` at `ee2c386` builds the published event without `externalEvent`, and
+    no BitBrat pull request carries the patch (latest is #387, Release 0.57.1). This is an open sprint 6 entry
+    condition, raised as P-1.
+  - `handleEventInject` accepts `ingress.connector` only from `api, discord, twitch, twilio, slack`; sc-link's
+    mapper sets `api`, so injected events pass that check.
+  - BitBrat routing rules are rows of `routing_rules` (PostgreSQL) with `id`, `enabled`, `priority`,
+    `description`, `logic` (JsonLogic as a JSON string), `enrichments`, `routing` (`stage`, `slip`)
+    (`documentation/tutorials/lurk-command.md`); tracing is `npm run brat -- fleet trace <correlationId>` or
+    dev MCP `fleet.trace` (`documentation/guides/dev-mcp-messaging.md`).
+- **Output:** `execution-plan.md` (decisions P-1 to P-9 for the human) and `backlog.yaml` (BL-001..BL-016, all
+  `todo`, `approval: pending`).
+- **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-9.

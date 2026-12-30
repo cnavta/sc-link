@@ -2,9 +2,9 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T17:08:54Z'
-totalSprints: 5
-activeSprints: 0
+generatedAt: '2026-12-30T17:14:53Z'
+totalSprints: 6
+activeSprints: 1
 completedSprints: 5
 sprints:
 - id: sprint-1-c8ce67
@@ -69,9 +69,22 @@ sprints:
   branch: claude/project-thread-pz0hia
   pr: https://github.com/cnavta/sc-link/pull/7
   worktreePath: .worktrees/sprint-5-f6d469
+- id: sprint-6-53fdd0
+  title: 'End to end and POC run: npm start relays real game events to a local BitBrat'
+  status: planning
+  owner: '@cnavta'
+  createdAt: '2026-12-30T17:11:07Z'
+  startedAt: '2026-12-30T17:11:07Z'
+  completedAt: null
+  completionMode: null
+  manifestPath: planning/sprint-6-53fdd0/sprint-manifest.yaml
+  branch: claude/project-thread-pn7rzb
+  pr: null
+  worktreePath: .worktrees/sprint-6-53fdd0
 statistics:
   byStatus:
     complete: 5
+    planning: 1
   byCompletionMode:
     normal: 5
   averageSprintDuration: PT4H39M10S

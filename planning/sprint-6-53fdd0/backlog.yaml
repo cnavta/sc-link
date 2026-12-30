@@ -1,0 +1,430 @@
+# Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-6-53fdd0-backlog
+  updated_at: '2026-12-30T17:15:00Z'
+  status_values:
+  - todo
+  - in-progress
+  - blocked
+  - done
+  - deferred
+  - cancelled
+  approval_values:
+  - not-required
+  - pending
+  - approved
+sprint:
+  id: sprint-6-53fdd0
+  goal: 'npm start runs the whole pipeline: real game events arrive in a local BitBrat as external.sc.* events, are routed
+    by rules, and the setup is documented so it can be repeated.'
+  status: planning
+  wip_limit: 1
+items:
+- id: BL-001
+  title: Mock telemetry server sends a different frame script per connection
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - ConnectionBehaviour accepts frames; a connection with frames sends that list instead of the server-wide frames
+  - Connections without a frames override keep the existing behaviour (existing mock-telemetry-server component tests still
+    pass)
+  - A component test shows connection 1 and connection 2 sending different sequences across a stall reconnect
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-002
+  title: GatewayRelay.flush(timeoutMs) drains the FIFO within a time limit
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - 'flush resolves at once with {sent: 0, left: 0} when the FIFO is empty'
+  - With the relay ready, flush sends queued events in order, at the paced rate, and resolves when the FIFO is empty
+  - With the relay not ready, flush never opens or waits for a socket beyond timeoutMs and resolves with left > 0 (fake
+    timers)
+  - flush never takes longer than timeoutMs (fake timers); existing relay unit and component tests still pass
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-003
+  title: npm start relays mapped events to the gateway; relay fatal exits 1
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-002
+  blocked_reason: null
+  acceptance:
+  - src/app.ts builds a GatewayRelay from config.gateway and config.link (URL, token, mode, buffer size, rate), attaches
+    relay logging, and enqueues every mapped event
+  - AppDeps accepts an injectable relay socket factory for tests; production uses the ws factory
+  - 'Component test: a whitelisted event from the fake telemetry transport arrives at the mock gateway as event.inject.v2;
+    with SC_LINK_GATEWAY_MODE=frame it arrives as a plain frame'
+  - Relay fatal (inject mode without event:inject) logs one error, stops telemetry and the relay, and the app exits 1 (P-4)
+  - Startup log and README Status no longer say the relay is unattached
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-004
+  title: 'Graceful shutdown: stream closed, FIFO flushed for at most 2 s, socket closed, exit 0'
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-003
+  blocked_reason: null
+  acceptance:
+  - 'SIGINT or SIGTERM runs, in order: telemetry.stop, relay.flush(2000), relay.stop, final status line, exit 0 (unit test
+    asserts the order)'
+  - With queued events and a gateway that is not ready, shutdown completes within 2 s plus the stop time (fake timers) and
+    logs one warn with the number of events left
+  - A second signal while stopping is ignored and the exit code stays 0 (P-3)
+  - validate.sh runtime check (no game, no gateway) still exits 0 on SIGTERM
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-005
+  title: Status line every 60 s and a final status line on stop
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-003
+  blocked_reason: null
+  acceptance:
+  - 'Every 60 s at info, the app logs formatStatusLine with the telemetry state, gateway state, uptime and every counter
+    (fake timers: first at 60 s, second at 120 s)'
+  - One final status line is logged when the app stops, on signal and on fatal (P-2)
+  - The timer is cleared on stop; the component run with --detectOpenHandles reports no open handle
+  - No new environment variable; the interval is injectable through AppDeps for tests only
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-006
+  title: Secrets never appear across the wired pipeline
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-003
+  - BL-004
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - A test captures every app log line and error across startup, telemetry auth failure, gateway 401, ready timeout, permission
+    fatal, a status line and shutdown
+  - Neither the passphrase nor the token appears in any captured line or error message
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-007
+  title: dev:mock harness runs sc-link as a child process between the two mocks
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  - BL-003
+  - BL-004
+  - BL-005
+  blocked_reason: null
+  acceptance:
+  - npm run dev:mock builds, then runs dist/testing/dev-mock.js
+  - The harness starts the mock gateway, writes a temp .env with a fresh random passphrase and token, reserves a closed
+    port for the game, and spawns node dist/index.js from an empty temp dir
+  - It captures stdout and stderr, waits on log lines with timeouts (no fixed sleeps used as assertions), and always cleans
+    up the child, both mocks and the temp dir
+  - It prints one line per scenario step and a pass/fail summary; any failed check or the 60 s overall timeout exits non-zero
+    (P-5)
+  - src/testing/ stays out of production imports (lint boundary test still passes)
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-008
+  title: dev:mock scenario and assertions (execution-plan 8.1)
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-007
+  blocked_reason: null
+  acceptance:
+  - 'Scenario: game absent, game starts, stream with one event of each of the six types plus one unknown type and one resend,
+    gateway drop and reconnect with two more events, telemetry stall and reconnect, SIGTERM'
+  - Asserts exactly the eight whitelisted events arrive once each, in stream order, each valid against the InternalEventV2
+    schema with the 4.6 shape (type, identity.external.id, externalEvent.rawPayload)
+  - Asserts the unknown type and the resent event never arrive and no metadata.id repeats
+  - Asserts the two events produced during the gateway drop arrive after the reconnect
+  - Asserts the final status line counters (relayed 8, droppedAsResend >= 1, droppedByWhitelist >= 1, droppedByBuffer 0,
+    gatewayErrors 0) and exit code 0
+  - Asserts neither secret appears in stdout, stderr or any error
+  - A deliberately broken run (one assertion forced to fail) exits non-zero; the result is recorded in request-log.md
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-009
+  title: Validation runs dev:mock as the runtime health check, locally and in CI
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-008
+  blocked_reason: null
+  acceptance:
+  - scripts/validate.sh runs npm run dev:mock after the existing runtime check and fails if it fails; every earlier step
+    still runs
+  - planning/sprint-6-53fdd0/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
+  - CI (validate.yml, Node 24) passes on the pushed branch with the dev:mock step in its log
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-010
+  title: Example BitBrat routing rules for the six types
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - config/bitbrat/routing-rules/ holds six JSON files in BitBrat's routing_rules shape (id, enabled, priority, description,
+    logic, enrichments, routing), checked against BitBrat ee2c386
+  - Each rule's logic matches only its own external.sc.* type; the six types equal config/whitelist.yaml (unit test, no
+    new dependency)
+  - The actor.dead rule routes to llm-bot with a prompt annotation; the others give a short candidate response
+  - The README says how to load them into a local BitBrat (SQL against routing_rules) (P-6)
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-011
+  title: README runbook from game setup to a running relay
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-005
+  - BL-010
+  blocked_reason: null
+  acceptance:
+  - 'Covers: enable Game Telemetry and copy the passphrase; create the BitBrat api_tokens row with event:inject; load the
+    routing rules; configure .env; run with Windows Node on the gaming PC; read the status line'
+  - Troubleshooting covers every telemetry state (5.1) and every gateway state (5.3), the WSL2 loopback case and BitBrat's
+    DLQ for an unrouted type
+  - Status section describes the v1 pipeline as wired; no stale 'relay not attached' text remains
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-012
+  title: Manual POC checklist in the README
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - 'Rows: spawn, enter seat, leave seat, downed, death, respawn each appear in BitBrat with player id, payload context
+    and externalEvent.rawPayload, traced by correlationId (npm run brat -- fleet trace)'
+  - 'Rows: removing one type from the whitelist stops it after restart; a wrong passphrase shows auth_failed; a closed game
+    shows waiting_for_game; stopping and restarting BitBrat recovers to ready'
+  - Each row names the log line or trace output that is the evidence
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-013
+  title: architecture.yaml and technical-architecture record the wired pipeline
+  priority: P1
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-004
+  - BL-005
+  - BL-009
+  blocked_reason: null
+  acceptance:
+  - architecture.yaml records the entry wiring, shutdown order, status line (60 s plus final line), dev:mock in validation
+    and decisions P-2 to P-6
+  - technical-architecture 5 entry row and 5.4 note the final status line and the flush behaviour
+  - architecture.yaml status reflects the v1 POC state
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-014
+  title: 'BitBrat ready for the POC run: token, routing rules, externalEvent status'
+  priority: P0
+  status: todo
+  approval: pending
+  owner: partnership
+  dependencies:
+  - BL-010
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - Chris's local BitBrat stack runs and an api_tokens row for sc-link has event:inject (connection.ready lists it)
+  - The six routing rules are loaded and an injected event of each type matches its rule instead of internal.router.dlq.v1
+  - 'The externalEvent patch status is recorded: landed (BitBrat commit) or not, with the P-1 fallback chosen'
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-015
+  title: Manual POC run with the game, with evidence
+  priority: P0
+  status: todo
+  approval: pending
+  owner: partnership
+  dependencies:
+  - BL-009
+  - BL-012
+  - BL-014
+  blocked_reason: null
+  acceptance:
+  - The README checklist is run once with Star Citizen and the local BitBrat on the gaming PC
+  - 'verification-report.md holds, per row: pass/fail, the sc-link log lines and the fleet trace output (secrets removed)'
+  - Any row not run or failed is listed as an exception for Chris to accept (P-7)
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
+- id: BL-016
+  title: Verification, retro, learnings, publication, sprint index and handoff PR
+  priority: P0
+  status: todo
+  approval: pending
+  owner: llm
+  dependencies:
+  - BL-001
+  - BL-002
+  - BL-003
+  - BL-004
+  - BL-005
+  - BL-006
+  - BL-007
+  - BL-008
+  - BL-009
+  - BL-010
+  - BL-011
+  - BL-012
+  - BL-013
+  - BL-014
+  - BL-015
+  blocked_reason: null
+  acceptance:
+  - verification-report.md reconciles every backlog item against its evidence and lists deviations
+  - retro.md and key-learnings.md follow AGENTS.md 2.9.1; publication.yaml records branch, head commit, push and PR
+  - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
+  - Branch pushed; one PR to main opened and assigned to Chris (P-9)
+  evidence: []
+  updated_at: '2026-12-30T17:15:00Z'
+  history:
+  - at: '2026-12-30T17:15:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
+      and the code on main 8efefc1
+    turn_id: REQ-002
