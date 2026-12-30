@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:31:00Z'
+  updated_at: '2026-12-30T17:33:43Z'
   status_values:
   - todo
   - in-progress
@@ -17,14 +17,14 @@ sprint:
   id: sprint-6-53fdd0
   goal: 'npm start runs the whole pipeline: real game events arrive in a local BitBrat as external.sc.* events, are routed
     by rules, and the setup is documented so it can be repeated.'
-  status: planning
+  status: in-progress
   wip_limit: 1
 items:
 - id: BL-001
   title: Mock telemetry server sends a different frame script per connection
   priority: P0
-  status: todo
-  approval: pending
+  status: done
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -33,8 +33,11 @@ items:
   - Connections without a frames override keep the existing behaviour (existing mock-telemetry-server component tests still
     pass)
   - A component test shows connection 1 and connection 2 sending different sequences across a stall reconnect
-  evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  evidence:
+  - src/testing/mock-telemetry-server.ts (ConnectionBehaviour.frames)
+  - 'src/testing/mock-telemetry-server.component.test.ts: 16 tests pass, 2 new (per-connection script with fallback; different
+    frames across a stall reconnect)'
+  updated_at: '2026-12-30T17:33:43Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -42,11 +45,26 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting per-connection frame scripts
+    turn_id: REQ-004
+  - at: '2026-12-30T17:33:43Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-002
   title: GatewayRelay.flush(timeoutMs) drains the FIFO within a time limit
   priority: P0
-  status: todo
-  approval: pending
+  status: in-progress
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -57,7 +75,7 @@ items:
     timers)
   - flush never takes longer than timeoutMs (fake timers); existing relay unit and component tests still pass
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:43Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -65,11 +83,21 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
+  - at: '2026-12-30T17:33:43Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting the relay flush
+    turn_id: REQ-005
 - id: BL-003
   title: npm start relays mapped events to the gateway; relay fatal exits 1
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-002
@@ -83,7 +111,7 @@ items:
   - Relay fatal (inject mode without event:inject) logs one error, stops telemetry and the relay, and the app exits 1 (P-4)
   - Startup log and README Status no longer say the relay is unattached
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -91,11 +119,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-004
   title: 'Graceful shutdown: stream closed, FIFO flushed for at most 2 s, socket closed, exit 0'
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-003
@@ -108,7 +141,7 @@ items:
   - A second signal while stopping is ignored and the exit code stays 0 (P-3)
   - validate.sh runtime check (no game, no gateway) still exits 0 on SIGTERM
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -116,11 +149,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-005
   title: Status line every 60 s and a final status line on stop
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-003
@@ -132,7 +170,7 @@ items:
   - The timer is cleared on stop; the component run with --detectOpenHandles reports no open handle
   - No new environment variable; the interval is injectable through AppDeps for tests only
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -140,11 +178,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-006
   title: Secrets never appear across the wired pipeline
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-003
@@ -156,7 +199,7 @@ items:
     fatal, a status line and shutdown
   - Neither the passphrase nor the token appears in any captured line or error message
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -164,11 +207,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-007
   title: dev:mock harness runs sc-link as a child process between the two mocks
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -186,7 +234,7 @@ items:
     (P-5)
   - src/testing/ stays out of production imports (lint boundary test still passes)
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -194,11 +242,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-008
   title: dev:mock scenario and assertions (execution-plan 8.1)
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-007
@@ -215,7 +268,7 @@ items:
   - Asserts neither secret appears in stdout, stderr or any error
   - A deliberately broken run (one assertion forced to fail) exits non-zero; the result is recorded in request-log.md
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -223,11 +276,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-009
   title: Validation runs dev:mock as the runtime health check, locally and in CI
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-008
@@ -238,7 +296,7 @@ items:
   - planning/sprint-6-53fdd0/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - CI (validate.yml, Node 24) passes on the pushed branch with the dev:mock step in its log
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -246,11 +304,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-010
   title: Example BitBrat routing rules for the six types
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies: []
   blocked_reason: null
@@ -262,7 +325,7 @@ items:
   - The actor.dead rule routes to llm-bot with a prompt annotation; the others give a short candidate response
   - The README says how to load them into a local BitBrat (SQL against routing_rules) (P-6)
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -270,11 +333,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-011
   title: README runbook from game setup to a running relay
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-005
@@ -287,7 +355,7 @@ items:
     DLQ for an unrouted type
   - Status section describes the v1 pipeline as wired; no stale 'relay not attached' text remains
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -295,11 +363,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-012
   title: Manual POC checklist in the README
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-011
@@ -311,7 +384,7 @@ items:
     shows waiting_for_game; stopping and restarting BitBrat recovers to ready'
   - Each row names the log line or trace output that is the evidence
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -319,11 +392,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-013
   title: architecture.yaml and technical-architecture record the wired pipeline
   priority: P1
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-004
@@ -336,7 +414,7 @@ items:
   - technical-architecture 5 entry row and 5.4 note the final status line and the flush behaviour
   - architecture.yaml status reflects the v1 POC state
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -344,24 +422,28 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-014
   title: 'BitBrat ready for the POC run: patched gateway, token, routing rules'
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: partnership
   dependencies:
   - BL-010
   - BL-011
   blocked_reason: null
   acceptance:
-  - The BitBrat used for the run (staging or a local stack) runs and an api_tokens row for sc-link has event:inject
-    (connection.ready lists it)
+  - The BitBrat used for the run (staging or a local stack) runs and an api_tokens row for sc-link has event:inject (connection.ready
+    lists it)
   - The six routing rules are loaded and an injected event of each type matches its rule instead of internal.router.dlq.v1
-  - That BitBrat runs the externalEvent patch (BitBrat sprint-385-934upo, 2446a53 or later); the target and commit
-    are recorded
+  - That BitBrat runs the externalEvent patch (BitBrat sprint-385-934upo, 2446a53 or later); the target and commit are recorded
   evidence: []
-  updated_at: '2026-12-30T17:31:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -372,13 +454,19 @@ items:
   - at: '2026-12-30T17:31:00Z'
     from: todo
     to: todo
-    reason: 'Material revision: Chris reported the externalEvent patch on BitBrat branch feature/sprint-385-934upo-preserve-raw-event-properties-, deployed on staging; acceptance now targets a patched BitBrat'
+    reason: 'Material revision: Chris reported the externalEvent patch on BitBrat branch feature/sprint-385-934upo-preserve-raw-event-properties-,
+      deployed on staging; acceptance now targets a patched BitBrat'
     turn_id: REQ-003
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-015
   title: Manual POC run with the game, with evidence
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: partnership
   dependencies:
   - BL-009
@@ -390,7 +478,7 @@ items:
   - 'verification-report.md holds, per row: pass/fail, the sc-link log lines and the fleet trace output (secrets removed)'
   - Any row not run or failed is listed as an exception for Chris to accept (P-7)
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -398,11 +486,16 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004
 - id: BL-016
   title: Verification, retro, learnings, publication, sprint index and handoff PR
   priority: P0
   status: todo
-  approval: pending
+  approval: approved
   owner: llm
   dependencies:
   - BL-001
@@ -427,7 +520,7 @@ items:
   - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
   - Branch pushed; one PR to main opened and assigned to Chris (P-9)
   evidence: []
-  updated_at: '2026-12-30T17:15:00Z'
+  updated_at: '2026-12-30T17:33:13Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -435,3 +528,8 @@ items:
     reason: Derived from the Sprint 6 bootstrap (implementation-plan.md section 6), technical-architecture 5, 5.4, 6, 7.1
       and the code on main 8efefc1
     turn_id: REQ-002
+  - at: '2026-12-30T17:33:13Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+    turn_id: REQ-004

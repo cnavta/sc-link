@@ -23,6 +23,11 @@ export interface ConnectionBehaviour {
   endAfterFrames?: number;
   /** Send the frame at this index again right after it (same sequence), once. */
   repeatAt?: number;
+  /**
+   * Frames for this connection only, instead of the server-wide `frames` (sprint-6-53fdd0 BL-001), so a scenario can
+   * send different events before and after a reconnect.
+   */
+  frames?: TelemetryFrame[];
 }
 
 export interface MockTelemetryServerOptions {
@@ -171,7 +176,7 @@ export class MockTelemetryServer extends EventEmitter {
         entry.timer = undefined;
         return;
       }
-      const frame = this.frameAt(index);
+      const frame = this.frameAt(index, behaviour.frames);
       if (!frame) {
         this.finish(entry, grpc.status.OK);
         return;
@@ -187,9 +192,10 @@ export class MockTelemetryServer extends EventEmitter {
     tick();
   }
 
-  private frameAt(index: number): TelemetryFrame | undefined {
-    if (this.frames) {
-      const frame = this.frames[index];
+  private frameAt(index: number, perConnection?: TelemetryFrame[]): TelemetryFrame | undefined {
+    const script = perConnection ?? this.frames;
+    if (script) {
+      const frame = script[index];
       return frame ? frame : undefined;
     }
     const frame = withSequence(loadFixture('in-menu'), this.nextSequence);

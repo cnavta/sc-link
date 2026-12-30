@@ -1,6 +1,6 @@
 # Execution Plan — sprint-6-53fdd0: End to end and POC run
 
-Status: **pending approval** · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-30T17:32:55Z (REQ-004), including P-1 to P-9 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: sc-link becomes one working pipeline. `npm start` wires telemetry → frame context → filter → mapper → FIFO → gateway relay, shuts down gracefully (close the stream, flush the FIFO for up to 2 s, close the socket, exit 0), and logs the 60 s status line. `npm run dev:mock` proves the whole process end to end against the mock telemetry server and mock gateway and runs in validation and CI. The README gets the runbook, example BitBrat routing rules and a manual POC checklist, and the checklist is run once with the game and a local BitBrat, with evidence.
 

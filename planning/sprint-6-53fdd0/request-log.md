@@ -68,3 +68,19 @@
 - **Changes:** execution-plan P-1, §2 and §12 updated (the POC runs against a patched BitBrat: staging or a local
   stack on the patch branch); BL-014 acceptance revised with a history entry. No sc-link code change needed.
 - **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-9.
+
+## REQ-004 — 2026-12-30T17:32:55Z — Plan approved
+
+- **Human intent (Chris):** "Plan approved, being implementation, being sure to keep the backlog up to date as
+  items change"
+- **LLM interpretation:** approval of `execution-plan.md` and `backlog.yaml` as presented (with the REQ-003
+  revision), including P-1 to P-9 (P-9 assigns the handoff PR to the LLM). Backlog state is updated at every start
+  and completion, in the commit that delivers the item.
+- **Changes:** every item `approval: approved`; manifest and backlog sprint status `in-progress`; BL-001
+  `in-progress` (WIP limit 1).
+
+## REQ-005 — 2026-12-30T17:35Z onward — Implementation
+
+Per-item commits below; each lists staged scope and validation.
+- **BL-001** (per-connection frames): staged `src/testing/mock-telemetry-server*.ts`, backlog. Validation:
+  typecheck, lint, mock-telemetry-server component suite 16/16 pass.

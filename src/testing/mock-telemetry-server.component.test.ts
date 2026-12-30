@@ -116,6 +116,31 @@ describe('MockTelemetryServer', () => {
     expect(seqs(await collect(server.address, PASS))).toEqual(['1', '2', '2', '3', '4']);
   });
 
+  it('sends a per-connection frame script, falling back to the server-wide frames (BL-001)', async () => {
+    server = new MockTelemetryServer({
+      passphrase: PASS,
+      frames: frameSequence('in-menu', 2, 100),
+      intervalMs: 1,
+      behaviours: [{ frames: frameSequence('in-menu', 3, 1) }, { frames: frameSequence('in-menu', 2, 10) }],
+    });
+    await server.start();
+    expect(seqs(await collect(server.address, PASS))).toEqual(['1', '2', '3']);
+    expect(seqs(await collect(server.address, PASS))).toEqual(['10', '11']);
+    expect(seqs(await collect(server.address, PASS))).toEqual(['100', '101']);
+  });
+
+  it('keeps a per-connection script across a stall reconnect: the next connection sends its own frames', async () => {
+    server = new MockTelemetryServer({
+      passphrase: PASS,
+      intervalMs: 1,
+      behaviours: [{ frames: frameSequence('in-menu', 4, 1), silentAfterFrames: 2 }, { frames: frameSequence('in-menu', 2, 50) }],
+    });
+    await server.start();
+    const first = await collect(server.address, PASS, 2);
+    expect(seqs(first)).toEqual(['1', '2']);
+    expect(seqs(await collect(server.address, PASS))).toEqual(['50', '51']);
+  });
+
   it('ends the stream cleanly after N frames', async () => {
     server = new MockTelemetryServer({ passphrase: PASS, intervalMs: 1, defaultBehaviour: { endAfterFrames: 2 } });
     await server.start();
