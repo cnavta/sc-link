@@ -1,10 +1,18 @@
 # sc-link event whitelist (SC_LINK_WHITELIST). Only the types listed here are relayed to BitBrat.
-# Allowed values are the six v1 types below (technical-architecture 4.1); any other entry stops sc-link at startup.
-# Remove a line to stop relaying that event. An empty list relays nothing.
+# Allowed values are the six native types (technical-architecture 4.1) and the six derived types (4.7); any other
+# entry stops sc-link at startup. Remove a line to stop relaying that event. An empty list relays nothing.
 events:
+  # Native SDK events
   - external.sc.actor.spawned.v1
   - external.sc.actor.dead.v1
   - external.sc.actor.downed.v1
   - external.sc.actor.respawned.v1
   - external.sc.seat.entered.v1
   - external.sc.seat.left.v1
+  # Derived from state changes in the frame (sprint-7-648e35)
+  - external.sc.location.changed.v1
+  - external.sc.quantum.started.v1
+  - external.sc.quantum.ended.v1
+  - external.sc.objective.completed.v1
+  - external.sc.fuel.low.v1
+  - external.sc.missile.incoming.v1

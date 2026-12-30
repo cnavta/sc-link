@@ -136,6 +136,14 @@ components:
       - external.sc.actor.respawned.v1
       - external.sc.seat.entered.v1
       - external.sc.seat.left.v1
+    derived_whitelist:
+      # Derived from state changes in the frame (sprint-7-648e35 P-1); see components.event-deriver.
+      - external.sc.location.changed.v1
+      - external.sc.quantum.started.v1
+      - external.sc.quantum.ended.v1
+      - external.sc.objective.completed.v1
+      - external.sc.fuel.low.v1
+      - external.sc.missile.incoming.v1
   event-mapper:
     description: >-
       Maps each whitelisted telemetry event to a BitBrat InternalEventV2 (EnvelopeV2). Normalized context from

@@ -1,3 +1,5 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`correlationId (technical-architecture 4.2, 7.3) pins the encoding and namespace (a change would break dedupe in BitBrat) 1`] = `"348dbd10-787b-5f4d-9fc2-bcd31a645077"`;
+
+exports[`derivedCorrelationId (sprint-7-648e35 P-3) pins the derived name format 1`] = `"09c0df8d-cdd0-5f94-8a2c-b794d48a65dc"`;

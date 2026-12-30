@@ -53,7 +53,7 @@ describe('startApp', () => {
       sdk: 'sc.game.telemetry.v1@sc-5.0.5',
       config: { telemetry: { passphrase: '[REDACTED]' }, gateway: { token: '[REDACTED]' } },
     });
-    expect(started?.whitelist).toHaveLength(6);
+    expect(started?.whitelist).toHaveLength(12);
 
     signals.emit(signal);
     await expect(app.stopped).resolves.toBe(0);

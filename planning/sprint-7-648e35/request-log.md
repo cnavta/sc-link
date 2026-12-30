@@ -45,3 +45,19 @@
 - **Artifacts written:** `execution-plan.md` (decisions P-1 to P-9 for the human), `backlog.yaml` (BL-001 to
   BL-018, all `todo`, approval `pending`).
 - **State:** stopped at the approval gate (AGENTS.md 2.4). No code written.
+
+## REQ-003 — 2026-12-30T23:15:06Z — Plan approved
+
+- **Human intent (Chris):** "Approved, begin implementation and be sure to keep backlog items up to date as they
+  change"
+- **LLM interpretation:** Approval of execution-plan.md and backlog.yaml including P-1 to P-9 (AGENTS.md 2.4).
+  Every item set to `approval: approved`; manifest and backlog status `in-progress`. Work proceeds in backlog
+  order with WIP 1, and each item's status, evidence and history are updated as it changes.
+
+## REQ-004 — 2026-12-30T23:30:00Z — BL-001, BL-015, BL-002
+
+- **Work:** derived type names and the twelve-type whitelist (BL-001); the six derived routing rules (BL-015,
+  pulled forward: the routing-rules test requires rules to cover the default whitelist, so BL-001 alone would
+  leave a failing test; order deviation recorded in the backlog history); `derivedCorrelationId` (BL-002).
+- **Validation:** `npm run build && npx jest --ci`: 43 suites, 584 tests, 5 snapshots pass; `eslint .` clean.
+  Native correlation-id snapshot unchanged (one snapshot added).

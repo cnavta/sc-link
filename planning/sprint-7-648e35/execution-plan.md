@@ -1,6 +1,6 @@
 # Execution Plan — sprint-7-648e35: Derived events
 
-Status: **draft for review**, waiting on Chris's approval including P-1 to P-9 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-30T23:15:06Z (REQ-003), including P-1 to P-9 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: sc-link stops being limited to the six native SDK events. It keeps a small per-connection memory of the frame state and turns real changes into their own events: location changed, quantum travel started and ended, contract objective completed, fuel low, incoming missile. Each derived event is a normal whitelisted `external.sc.*` InternalEventV2 with the same context, id rules and relay path as the native ones, so BitBrat routes it by rule like any other.
 

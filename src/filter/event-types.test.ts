@@ -1,5 +1,5 @@
 import { protoEnumNames } from '../testing/proto-enums';
-import { SC_EVENT_TYPES } from '../types/sc-event-types';
+import { NATIVE_EVENT_TYPES } from '../types/sc-event-types';
 import { EVENT_TYPE_MAP, MAPPED_TYPES, mapEventType } from './event-types';
 
 describe('event type map (technical-architecture 4.1)', () => {
@@ -14,9 +14,9 @@ describe('event type map (technical-architecture 4.1)', () => {
     expect(mapEventType(sdkType)).toEqual({ sdkType, type, kind });
   });
 
-  it('produces exactly the v1 types (SC_EVENT_TYPES, architecture.yaml v1_whitelist)', () => {
-    expect([...MAPPED_TYPES].sort()).toEqual([...SC_EVENT_TYPES].sort());
-    expect(EVENT_TYPE_MAP.size).toBe(SC_EVENT_TYPES.length);
+  it('produces exactly the v1 types (NATIVE_EVENT_TYPES, architecture.yaml v1_whitelist)', () => {
+    expect([...MAPPED_TYPES].sort()).toEqual([...NATIVE_EVENT_TYPES].sort());
+    expect(EVENT_TYPE_MAP.size).toBe(NATIVE_EVENT_TYPES.length);
   });
 
   it('maps every GameEventType value in the vendored proto except UNSPECIFIED', () => {

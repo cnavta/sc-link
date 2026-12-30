@@ -19,3 +19,15 @@ export const CORRELATION_NAMESPACE = '17732c56-a724-4365-bd0c-7a95383c32a3';
 export function correlationId(linkSessionId: string, sequence: string, eventIndex: number): string {
   return uuidv5(`${linkSessionId}:${sequence}:${eventIndex}`, CORRELATION_NAMESPACE);
 }
+
+/**
+ * Ids for derived events (sprint-7-648e35 P-3): UUID v5 of `"<linkSessionId>:<sequence>:derived:<kind>"` in the
+ * same namespace. A derived event has no event index, and at most one event per kind fires per frame, so the
+ * kind takes the index's place. The `derived:` segment keeps the name space disjoint from native names
+ * (`"<session>:<sequence>:<index>"`), so a derived id never equals a native id. Frozen like the native format.
+ *
+ * @param kind the derived kind, for example `location_changed`
+ */
+export function derivedCorrelationId(linkSessionId: string, sequence: string, kind: string): string {
+  return uuidv5(`${linkSessionId}:${sequence}:derived:${kind}`, CORRELATION_NAMESPACE);
+}

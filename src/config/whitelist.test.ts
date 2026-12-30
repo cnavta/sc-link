@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
-import { SC_EVENT_TYPES, isScEventType } from '../types/sc-event-types';
+import { DERIVED_EVENT_TYPES, NATIVE_EVENT_TYPES, SC_EVENT_TYPES, isScEventType } from '../types/sc-event-types';
 import { WhitelistError, loadWhitelist, parseWhitelist } from './whitelist';
 
 describe('whitelist loader', () => {
@@ -76,23 +76,35 @@ describe('whitelist loader', () => {
 });
 
 describe('default whitelist file and type names', () => {
-  it('config/whitelist.yaml lists exactly the six v1 types', () => {
+  it('config/whitelist.yaml lists exactly the twelve native and derived types (sprint-7-648e35 P-2)', () => {
     const file = path.resolve(__dirname, '..', '..', 'config', 'whitelist.yaml');
     const { types, warnings } = loadWhitelist(file);
     expect([...types].sort()).toEqual([...SC_EVENT_TYPES].sort());
     expect(warnings).toEqual([]);
   });
 
-  it('SC_EVENT_TYPES matches architecture.yaml event-filter.v1_whitelist', () => {
+  it('NATIVE_EVENT_TYPES and DERIVED_EVENT_TYPES match architecture.yaml event-filter', () => {
     const arch = parseYaml(readFileSync(path.resolve(__dirname, '..', '..', 'architecture.yaml'), 'utf8')) as {
-      components: { 'event-filter': { v1_whitelist: string[] } };
+      components: { 'event-filter': { v1_whitelist: string[]; derived_whitelist: string[] } };
     };
-    expect([...SC_EVENT_TYPES]).toEqual(arch.components['event-filter'].v1_whitelist);
+    expect([...NATIVE_EVENT_TYPES]).toEqual(arch.components['event-filter'].v1_whitelist);
+    expect([...DERIVED_EVENT_TYPES]).toEqual(arch.components['event-filter'].derived_whitelist);
+    expect([...SC_EVENT_TYPES]).toEqual([...NATIVE_EVENT_TYPES, ...DERIVED_EVENT_TYPES]);
   });
 
-  it('isScEventType accepts only the six names', () => {
+  it('accepts a whitelist of derived types only', () => {
+    const { types } = parseWhitelist('events:\n  - external.sc.location.changed.v1\n  - external.sc.missile.incoming.v1\n', 'x');
+    expect([...types]).toEqual(['external.sc.location.changed.v1', 'external.sc.missile.incoming.v1']);
+  });
+
+  it('still rejects a typo in a derived name', () => {
+    expect(() => parseWhitelist('events:\n  - external.sc.location.change.v1\n', 'x')).toThrow(/unknown event types/);
+  });
+
+  it('isScEventType accepts only the twelve names', () => {
     for (const t of SC_EVENT_TYPES) expect(isScEventType(t)).toBe(true);
     expect(isScEventType('external.sc.actor.dead.v2')).toBe(false);
+    expect(isScEventType('external.sc.fuel.low.v2')).toBe(false);
     expect(isScEventType(undefined)).toBe(false);
   });
 });
