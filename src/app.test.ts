@@ -257,3 +257,90 @@ describe('startApp relay wiring (sprint-6-53fdd0 BL-003)', () => {
     expect(out.text).not.toContain(TOKEN);
   });
 });
+
+describe('startApp graceful shutdown (sprint-6-53fdd0 BL-004)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const settle = async () => {
+    for (let i = 0; i < 10; i += 1) await Promise.resolve();
+  };
+
+  it('stops telemetry, then flushes for at most 2 s, then closes the socket, then exits 0', async () => {
+    const { app, signals, exit } = run(validEnv());
+    const order: string[] = [];
+    const telemetryStop = app.telemetry!.stop.bind(app.telemetry);
+    const relayFlush = app.relay!.flush.bind(app.relay);
+    const relayStop = app.relay!.stop.bind(app.relay);
+    jest.spyOn(app.telemetry!, 'stop').mockImplementation(() => (order.push('telemetry.stop'), telemetryStop()));
+    const flush = jest.spyOn(app.relay!, 'flush').mockImplementation((ms) => (order.push('relay.flush'), relayFlush(ms)));
+    jest.spyOn(app.relay!, 'stop').mockImplementation(() => (order.push('relay.stop'), relayStop()));
+    exit.mockImplementation(() => order.push('exit'));
+    signals.emit('SIGTERM');
+    await app.stopped;
+    expect(order).toEqual(['telemetry.stop', 'relay.flush', 'relay.stop', 'exit']);
+    expect(flush).toHaveBeenCalledWith(2_000);
+    expect(exit).toHaveBeenCalledWith(0);
+  });
+
+  it('delivers queued events during the flush when the gateway is ready', async () => {
+    const { app, signals, transport, gateway, out } = run({ ...validEnv(), SC_LINK_MAX_EVENTS_PER_SEC: '1' });
+    gateway.last().open();
+    gateway.last().ready();
+    transport.last.cb.onFrame(withSequence(loadFixture('event-two'), 1));
+    expect(gateway.last().frames()).toHaveLength(1);
+    signals.emit('SIGTERM');
+    await settle();
+    jest.advanceTimersByTime(1_000);
+    await expect(app.stopped).resolves.toBe(0);
+    expect(gateway.last().frames().filter((f) => f.type === 'event.inject.v2')).toHaveLength(2);
+    expect(out.records().find((r) => r.msg === 'shutdown: queued events delivered')).toMatchObject({ flushed: 1 });
+  });
+
+  it('with a gateway that is not ready, does not wait for it and warns with the number of events left', async () => {
+    const { app, signals, transport, out } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('event-two'), 1));
+    signals.emit('SIGTERM');
+    await expect(app.stopped).resolves.toBe(0);
+    const warn = out.records().filter((r) => r.level === 40 && String(r.msg).startsWith('shutdown:'));
+    expect(warn).toEqual([expect.objectContaining({ left: 2, flushed: 0 })]);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('caps the flush at 2 s while the gateway is ready but slow', async () => {
+    const { app, signals, transport, gateway, out } = run({ ...validEnv(), SC_LINK_MAX_EVENTS_PER_SEC: '1' });
+    gateway.last().open();
+    gateway.last().ready();
+    for (let seq = 1; seq <= 5; seq += 1) transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), seq));
+    let stoppedAt: number | undefined;
+    const start = Date.now();
+    void app.stopped.then(() => (stoppedAt = Date.now()));
+    signals.emit('SIGTERM');
+    await settle();
+    jest.advanceTimersByTime(1_999);
+    await settle();
+    expect(stoppedAt).toBeUndefined();
+    jest.advanceTimersByTime(1);
+    await settle();
+    await app.stopped;
+    expect(stoppedAt! - start).toBe(2_000);
+    const warn = out.records().find((r) => String(r.msg).startsWith('shutdown:') && r.level === 40);
+    // 1 sent at once, at most two more while flushing at 1/s: the rest is reported as left.
+    expect(warn!.left as number).toBeGreaterThanOrEqual(2);
+    expect((warn!.left as number) + (warn!.flushed as number)).toBe(4);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('ignores a second signal while stopping and exits once with 0', async () => {
+    const { app, signals, exit, transport, gateway } = run(validEnv());
+    gateway.last().open();
+    gateway.last().ready();
+    transport.last.cb.onFrame(withSequence(loadFixture('event-two'), 1));
+    signals.emit('SIGTERM');
+    signals.emit('SIGINT');
+    await settle();
+    jest.advanceTimersByTime(2_000);
+    await expect(app.stopped).resolves.toBe(0);
+    expect(exit).toHaveBeenCalledTimes(1);
+  });
+});

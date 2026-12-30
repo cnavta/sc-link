@@ -16,6 +16,8 @@ import type { InternalEventV2 } from './types/internal-event-v2';
 export { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 
 type Signal = 'SIGINT' | 'SIGTERM';
+/** Longest the shutdown waits for queued events to reach the gateway (technical-architecture 5, entry row). */
+export const SHUTDOWN_FLUSH_MS = 2_000;
 const SHUTDOWN_SIGNALS: Signal[] = ['SIGINT', 'SIGTERM'];
 
 export interface AppDeps {
@@ -133,22 +135,40 @@ export function startApp(deps: AppDeps): RunningApp {
     }
   });
 
+  /**
+   * One shutdown path (sprint-6-53fdd0 P-3, P-4). Order: stop telemetry (no new events), flush the FIFO for at most
+   * SHUTDOWN_FLUSH_MS while the gateway is ready (skipped on fatal), close the socket, exit. A second signal
+   * while stopping is ignored; the flush limit bounds the wait.
+   */
   let shuttingDown = false;
-  const shutdown = (signal: Signal) => {
+  const shutdown = async (exitCode: number, flush: boolean) => {
+    await telemetry.stop().catch(() => undefined);
+    if (flush) {
+      const { sent, left } = await relay.flush(SHUTDOWN_FLUSH_MS);
+      if (left > 0) {
+        logger.warn({ flushed: sent, left }, `shutdown: ${left} queued event(s) not delivered (gateway not ready or flush time up)`);
+      } else if (sent > 0) {
+        logger.info({ flushed: sent }, 'shutdown: queued events delivered');
+      }
+    }
+    await relay.stop().catch(() => undefined);
+    finish(exitCode);
+  };
+  const onSignal = (signal: Signal) => {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info({ signal }, 'sc-link stopping');
-    Promise.allSettled([telemetry.stop(), relay.stop()]).then(() => finish(0));
+    void shutdown(0, true);
   };
-  for (const signal of SHUTDOWN_SIGNALS) deps.signals.once(signal, () => shutdown(signal));
+  for (const signal of SHUTDOWN_SIGNALS) deps.signals.once(signal, () => onSignal(signal));
 
   // A misconfiguration retrying can't fix (inject mode without event:inject): the relay has already logged the
-  // reason; stop telemetry and exit with the relay's code (sprint-5-f6d469 P-3, sprint-6-53fdd0 P-4).
+  // reason; stop without a flush and exit with the relay's code (sprint-5-f6d469 P-3, sprint-6-53fdd0 P-4).
   relay.on('fatal', ({ exitCode }) => {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info({ exitCode }, 'sc-link stopping: gateway relay fatal');
-    Promise.allSettled([telemetry.stop(), relay.stop()]).then(() => finish(exitCode));
+    void shutdown(exitCode, false);
   });
 
   logger.info(

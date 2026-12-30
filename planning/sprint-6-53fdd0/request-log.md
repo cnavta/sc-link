@@ -88,3 +88,5 @@ Per-item commits below; each lists staged scope and validation.
   relay unit 132/132 and component 54/54 pass.
 - **BL-003** (pipeline wiring): staged `src/app.ts`, `src/app.test.ts`, `src/app.component.test.ts`, README
   Status, backlog. Validation: typecheck, lint, build, full suite 549/549 pass.
+- **BL-004** (graceful shutdown): staged `src/app.ts`, `src/app{,.component}.test.ts`, backlog. Validation:
+  typecheck, lint, build, app unit/component 27/27 and index component pass.

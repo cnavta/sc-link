@@ -59,10 +59,14 @@ describe('sc-link pipeline against the mock gateway (BL-003)', () => {
     expect(event).toMatchObject({ type: 'external.sc.actor.dead.v1', identity: { external: { id: 'player-1' } } });
     expect(gateway.upgrades[0]?.headers.authorization).toBe(`Bearer ${TOKEN}`);
     expect(gateway.upgrades[0]?.url).toBe('/ws/v1');
+    // event-unknown-type also carries an actor.dead event; it is still paced in the FIFO, so the shutdown flush
+    // delivers it (BL-004). The unknown type never leaves sc-link.
     signals.emit('SIGTERM');
     await expect(app.stopped).resolves.toBe(0);
-    expect(gateway.dataFrames()).toHaveLength(1);
-    expect(app.counters).toMatchObject({ relayed: 1 });
+    await gateway.waitFor(() => gateway.dataFrames().length >= 2, 3_000, 'flushed frame');
+    const types = gateway.dataFrames().map((f) => (f.payload as { event: { type: string } }).event.type);
+    expect(types).toEqual(['external.sc.actor.dead.v1', 'external.sc.actor.dead.v1']);
+    expect(app.counters).toMatchObject({ relayed: 2 });
     expect(out.text).not.toContain(TOKEN);
     expect(out.text).not.toContain(PASSPHRASE);
   });
