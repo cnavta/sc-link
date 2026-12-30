@@ -95,3 +95,15 @@
   instead (same behaviour, testable without the app). A malformed frame with no events is counted once in
   `mapErrors` and logged at `debug`, not `error`, so a stream of them can't flood the log at 20 frames/s.
 - **Validation:** `npm run build && npx jest --ci`: all suites pass; eslint clean.
+
+## REQ-008 — 2026-12-31T00:50:00Z — BL-013 dev:mock, BL-014 invariants and soak
+
+- **Work:** dev:mock gets a connection 2 that streams the new `dev-mock-derived` series (every rule fires once);
+  the gateway drop moves to connection 3 and the in-menu stream to connection 4. The scenario whitelist adds the
+  five derived types except `fuel.low`; `--break=whitelist` also allows `fuel.low`. New invariant table over all
+  twelve types at the frame-processor level. The soak cycles through every series and runs `derive()` per frame.
+- **Deviation:** the soak's "same slot count at frame 200 and 1 200" idea doesn't hold for derived memory (slots
+  fill and empty with the sub-frames of the current frame: 2 then 4); the check is "at most 6 slots and under
+  2 000 bytes at every frame" instead, which is the boundedness the acceptance asks for.
+- **Validation:** `npm run dev:mock` passed (6.4 s); broken run exit 1 with 9 failed checks; soak exit 0
+  (heap +0.27 MB, 261 derived changes); full jest 724 tests, 11 snapshots pass; typecheck and lint clean.
