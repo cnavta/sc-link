@@ -59,3 +59,8 @@ None. Carried from earlier sprints and outside this sprint's scope: sprint 3's l
 
 Every item in `backlog.yaml` is `done`, approved (REQ-003), and has evidence. No item is blocked, deferred or
 cancelled.
+
+## Completion
+
+Chris declared "Sprint complete" at 2026-12-30T17:08:29Z (REQ-006): status , completion mode . PR #7 is open
+and green; merging it is Chris's call.

@@ -84,3 +84,14 @@
 - **PR (P-8):** the LLM opens one PR to `main` and assigns Chris; merge and the "Sprint complete" declaration are
   Chris's.
 - **PR:** https://github.com/cnavta/sc-link/pull/7 opened, assigned to cnavta (review request refused with 422 as expected: Chris authored the PR's account).
+
+## REQ-006 — 2026-12-30T17:08:29Z — Sprint complete
+
+- **Human intent (Chris):** "Sprint complete. Finalize all sprint documentation, compete the sprint, then commit
+  and push all changes"
+- **LLM interpretation:** the human completion declaration (Rule S2, normal mode). Record it, set the manifest and
+  backlog to `complete` with `completionMode: normal`, finalize the verification report and publication record,
+  regenerate the sprint index, commit and push to the PR #7 branch. No release action.
+- **State at completion:** all 16 backlog items `done` with evidence; CI validate green on 2d76051 and on the PR
+  head 21f7908; PR #7 open, mergeable, assigned to Chris. Worktree `.worktrees/sprint-5-f6d469` stays until the
+  merge (AGENTS.md 2.9).

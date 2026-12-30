@@ -6,8 +6,9 @@ goal: >-
 owner: "@cnavta"
 createdAt: "2026-12-30T01:40:02Z"
 startedAt: "2026-12-30T01:40:02Z"
-status: ready-for-handoff
-completionMode: null
+completedAt: "2026-12-30T17:08:29Z"
+status: complete
+completionMode: normal
 blockers: []
 links:
   branch: "claude/project-thread-pz0hia"
@@ -23,3 +24,5 @@ notes: |
   follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-4-903354's artifacts as the model.
   Out of scope by the bootstrap: wiring the relay to the telemetry client (sprint 6) and any BitBrat code.
   Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
+  Completed 2026-12-30T17:08:29Z by human declaration "Sprint complete" (REQ-006). PR #7 open and green at completion;
+  merge is Chris's. Worktree removal waits for the merge (AGENTS.md 2.9).

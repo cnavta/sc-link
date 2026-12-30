@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T02:07:56Z
+  updated_at: 2026-12-30T17:08:29Z
   status_values:
     - todo
     - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-5-f6d469
   goal: Envelopes from the mapper reliably reach a BitBrat api-gateway over /ws/v1, in inject mode by default and frame
     mode as fallback.
-  status: ready-for-handoff
+  status: complete
   wip_limit: 1
 items:
   - id: BL-001

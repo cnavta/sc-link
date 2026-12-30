@@ -4,10 +4,11 @@ pushStatus: "succeeded"
 notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
   The planning commit (7e0010e) was pushed for review at the approval gate; implementation commits were pushed
-  together after local validation passed.
+  together after local validation passed. CI (validate) passed on 2d76051 and on the PR head 21f7908 (push and
+  pull_request runs).
 pr:
   desired: true
   owner: llm
   timing: at completion handoff (P-8, approved REQ-003)
-  status: "created"
+  status: "created"  # open and green at sprint completion (REQ-006); merge is the human's
   url: "https://github.com/cnavta/sc-link/pull/7"
