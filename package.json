@@ -18,7 +18,8 @@
     "test:component": "npm run build && jest --selectProjects component",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "soak:telemetry": "npm run build && node --expose-gc dist/testing/soak-telemetry.js"
+    "soak:telemetry": "npm run build && node --expose-gc dist/testing/soak-telemetry.js",
+    "dev:mock": "npm run build && node dist/testing/dev-mock.js"
   },
   "dependencies": {
     "@grpc/grpc-js": "1.14.7",

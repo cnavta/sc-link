@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:42:21Z'
+  updated_at: '2026-12-30T17:44:43Z'
   status_values:
   - todo
   - in-progress
@@ -284,7 +284,7 @@ items:
 - id: BL-007
   title: dev:mock harness runs sc-link as a child process between the two mocks
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -302,8 +302,13 @@ items:
   - It prints one line per scenario step and a pass/fail summary; any failed check or the 60 s overall timeout exits non-zero
     (P-5)
   - src/testing/ stays out of production imports (lint boundary test still passes)
-  evidence: []
-  updated_at: '2026-12-30T17:42:21Z'
+  evidence:
+  - src/testing/dev-mock.ts (ScLink child process from dist/index.js in an empty temp dir with a temp .env and fresh random
+    secrets, closed game port, log-line waits with timeouts, cleanup in finally, per-step output, 60 s overall timeout exit
+    2)
+  - 'package.json: npm run dev:mock = build + node dist/testing/dev-mock.js'
+  - lint-boundary test passes (src/testing/ not imported by production code)
+  updated_at: '2026-12-30T17:44:42Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -321,10 +326,16 @@ items:
     to: in-progress
     reason: Dependencies done; starting the dev:mock harness
     turn_id: REQ-005
+  - at: '2026-12-30T17:44:42Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified; committed with BL-008 as one unit because the harness and its scenario are
+      one file
+    turn_id: REQ-005
 - id: BL-008
   title: dev:mock scenario and assertions (execution-plan 8.1)
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -333,16 +344,19 @@ items:
   acceptance:
   - 'Scenario: game absent, game starts, stream with one event of each of the six types plus one unknown type and one resend,
     gateway drop and reconnect with two more events, telemetry stall and reconnect, SIGTERM'
-  - Asserts exactly the eight whitelisted events arrive once each, in stream order, each valid against the InternalEventV2
-    schema with the 4.6 shape (type, identity.external.id, externalEvent.rawPayload)
+  - Asserts exactly the seven whitelisted events (five types on connection 1, two on connection 2) arrive once each, in
+    stream order, each valid against the InternalEventV2 schema with the 4.6 shape (type, identity.external.id, externalEvent.rawPayload)
   - Asserts the unknown type and the resent event never arrive and no metadata.id repeats
   - Asserts the two events produced during the gateway drop arrive after the reconnect
-  - Asserts the final status line counters (relayed 8, droppedAsResend >= 1, droppedByWhitelist >= 1, droppedByBuffer 0,
+  - Asserts the final status line counters (relayed 7, droppedAsResend >= 1, droppedByWhitelist >= 1, droppedByBuffer 0,
     gatewayErrors 0) and exit code 0
   - Asserts neither secret appears in stdout, stderr or any error
   - A deliberately broken run (one assertion forced to fail) exits non-zero; the result is recorded in request-log.md
-  evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  evidence:
+  - 'npm run dev:mock: all 27 checks pass (steps 1 to 7 of execution-plan 8.1); 4 consecutive passing runs locally (container
+    Node 22.24.0)'
+  - 'node dist/testing/dev-mock.js --break=whitelist: 6 checks fail (respawned reaches the gateway), exit 1'
+  updated_at: '2026-12-30T17:44:43Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -355,10 +369,22 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:44:43Z'
+    from: todo
+    to: in-progress
+    reason: 'Material revision: the scenario whitelist holds five types and uses actor.respawned as the non-whitelisted
+      mapped type (plus an unknown enum type), so droppedByWhitelist is exercised; expected relayed is 7, not 8. Order is
+      stall then gateway drop on reconnect then stall, which covers the same failures'
+    turn_id: REQ-005
+  - at: '2026-12-30T17:44:43Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-009
   title: Validation runs dev:mock as the runtime health check, locally and in CI
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -370,7 +396,7 @@ items:
   - planning/sprint-6-53fdd0/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - CI (validate.yml, Node 24) passes on the pushed branch with the dev:mock step in its log
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:44:43Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -383,6 +409,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:44:43Z'
+    from: todo
+    to: in-progress
+    reason: BL-008 done; adding dev:mock to validation
+    turn_id: REQ-005
 - id: BL-010
   title: Example BitBrat routing rules for the six types
   priority: P1

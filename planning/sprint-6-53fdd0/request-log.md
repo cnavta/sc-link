@@ -95,3 +95,8 @@ Per-item commits below; each lists staged scope and validation.
 - **BL-006** (secrets across the wired pipeline): staged `src/app-secrets.component.test.ts`, backlog. Validation:
   typecheck, lint, the suite passes with `--detectOpenHandles`. First draft hung after a failed wait because the
   app kept running; the test now always ends the app in `finally`.
+- **BL-007 + BL-008** (dev:mock harness and scenario, one file so one commit): staged
+  `src/testing/dev-mock.ts`, `package.json` (`dev:mock`), backlog (BL-008 revised: five-type scenario whitelist,
+  respawned is the non-whitelisted mapped type, so relayed = 7). Validation: typecheck, lint, lint-boundary test;
+  `npm run dev:mock` passed 4 runs in a row (27 checks); deliberately broken run
+  `node dist/testing/dev-mock.js --break=whitelist` failed 6 checks and exited 1 (acceptance 4).
