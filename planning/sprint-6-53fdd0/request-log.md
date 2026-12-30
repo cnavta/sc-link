@@ -92,3 +92,6 @@ Per-item commits below; each lists staged scope and validation.
   typecheck, lint, build, app unit/component 27/27 and index component pass.
 - **BL-005** (status line): staged `src/app.ts`, `src/app.test.ts`, `src/logging/status-line.ts` (comment),
   backlog. Validation: typecheck, lint, build, app/logging 41/41, component run with `--detectOpenHandles` clean.
+- **BL-006** (secrets across the wired pipeline): staged `src/app-secrets.component.test.ts`, backlog. Validation:
+  typecheck, lint, the suite passes with `--detectOpenHandles`. First draft hung after a failed wait because the
+  app kept running; the test now always ends the app in `finally`.

@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:39:08Z'
+  updated_at: '2026-12-30T17:42:21Z'
   status_values:
   - todo
   - in-progress
@@ -242,7 +242,7 @@ items:
 - id: BL-006
   title: Secrets never appear across the wired pipeline
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -254,8 +254,11 @@ items:
   - A test captures every app log line and error across startup, telemetry auth failure, gateway 401, ready timeout, permission
     fatal, a status line and shutdown
   - Neither the passphrase nor the token appears in any captured line or error message
-  evidence: []
-  updated_at: '2026-12-30T17:39:08Z'
+  evidence:
+  - 'src/app-secrets.component.test.ts: passes (startup, gateway 401, ready timeout, relayed events, chat.error echoing
+    both secrets, status lines, telemetry UNAUTHENTICATED, permission fatal, final status line; neither secret in any log
+    line or writeError output; --detectOpenHandles clean)'
+  updated_at: '2026-12-30T17:42:21Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -273,10 +276,15 @@ items:
     to: in-progress
     reason: BL-003 to BL-005 done; starting the wired-pipeline secrets tests
     turn_id: REQ-005
+  - at: '2026-12-30T17:42:21Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-007
   title: dev:mock harness runs sc-link as a child process between the two mocks
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -295,7 +303,7 @@ items:
     (P-5)
   - src/testing/ stays out of production imports (lint boundary test still passes)
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:42:21Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -308,6 +316,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:42:21Z'
+    from: todo
+    to: in-progress
+    reason: Dependencies done; starting the dev:mock harness
+    turn_id: REQ-005
 - id: BL-008
   title: dev:mock scenario and assertions (execution-plan 8.1)
   priority: P0
