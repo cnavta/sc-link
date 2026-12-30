@@ -2,7 +2,7 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T00:01:41Z'
+generatedAt: '2026-12-30T01:26:33Z'
 totalSprints: 4
 activeSprints: 1
 completedSprints: 3
@@ -46,7 +46,7 @@ sprints:
 - id: sprint-4-903354
   title: 'Filter and envelope mapper: whitelisted telemetry events to external.sc.*
     InternalEventV2'
-  status: planning
+  status: ready-for-handoff
   owner: '@cnavta'
   createdAt: '2026-12-30T00:02:00Z'
   startedAt: '2026-12-30T00:02:00Z'
@@ -59,7 +59,7 @@ sprints:
 statistics:
   byStatus:
     complete: 3
-    planning: 1
+    ready-for-handoff: 1
   byCompletionMode:
     normal: 3
   averageSprintDuration: PT2H4M16S

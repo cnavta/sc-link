@@ -1,0 +1,13 @@
+branch: claude/project-thread-055ef9
+headCommit: pending  # set after the push
+pushStatus: "pending"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  The planning commit (e6f7180) was pushed for review at the approval gate; implementation commits were pushed
+  together at handoff.
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-6, approved REQ-003)
+  status: "planned"
+  url: null

@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:24:14Z'
+  updated_at: '2026-12-30T01:26:33Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-4-903354
   goal: A pure, fully tested function that turns one telemetry event plus its frame into the exact InternalEventV2 the architecture
     specifies, and a whitelist that drops everything else.
-  status: in-progress
+  status: ready-for-handoff
   wip_limit: 1
 items:
 - id: BL-001
@@ -564,8 +564,10 @@ items:
   - scripts/validate.sh keeps every sprint 2 and 3 step and fails if the src/filter/ 90% line threshold is not enforced
   - planning/sprint-4-903354/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - Both pass locally and the CI workflow passes on the pushed branch
-  evidence: []
-  updated_at: '2026-12-30T01:24:14Z'
+  evidence:
+  - bash scripts/validate.sh exit 0 locally (coverage gate check, 391 tests, lines 98.55%)
+  - planning/sprint-4-903354/validate_deliverable.sh
+  updated_at: '2026-12-30T01:26:32Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -583,10 +585,15 @@ items:
     to: in-progress
     reason: BL-011 done; starting the validation gate
     turn_id: REQ-003
+  - at: '2026-12-30T01:26:32Z'
+    from: in-progress
+    to: in-progress
+    reason: Local validation passes; waiting for CI on the pushed branch
+    turn_id: REQ-004
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -598,7 +605,7 @@ items:
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
   - Branch pushed and the handoff PR opened and assigned to Chris (P-6)
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:26:33Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -611,3 +618,8 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
     turn_id: REQ-003
+  - at: '2026-12-30T01:26:33Z'
+    from: todo
+    to: in-progress
+    reason: BL-013 validated locally; writing the handoff artifacts
+    turn_id: REQ-005

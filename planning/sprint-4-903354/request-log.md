@@ -51,3 +51,25 @@
   verification.
 - **Changes:** every item `approval: approved`; manifest and backlog sprint status `in-progress`; BL-001
   `in-progress` (WIP limit 1).
+
+## REQ-004 — 2026-12-30T01:14:21Z to 01:26Z — Implementation (BL-001 to BL-013)
+
+- **Scope:** approved items only, in backlog order, WIP limit 1. Each item's start and completion was written to
+  `backlog.yaml` in the commit that delivered it (REQ-003 instruction).
+- **Commits (one per item; each staged only that item's files after `git status`, validated with the listed checks):**
+  - ead3b68 BL-001 type map; 753fda6 BL-002 whitelist filter; e6e7e22 BL-003 correlation ids (+ architecture.yaml
+    `correlation_id`); d52071e BL-004 raw drop; 4be8c4a BL-005 context; b8f627e BL-006 envelope schema;
+    abf1a8b BL-007 fixtures; e454d21 BL-008 envelope mapper; d6a8850 BL-009 snapshot; 0220cd0 BL-010 frame
+    processor + `mapErrors`; b24ab8f BL-011 `npm start` wiring; 53ffd73 BL-012 docs; 762245e BL-013 validation.
+- **Correction:** BL-003 was first transitioned to `done` while its architecture.yaml criterion was pending; the
+  record was fixed (criterion delivered, history reason updated) by amending that commit before any push.
+- **Validation:** `npm test` 30 suites / 391 tests pass; `bash scripts/validate.sh` exit 0 (lines 98.55%,
+  `src/filter/` 100%); `eslint .` and `tsc --noEmit` clean.
+- **No new dependency.** No secret in any commit (validate.sh secret scan).
+
+## REQ-005 — 2026-12-30T01:27:00Z — Verification and completion handoff (BL-014)
+
+- **Artifacts:** `verification-report.md`, `retro.md`, `key-learnings.md`, `publication.yaml`,
+  `validate_deliverable.sh`; sprint index regenerated; manifest `ready-for-handoff`.
+- **Handoff (P-6):** push `claude/project-thread-055ef9`, open one PR to `main` assigned to Chris; Chris merges and
+  declares completion.
