@@ -115,3 +115,4 @@ Per-item commits below; each lists staged scope and validation.
   (`documentation/guides/llm-bot-prompt-assembly.md`, `documentation/reference/setup/progress_to_llm_bot_rule.json`).
   Staged `config/bitbrat/routing-rules/*.json`, `scripts/routing-rules-sql.js`,
   `src/__tests__/routing-rules.test.ts`, backlog. Validation: lint, typecheck, 11/11 tests.
+- **BL-011** (README runbook): staged README.md, backlog. Validation: secret-pattern scan of README clean; token SQL checked against BitBrat `documentation/guides/external-mcp-import.md` at ee2c386.

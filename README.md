@@ -16,6 +16,85 @@ relay (`src/relay/`, see [Connecting to BitBrat](#connecting-to-bitbrat)). Sprin
 reads telemetry, filters and maps each whitelisted event and relays it to BitBrat
 ([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
 
+## Runbook: game to BitBrat
+
+These steps take a fresh checkout to Star Citizen events arriving in BitBrat. Run sc-link on the PC that runs
+the game, with Windows Node 24 (see [Connecting to Star Citizen](#connecting-to-star-citizen) for why WSL2 doesn't
+work). In PowerShell, use `npm.cmd` if script execution blocks `npm`.
+
+1. **Turn on Game Telemetry in the game.** In the game options, under **Comms, FOIP, VR & ...**, turn on
+   **Game Telemetry** and copy the **Game Telemetry Passphrase**.
+2. **Pick a BitBrat.** You need a BitBrat whose api-gateway keeps `externalEvent` on `event.inject.v2` (BitBrat
+   sprint-385-934upo, branch `feature/sprint-385-934upo-preserve-raw-event-properties-`, or a later `main`), for
+   example the staging gateway or a local stack (`npm run local` in the BitBrat repo) on that branch. Without it
+   events still arrive but `externalEvent.rawPayload` is dropped.
+3. **Create a BitBrat token with `event:inject`.** The token is a random secret; BitBrat stores only its SHA-256.
+   Generate both, then insert the row with `psql` against that BitBrat's database:
+
+   ```bash
+   node -e "const c=require('crypto');const t=c.randomBytes(32).toString('base64url');console.log('token  ',t);console.log('sha256 ',c.createHash('sha256').update(t).digest('hex'))"
+   ```
+
+   ```sql
+   INSERT INTO api_tokens (id, data, permissions, created_at, updated_at)
+   VALUES ('<sha256>', '{"uid": "sc-link", "description": "sc-link relay"}'::jsonb, '["event:inject"]'::jsonb, NOW(), NOW());
+   ```
+
+   Keep the token itself only in sc-link's `.env`. The gateway caches tokens for up to 5 minutes, so reconnect
+   after changing a permission.
+4. **Load the routing rules.** Without a rule, BitBrat's event-router sends an event to `internal.router.dlq.v1`.
+   `config/bitbrat/routing-rules/` has one example rule per type: `actor.dead` goes to `llm-bot` with a prompt
+   annotation, the other five answer with a short text. Upsert them (event-router polls the table, no restart):
+
+   ```bash
+   node scripts/routing-rules-sql.js | psql "$DATABASE_URL"
+   ```
+5. **Configure sc-link.** Copy `.env.example` to `.env` and set `SC_TELEMETRY_PASSPHRASE` (step 1),
+   `BITBRAT_GATEWAY_URL` (for example `wss://<gateway-host>/ws/v1`, or `ws://localhost:<port>/ws/v1` for a local
+   stack), `BITBRAT_API_TOKEN` (step 3) and `SC_LINK_PLAYER_ID` (the id BitBrat should see for you, for example
+   `player-1`). Leave the rest at their defaults.
+6. **Run it.** `npm ci`, then `npm run build` and `npm start`. Within a few seconds you should see
+   `telemetry state streaming` (game running and in the universe or menu) and `gateway state ready`.
+7. **Play.** Each whitelisted event logs `event relayed` with its type and `correlationId`. Trace one in
+   BitBrat with `npm run brat -- fleet trace <correlationId>` (or dev MCP `fleet.trace`).
+8. **Stop** with Ctrl+C. sc-link closes the stream, sends anything still queued for up to 2 s, closes the socket,
+   logs a `final status` line and exits 0.
+
+### Reading the status line
+
+Every 60 s, and once when it stops, sc-link logs one `info` line:
+
+```
+status telemetry=streaming gateway=ready uptime=120s frames=2400 events=3 relayed=3 dropped.whitelist=0 dropped.maperror=0 dropped.resend=0 dropped.buffer=0 gateway.errors=0
+```
+
+| Field | Meaning |
+|---|---|
+| `telemetry`, `gateway` | Current connection states (tables below) |
+| `frames` | Telemetry frames received (20 per second while the game streams) |
+| `events` | Discrete game events seen in those frames |
+| `relayed` | Events handed to the gateway socket |
+| `dropped.whitelist` | Events whose type is not in `config/whitelist.yaml` |
+| `dropped.maperror` | Events sc-link could not map (malformed frame) |
+| `dropped.resend` | Events in frames the game sent again (same sequence) |
+| `dropped.buffer` | Events dropped because the in-memory queue was full during an outage |
+| `gateway.errors` | `chat.error` replies from the gateway |
+
+### Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `telemetry state waiting_for_game` with the game running | sc-link runs in WSL2, or Game Telemetry is off | Run with Windows Node; turn telemetry on (see the telemetry state table) |
+| `telemetry state auth_failed` | Wrong or regenerated passphrase | Copy the passphrase again into `.env` and restart |
+| `telemetry state stalled` now and then | Loading screens or a game hang | Nothing; sc-link reconnects |
+| `gateway state auth_failed` | Token unknown to that BitBrat, or wrong SHA-256 in `api_tokens` | Recreate the row (step 3) |
+| `gateway state fatal`, exit code 1 | The token lacks `event:inject` | Add the permission, or set `SC_LINK_GATEWAY_MODE=frame` |
+| `gateway state waiting_for_gateway` | BitBrat down or wrong URL | Start BitBrat or fix `BITBRAT_GATEWAY_URL`; events wait in memory |
+| `relayed` grows but BitBrat does nothing | No routing rule, so the event went to `internal.router.dlq.v1` | Load the rules (step 4) |
+| Event in BitBrat has no `externalEvent.rawPayload` | The gateway lacks the sprint-385 fix | Use a patched BitBrat (step 2), or `SC_LINK_GATEWAY_MODE=frame` |
+| `dropped.whitelist` grows | That type is not whitelisted | Add it to `config/whitelist.yaml` and restart |
+| `gateway.errors` grows | The gateway rejected an event; the `error` line names it | Check the gateway's message in that line |
+
 ## Connecting to Star Citizen
 
 1. In the game options, under **Comms, FOIP, VR & ...**, turn on **Game Telemetry** and copy the
@@ -105,6 +184,7 @@ npm test                  # build, then unit + component tests (add -- --coverag
 npm run test:component    # build, then component tests only (*.component.test.ts)
 npm start                 # run dist/index.js
 npm run soak:telemetry    # 1 200 mock frames through the client, checks memory (add -- --realtime for 60 s)
+npm run dev:mock          # end to end: mock game -> sc-link process -> mock gateway, scripted scenario
 bash scripts/validate.sh  # everything CI runs
 ```
 
@@ -126,13 +206,15 @@ stop relaying that event; an unknown name stops sc-link at startup.
 |------|----------|
 | `src/config/` | Environment schema and loader, whitelist loader |
 | `src/logging/` | pino logger with secret redaction, status-line formatter |
+| `src/app.ts` | Pipeline wiring, status-line timer, graceful shutdown (`src/index.ts` is the process entry) |
 | `src/telemetry/` | Proto loader, telemetry client, connection state table, backoff, frame context, state logging |
 | `src/filter/` | Event type map, whitelist filter, context builder, raw drop list, correlation ids, envelope mapper, frame processor |
 | `src/relay/` | Gateway frame builders, bounded FIFO, token bucket, gateway state table, WebSocket relay, relay logging |
 | `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`) and its Zod schema, v1 event type names |
-| `src/testing/` | Test support only (mock telemetry server, mock api-gateway, fake sockets, fixture frames, soak script); production code can't import it (lint rule) |
+| `src/testing/` | Test support only (mock telemetry server, mock api-gateway, fake sockets, fixture frames, soak script, `dev:mock` scenario); production code can't import it (lint rule) |
 | `proto/` | Star Citizen SDK `sc-5.0.5` protos, unmodified, with their licence ([SOURCE.md](proto/SOURCE.md)) |
 | `config/whitelist.yaml` | Default event whitelist |
+| `config/bitbrat/routing-rules/` | Example BitBrat routing rules, one per type; `scripts/routing-rules-sql.js` prints the SQL to load them |
 
 ## Key files
 

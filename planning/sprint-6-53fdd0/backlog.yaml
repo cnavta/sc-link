@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:48:10Z'
+  updated_at: '2026-12-30T17:48:54Z'
   status_values:
   - todo
   - in-progress
@@ -473,7 +473,7 @@ items:
 - id: BL-011
   title: README runbook from game setup to a running relay
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -486,8 +486,15 @@ items:
   - Troubleshooting covers every telemetry state (5.1) and every gateway state (5.3), the WSL2 loopback case and BitBrat's
     DLQ for an unrouted type
   - Status section describes the v1 pipeline as wired; no stale 'relay not attached' text remains
-  evidence: []
-  updated_at: '2026-12-30T17:48:10Z'
+  evidence:
+  - 'README.md ''Runbook: game to BitBrat'': telemetry on + passphrase, a patched BitBrat (sprint-385), api_tokens row with
+    event:inject (token + SHA-256 one-liner, SQL from BitBrat external-mcp-import guide), routing rules via scripts/routing-rules-sql.js
+    | psql, .env, Windows Node run, fleet trace, Ctrl+C shutdown'
+  - README.md 'Reading the status line' (every field) and 'Troubleshooting' (every telemetry and gateway state, WSL2, DLQ
+    for an unrouted type, missing rawPayload)
+  - README Status describes the wired pipeline; Development lists npm run dev:mock; Layout lists src/app.ts and config/bitbrat/routing-rules/
+    (BL-010 acceptance 4)
+  updated_at: '2026-12-30T17:48:54Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -505,10 +512,15 @@ items:
     to: in-progress
     reason: BL-005 and BL-010 done; starting the README runbook
     turn_id: REQ-005
+  - at: '2026-12-30T17:48:54Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-012
   title: Manual POC checklist in the README
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -521,7 +533,7 @@ items:
     shows waiting_for_game; stopping and restarting BitBrat recovers to ready'
   - Each row names the log line or trace output that is the evidence
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:48:54Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -534,6 +546,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:48:54Z'
+    from: todo
+    to: in-progress
+    reason: BL-011 done; starting the manual POC checklist
+    turn_id: REQ-005
 - id: BL-013
   title: architecture.yaml and technical-architecture record the wired pipeline
   priority: P1
