@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:15:43Z'
   status_values:
   - todo
   - in-progress
@@ -23,7 +23,7 @@ items:
 - id: BL-001
   title: SDK GameEventType to external.sc.* type and kind map
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -34,8 +34,11 @@ items:
     drift
   - Every GameEventType value in the vendored proto except UNSPECIFIED is mapped (test reads the enum from loadTelemetryProto)
   - GAME_EVENT_TYPE_UNSPECIFIED, an unknown name and an unknown enum number map to nothing
-  evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  evidence:
+  - src/filter/event-types.ts, src/testing/proto-enums.ts
+  - 'src/filter/event-types.test.ts: 15 tests pass (six rows, pinned to SC_EVENT_TYPES and the proto GameEventType enum, unmapped
+    values)'
+  updated_at: '2026-12-30T01:15:43Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -53,10 +56,15 @@ items:
     to: in-progress
     reason: No dependencies; starting the event type map
     turn_id: REQ-003
+  - at: '2026-12-30T01:15:43Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-002
   title: Whitelist filter with the never-relay invariant table test
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -71,7 +79,7 @@ items:
   - eventIndex keeps the original position when earlier events in the frame are dropped
   - Returns counts of events dropped by the whitelist and of unmapped events
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:15:43Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -83,6 +91,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:15:43Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done; starting the whitelist filter
     turn_id: REQ-003
 - id: BL-003
   title: Deterministic UUID v5 correlation ids
