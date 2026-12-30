@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:16:18Z'
+  updated_at: '2026-12-30T01:16:42Z'
   status_values:
   - todo
   - in-progress
@@ -108,7 +108,7 @@ items:
 - id: BL-003
   title: Deterministic UUID v5 correlation ids
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -119,8 +119,11 @@ items:
   - Same inputs give the same id; a change in session, sequence or index gives a different id (technical-architecture 7.3)
   - Ids pass uuid.validate and uuid.version is 5; sequences above 2^53 (decimal strings) are supported
   - The namespace and name encoding are recorded in architecture.yaml event-mapper.correlation_id (BL-012)
-  evidence: []
-  updated_at: '2026-12-30T01:16:18Z'
+  evidence:
+  - src/filter/correlation-id.ts (namespace 17732c56-a724-4365-bd0c-7a95383c32a3, name <linkSessionId>:<sequence>:<eventIndex>)
+  - 'src/filter/correlation-id.test.ts: 9 tests pass incl. a snapshot pinning the encoding; src/filter/__snapshots__/correlation-id.test.ts.snap'
+  - architecture.yaml components.event-mapper.correlation_id records the namespace and name format
+  updated_at: '2026-12-30T01:16:42Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -138,10 +141,15 @@ items:
     to: in-progress
     reason: Starting deterministic correlation ids
     turn_id: REQ-003
+  - at: '2026-12-30T01:16:42Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified (architecture.yaml correlation_id updated in the same commit)
+    turn_id: REQ-003
 - id: BL-004
   title: Raw section drop list over camelCase frame paths
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies: []
@@ -152,7 +160,7 @@ items:
   - An empty drop list keeps the full frame; a path that does not exist is ignored; a top-level path removes the whole sub-frame
   - The input frame is never mutated (asserted), because every event in a frame shares it
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:16:42Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -164,6 +172,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:16:42Z'
+    from: todo
+    to: in-progress
+    reason: Starting the raw drop list
     turn_id: REQ-003
 - id: BL-005
   title: Normalized context builder (technical-architecture 4.5)

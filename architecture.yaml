@@ -116,7 +116,10 @@ components:
       the event's frame goes in payload and externalEvent.metadata; the full frame, minus SC_LINK_RAW_DROP
       fields, goes in externalEvent.rawPayload.
     type_naming: external.sc.<subject>.<verb>.v1
-    correlation_id: UUID v5 of (linkSessionId, header.sequence, eventIndex), so resent frames dedupe.
+    correlation_id: >-
+      UUID v5 of the name "<linkSessionId>:<header.sequence>:<eventIndex>" in namespace
+      17732c56-a724-4365-bd0c-7a95383c32a3 (src/filter/correlation-id.ts, sprint-4-903354 P-4), so resent frames
+      dedupe. The namespace and name format must never change once events reach BitBrat.
     spec: planning/sprint-1-c8ce67/technical-architecture.md section 4
   gateway-relay:
     description: WebSocket client for the BitBrat api-gateway.
