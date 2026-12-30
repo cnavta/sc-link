@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T01:51:10Z
+  updated_at: 2026-12-30T01:51:56Z
   status_values:
     - todo
     - in-progress
@@ -63,7 +63,7 @@ items:
   - id: BL-002
     title: Frame builders for inject and frame mode
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies: []
@@ -75,8 +75,11 @@ items:
         identity.external.id, externalEvent}, metadata: {id, timestamp}} (4.4)"
       - Jest snapshots of both modes built from the 4.6 example envelope with a fixed clock
       - The input envelope is not mutated (deep-equal before and after)
-    evidence: []
-    updated_at: 2026-12-30T01:51:10Z
+    evidence:
+      - src/relay/frame-builder.ts, src/testing/example-envelope.ts (4.6 envelope helper for relay tests)
+      - "src/relay/frame-builder.test.ts: 9 tests pass; snapshots of both modes in
+        src/relay/__snapshots__/frame-builder.test.ts.snap"
+    updated_at: 2026-12-30T01:51:55Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -94,10 +97,15 @@ items:
         to: in-progress
         reason: No dependencies; starting the frame builders
         turn_id: REQ-003
+      - at: 2026-12-30T01:51:55Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-003
     title: Bounded FIFO with drop-oldest
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies: []
@@ -107,7 +115,7 @@ items:
       - push on a full FIFO drops and returns the oldest item; size never exceeds capacity (capacity 1 and 500 tested)
       - peek returns the head without removing it
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T01:51:56Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -119,6 +127,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T01:51:56Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting the FIFO
         turn_id: REQ-003
   - id: BL-004
     title: Token-bucket pacer
