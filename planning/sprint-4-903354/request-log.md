@@ -1,0 +1,43 @@
+# Request Log — sprint-4-903354
+
+## REQ-001 — 2026-12-29T23:57:13Z — Sprint start
+
+- **Human intent (Chris):** "Start a new sprint. In this sprint we are going to execute 'Sprint 4' as defined in
+  the implementation-plan.md. After initializing the new sprint, please create an Execution Plan and Trackable
+  Prioritized YAML Backlog based off of the plan, the technical-architecture.md and current state of code that
+  breaks it down into accomplishable, verifiable tasks."
+- **LLM interpretation:** Explicit sprint start (Rule S1) for the Filter and envelope mapper sprint
+  (planning/sprint-1-c8ce67/implementation-plan.md section 4). Initialize per AGENTS.md 2.2, then write
+  `execution-plan.md` and `backlog.yaml` (AGENTS.md 2.4) and stop at the approval gate. No code before approval.
+- **Baseline checks:**
+  - `origin/main` exists at 870d40f (merge of PR #5, sprint-3-88b7f0 including its completion commit). Main
+    worktree switched to `main`.
+  - Manifests of sprint-1-c8ce67, sprint-2-c04742 and sprint-3-88b7f0 are all `complete` (Rule S3 satisfied).
+- **Operations:**
+  - `git worktree add .worktrees/sprint-4-903354 claude/project-thread-055ef9` (branch at 870d40f).
+  - Created `planning/sprint-4-903354/sprint-manifest.yaml` (status `planning`) and this log.
+- **Verification:** `pwd` = `.worktrees/sprint-4-903354`; `git branch --show-current` =
+  `claude/project-thread-055ef9`; `git status --short --branch` clean before artifacts were added.
+- **Deviations recorded:** branch name (session push restriction); missing `documentation/reference/` templates.
+
+## REQ-002 — 2026-12-30T00:10:00Z — Execution plan and backlog
+
+- **Discovery, current state of code (main 870d40f):**
+  - Present: `src/types/sc-event-types.ts` (six v1 names), `src/types/internal-event-v2.ts` (subset from BitBrat
+    `ee2c386`), `src/config/whitelist.ts` (loader, `Set<ScEventType>`), config for `SC_LINK_PLAYER_ID`,
+    `SC_LINK_CHANNEL`, `SC_LINK_EGRESS_DESTINATION`, `SC_LINK_RAW_DROP`; `TelemetryClient` `frame` events with
+    `linkSessionId` and carried-over `contract`; 13 fixture frames incl. one per event type; status counters incl.
+    `droppedByWhitelist`; `jest.config.js` adds the `src/filter/` 90% gate once the folder exists.
+  - Absent (greenfield this sprint): `src/filter/`, an envelope Zod schema, fixtures for in-menu, contract,
+    unknown-location and unknown-type events and the technical-architecture 4.6 example.
+  - `npm ci && npm test` on the worktree: 21 suites, 233 tests, all pass (container Node 22.24.0; CI uses Node 24).
+  - No new dependency is needed: `uuid` 11.1.1 (v4, v5, validate) and `zod` 4.6.7 are pinned.
+- **Discovery, external facts checked 2026-12-30:**
+  - BitBrat drift check (technical-architecture 7.4): BitBrat `origin/main` is still `ee2c386`; nothing to record.
+  - Vendored proto: `ContractDetails.title`, `ContractDetails.current_objective.text`, `ActorLocation.jurisdiction`
+    (optional `LocationName`), `armistice_zone` (bool), `VehicleState.name` / `class_name` confirm the 4.5 sources.
+- **Coordinator context:** sprint 3 BL-015 (live game check) was deferred because a WSL2 run can't reach the
+  game's loopback; it stays outside this sprint.
+- **Output:** `execution-plan.md` (decisions P-1 to P-6 for the human) and `backlog.yaml` (BL-001..BL-014, all
+  `todo`, `approval: pending`).
+- **State:** sprint `planning`; waiting for Chris's approval of the plan and P-1 to P-6.

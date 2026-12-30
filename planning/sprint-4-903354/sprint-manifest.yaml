@@ -1,0 +1,27 @@
+id: sprint-4-903354
+title: "Filter and envelope mapper: whitelisted telemetry events to external.sc.* InternalEventV2"
+goal: >-
+  A pure, fully tested function that turns one telemetry event plus its frame into the exact InternalEventV2 the
+  architecture specifies, and a whitelist that drops everything else (implementation-plan.md section 4, Sprint 4
+  bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-30T00:02:00Z"
+startedAt: "2026-12-30T00:02:00Z"
+completedAt: null
+status: planning
+completionMode: null
+blockers: []
+links:
+  branch: "claude/project-thread-055ef9"
+  pr: null
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#4-sprint-4-filter-and-envelope-mapper"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for Sprint 4 of the v1 implementation plan (REQ-001).
+  Baseline: main = 870d40f (PR #5 merged sprint-3-88b7f0, including its completion commit).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-055ef9, so the worktree .worktrees/sprint-4-903354 uses that branch (from main 870d40f).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
+  follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-3-88b7f0's artifacts as the model.
+  Carried over: sprint-3 BL-015 (live game check) was deferred; it is not part of this sprint's scope.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
