@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:21:14Z'
+  updated_at: '2026-12-30T01:22:34Z'
   status_values:
   - todo
   - in-progress
@@ -417,7 +417,7 @@ items:
 - id: BL-010
   title: Frame processor with per-event error handling and counters
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -432,8 +432,12 @@ items:
   - droppedByWhitelist counts whitelist drops; a new mapErrors status counter counts mapping failures (P-2) and appears in
     the status line
   - Neither secret appears in the error line when the config holds them (capture-stream test)
-  evidence: []
-  updated_at: '2026-12-30T01:21:14Z'
+  evidence:
+  - src/filter/frame-processor.ts; mapErrors counter and dropped.maperror in src/logging/status-line.ts (P-2)
+  - 'src/filter/frame-processor.test.ts: 9 tests pass (schema-valid output, whitelist drops counted, unmapped at debug, malformed
+    frame -> one error per event and no throw, one failing event leaves the others mapped, non-list events, secrets scrubbed
+    from error lines); src/filter/ line coverage 100%'
+  updated_at: '2026-12-30T01:22:34Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -451,10 +455,15 @@ items:
     to: in-progress
     reason: BL-002 and BL-008 done; starting the frame processor
     turn_id: REQ-003
+  - at: '2026-12-30T01:22:34Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-011
   title: Wire the filter and mapper into npm start (nothing sent)
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -467,7 +476,7 @@ items:
     droppedByWhitelist; a resend is still dropped before mapping'
   - Spawned dist/index.js with no game still logs waiting_for_game and exits 0 on SIGTERM (existing component test passes)
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:22:34Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -479,6 +488,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:22:34Z'
+    from: todo
+    to: in-progress
+    reason: BL-010 done; starting the npm start wiring
     turn_id: REQ-003
 - id: BL-012
   title: Document the filter and mapper decisions

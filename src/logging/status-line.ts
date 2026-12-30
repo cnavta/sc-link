@@ -7,6 +7,8 @@ export interface StatusCounters {
   eventsSeen: number;
   relayed: number;
   droppedByWhitelist: number;
+  /** Events dropped because mapping them failed (technical-architecture 5.2, sprint-4-903354 P-2). */
+  mapErrors: number;
   droppedAsResend: number;
   droppedByBuffer: number;
   gatewayErrors: number;
@@ -32,6 +34,7 @@ export function emptyCounters(): StatusCounters {
     eventsSeen: 0,
     relayed: 0,
     droppedByWhitelist: 0,
+    mapErrors: 0,
     droppedAsResend: 0,
     droppedByBuffer: 0,
     gatewayErrors: 0,
@@ -50,6 +53,7 @@ export function formatStatusLine(snapshot: StatusSnapshot): StatusLine {
     `events=${c.eventsSeen}`,
     `relayed=${c.relayed}`,
     `dropped.whitelist=${c.droppedByWhitelist}`,
+    `dropped.maperror=${c.mapErrors}`,
     `dropped.resend=${c.droppedAsResend}`,
     `dropped.buffer=${c.droppedByBuffer}`,
     `gateway.errors=${c.gatewayErrors}`,
