@@ -90,3 +90,5 @@ Per-item commits below; each lists staged scope and validation.
   Status, backlog. Validation: typecheck, lint, build, full suite 549/549 pass.
 - **BL-004** (graceful shutdown): staged `src/app.ts`, `src/app{,.component}.test.ts`, backlog. Validation:
   typecheck, lint, build, app unit/component 27/27 and index component pass.
+- **BL-005** (status line): staged `src/app.ts`, `src/app.test.ts`, `src/logging/status-line.ts` (comment),
+  backlog. Validation: typecheck, lint, build, app/logging 41/41, component run with `--detectOpenHandles` clean.

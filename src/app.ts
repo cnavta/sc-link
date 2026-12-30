@@ -4,7 +4,7 @@ import { ConfigError, loadConfig } from './config/load-config';
 import { WhitelistError, loadWhitelist } from './config/whitelist';
 import { createLogger } from './logging/logger';
 import type { Config } from './config/schema';
-import { emptyCounters, type StatusCounters } from './logging/status-line';
+import { emptyCounters, formatStatusLine, type StatusCounters } from './logging/status-line';
 import { TelemetryClient, grpcStreamFactory, type StreamFactory } from './telemetry/telemetry-client';
 import { attachTelemetryLogging } from './telemetry/telemetry-log';
 import { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
@@ -18,6 +18,8 @@ export { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 type Signal = 'SIGINT' | 'SIGTERM';
 /** Longest the shutdown waits for queued events to reach the gateway (technical-architecture 5, entry row). */
 export const SHUTDOWN_FLUSH_MS = 2_000;
+/** Status line period (technical-architecture 5.4). */
+export const STATUS_INTERVAL_MS = 60_000;
 const SHUTDOWN_SIGNALS: Signal[] = ['SIGINT', 'SIGTERM'];
 
 export interface AppDeps {
@@ -40,6 +42,8 @@ export interface AppDeps {
   gatewaySocketFactory?: SocketFactory;
   /** Shorter relay waits for tests; defaults are the technical-architecture 5.3 values. */
   relayTimings?: Partial<RelayTimings>;
+  /** Status line period for tests; defaults to STATUS_INTERVAL_MS (no env var, sprint-6-53fdd0 P-2). */
+  statusIntervalMs?: number;
 }
 
 export interface RunningApp {
@@ -135,13 +139,28 @@ export function startApp(deps: AppDeps): RunningApp {
     }
   });
 
+  // Status line (technical-architecture 5.4, sprint-6-53fdd0 P-2): every 60 s at info, and once more when stopping.
+  const startedAt = Date.now();
+  const logStatus = (final: boolean) => {
+    const line = formatStatusLine({
+      telemetryState: telemetry.state ?? 'idle',
+      gatewayState: relay.state ?? 'idle',
+      counters,
+      uptimeMs: Date.now() - startedAt,
+    });
+    logger.info({ ...line.fields, ...(final ? { final: true } : {}) }, final ? `final ${line.msg}` : line.msg);
+  };
+  const statusTimer = setInterval(() => logStatus(false), deps.statusIntervalMs ?? STATUS_INTERVAL_MS);
+
   /**
-   * One shutdown path (sprint-6-53fdd0 P-3, P-4). Order: stop telemetry (no new events), flush the FIFO for at most
-   * SHUTDOWN_FLUSH_MS while the gateway is ready (skipped on fatal), close the socket, exit. A second signal
+   * One shutdown path (sprint-6-53fdd0 P-3, P-4). Order: stop the status timer and telemetry (no new events), flush
+   * the FIFO for at most SHUTDOWN_FLUSH_MS while the gateway is ready (skipped on fatal), close the socket, log the
+   * final status line, exit. A second signal
    * while stopping is ignored; the flush limit bounds the wait.
    */
   let shuttingDown = false;
   const shutdown = async (exitCode: number, flush: boolean) => {
+    clearInterval(statusTimer);
     await telemetry.stop().catch(() => undefined);
     if (flush) {
       const { sent, left } = await relay.flush(SHUTDOWN_FLUSH_MS);
@@ -152,6 +171,7 @@ export function startApp(deps: AppDeps): RunningApp {
       }
     }
     await relay.stop().catch(() => undefined);
+    logStatus(true);
     finish(exitCode);
   };
   const onSignal = (signal: Signal) => {

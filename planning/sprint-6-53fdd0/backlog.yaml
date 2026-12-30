@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:38:20Z'
+  updated_at: '2026-12-30T17:39:08Z'
   status_values:
   - todo
   - in-progress
@@ -198,7 +198,7 @@ items:
 - id: BL-005
   title: Status line every 60 s and a final status line on stop
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -210,8 +210,13 @@ items:
   - One final status line is logged when the app stops, on signal and on fatal (P-2)
   - The timer is cleared on stop; the component run with --detectOpenHandles reports no open handle
   - No new environment variable; the interval is injectable through AppDeps for tests only
-  evidence: []
-  updated_at: '2026-12-30T17:38:20Z'
+  evidence:
+  - 'src/app.ts (STATUS_INTERVAL_MS = 60000 timer, final status line with final: true on signal and fatal, timer cleared
+    first on stop; AppDeps.statusIntervalMs for tests)'
+  - 'src/app.test.ts: 4 new status-line tests pass (60 s and 120 s with every counter, final line once and no timers left,
+    final line on fatal, shorter test interval)'
+  - 'npx jest --selectProjects component --detectOpenHandles: all pass, no open handle'
+  updated_at: '2026-12-30T17:39:08Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -229,10 +234,15 @@ items:
     to: in-progress
     reason: BL-004 done; starting the status line
     turn_id: REQ-005
+  - at: '2026-12-30T17:39:08Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-006
   title: Secrets never appear across the wired pipeline
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -245,7 +255,7 @@ items:
     fatal, a status line and shutdown
   - Neither the passphrase nor the token appears in any captured line or error message
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:39:08Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -258,6 +268,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:39:08Z'
+    from: todo
+    to: in-progress
+    reason: BL-003 to BL-005 done; starting the wired-pipeline secrets tests
+    turn_id: REQ-005
 - id: BL-007
   title: dev:mock harness runs sc-link as a child process between the two mocks
   priority: P0

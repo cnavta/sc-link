@@ -344,3 +344,82 @@ describe('startApp graceful shutdown (sprint-6-53fdd0 BL-004)', () => {
     expect(exit).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('startApp status line (sprint-6-53fdd0 BL-005)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const statusLines = (out: CaptureStream) => out.records().filter((r) => String(r.msg).startsWith('status '));
+
+  it('logs the status line at info every 60 s with both states, uptime and every counter', async () => {
+    const { app, signals, out, transport } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
+    jest.advanceTimersByTime(59_999);
+    expect(statusLines(out)).toHaveLength(0);
+    jest.advanceTimersByTime(1);
+    expect(statusLines(out)).toHaveLength(1);
+    const [first] = statusLines(out);
+    expect(first).toMatchObject({
+      level: 30,
+      status: {
+        telemetry: 'stalled',
+        gateway: expect.any(String),
+        uptimeSec: 60,
+        frames: 1,
+        eventsSeen: 1,
+        relayed: 0,
+        droppedByWhitelist: 0,
+        mapErrors: 0,
+        droppedAsResend: 0,
+        droppedByBuffer: 0,
+        gatewayErrors: 0,
+      },
+    });
+    expect(String(first!.msg)).toContain('frames=1 events=1 relayed=0');
+    jest.advanceTimersByTime(60_000);
+    expect(statusLines(out)).toHaveLength(2);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('logs one final status line when stopping on a signal, then no more', async () => {
+    const { app, signals, out } = run(validEnv());
+    signals.emit('SIGTERM');
+    await app.stopped;
+    const finals = out.records().filter((r) => String(r.msg).startsWith('final status '));
+    expect(finals).toEqual([expect.objectContaining({ level: 30, final: true, status: expect.objectContaining({ telemetry: 'stopped', gateway: 'stopped' }) })]);
+    jest.advanceTimersByTime(120_000);
+    expect(statusLines(out)).toHaveLength(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('logs the final status line on relay fatal too', async () => {
+    const { app, gateway, out } = run(validEnv());
+    gateway.last().open();
+    gateway.last().ready([]);
+    await expect(app.stopped).resolves.toBe(1);
+    expect(out.records().filter((r) => String(r.msg).startsWith('final status '))).toHaveLength(1);
+  });
+
+  it('accepts a shorter interval for tests', async () => {
+    const out = new CaptureStream();
+    const signals = new EventEmitter();
+    const transport = new FakeTelemetryTransport();
+    const app = startApp({
+      env: validEnv(),
+      cwd: '/nonexistent-cwd',
+      envFile: null,
+      signals: signals as unknown as { once(e: 'SIGINT' | 'SIGTERM', l: () => void): unknown },
+      exit: () => undefined,
+      writeError: () => undefined,
+      logDestination: out,
+      telemetryTransport: () => transport.factory,
+      gatewaySocketFactory: fakeSocketFactory().factory,
+      statusIntervalMs: 1_000,
+    });
+    jest.advanceTimersByTime(3_000);
+    expect(statusLines(out)).toHaveLength(3);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+});
