@@ -11,8 +11,9 @@ on its whitelist, and sends the rest to BitBrat over a WebSocket (`/ws/v1`).
 In development (v1 POC). Sprint 2 built the foundation (configuration, logging, vendored SDK protos, tests, CI).
 Sprint 3 added the telemetry client: `npm start` connects to the game's telemetry stream and reconnects through
 every documented failure. Sprint 4 added the whitelist filter and envelope mapper: each whitelisted event becomes
-a BitBrat InternalEventV2 (see [Relayed events](#relayed-events)), logged at `debug`, but nothing is sent to
-BitBrat yet. The gateway relay arrives in sprint 5
+a BitBrat InternalEventV2 (see [Relayed events](#relayed-events)), logged at `debug`. Sprint 5 added the gateway
+relay (`src/relay/`, see [Connecting to BitBrat](#connecting-to-bitbrat)), tested against a mock gateway; `npm
+start` doesn't attach it yet, so nothing is sent to BitBrat until sprint 6 wires the pipeline
 ([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
 
 ## Connecting to Star Citizen
@@ -41,6 +42,27 @@ passphrase off loopback and logs a warning.
 
 Each state is logged once when it starts, not on every retry. Set `LOG_LEVEL=debug` to see each frame and
 retry.
+
+## Connecting to BitBrat
+
+sc-link opens one WebSocket to `BITBRAT_GATEWAY_URL` (`ws(s)://host:port/ws/v1`) with
+`Authorization: Bearer <BITBRAT_API_TOKEN>`. The token is an `api_tokens` row in BitBrat. In the default
+`SC_LINK_GATEWAY_MODE=inject` it must carry the `event:inject` permission, because sc-link sends each event as
+`event.inject.v2`; `SC_LINK_GATEWAY_MODE=frame` needs no special permission. Prefer `wss://`: sc-link warns at
+startup when the token would travel over plain `ws://` to a host that is not this machine.
+
+| Gateway state | Meaning | What to do |
+|---|---|---|
+| `connecting` | Opening the socket, waiting for `connection.ready` | Nothing |
+| `ready` | Connected; events are sent, at most `SC_LINK_MAX_EVENTS_PER_SEC` (10) per second | Nothing |
+| `waiting_for_gateway` | Unreachable, the connection dropped, no `connection.ready` within 10 s, or no pong for 15 s | Start BitBrat or check the URL; sc-link retries with backoff (1 s up to 30 s) |
+| `auth_failed` | The gateway answered 401 | Fix `BITBRAT_API_TOKEN`; sc-link retries every 60 s |
+| `fatal` | `inject` mode and the token lacks `event:inject` | Add the permission or switch to `frame` mode; sc-link stops (exit code 1) |
+
+While the gateway is unavailable, events wait in memory (`SC_LINK_BUFFER_SIZE`, 500); when full, the oldest are
+dropped and counted. An event written just before a connection drops can be lost, because the gateway sends no
+acknowledgement (at most once). A `chat.error` from the gateway for an event is logged with its `correlationId`
+and not retried.
 
 ## Relayed events
 
@@ -106,8 +128,9 @@ stop relaying that event; an unknown name stops sc-link at startup.
 | `src/logging/` | pino logger with secret redaction, status-line formatter |
 | `src/telemetry/` | Proto loader, telemetry client, connection state table, backoff, frame context, state logging |
 | `src/filter/` | Event type map, whitelist filter, context builder, raw drop list, correlation ids, envelope mapper, frame processor |
+| `src/relay/` | Gateway frame builders, bounded FIFO, token bucket, gateway state table, WebSocket relay, relay logging |
 | `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`) and its Zod schema, v1 event type names |
-| `src/testing/` | Test support only (mock telemetry server, fixture frames, soak script); production code can't import it (lint rule) |
+| `src/testing/` | Test support only (mock telemetry server, mock api-gateway, fake sockets, fixture frames, soak script); production code can't import it (lint rule) |
 | `proto/` | Star Citizen SDK `sc-5.0.5` protos, unmodified, with their licence ([SOURCE.md](proto/SOURCE.md)) |
 | `config/whitelist.yaml` | Default event whitelist |
 

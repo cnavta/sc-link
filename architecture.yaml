@@ -153,6 +153,26 @@ components:
       frame: >-
         Fallback (SC_LINK_GATEWAY_MODE=frame). Sends {type, payload, metadata: {id}}; the gateway builds the
         envelope, so identity and externalEvent travel inside payload.
+    implementation: >-
+      src/relay/ (sprint-5-f6d469): frame-builder.ts (4.3 / 4.4 frames, metadata.id = correlationId), fifo.ts
+      (bounded drop-oldest), token-bucket.ts, gateway-state.ts (pure transition table), gateway-client.ts
+      (GatewayRelay, ws with an injectable socket factory), relay-log.ts (state lines and counters). Tested against
+      src/testing/mock-gateway.ts, which mirrors BitBrat api-gateway.ts at ee2c386. Not attached to npm start until
+      sprint 6 (sprint-5 P-2).
+    states: >-
+      connecting (socket opening or waiting for connection.ready), ready, waiting_for_gateway (refused, closed,
+      no connection.ready within 10 s (P-5), no pong by the next 15 s ping (P-6); shared backoff 1 s to 30 s, x2,
+      +/-20% jitter from src/telemetry/backoff.ts, reset on ready (P-1)), auth_failed (HTTP 401 on upgrade; fixed
+      60 s), fatal (inject mode and connection.ready lacks event:inject; the relay emits fatal with exit code 1 and
+      the entry point exits, P-3), stopped. One log line per real state change.
+    sending: >-
+      One FIFO of SC_LINK_BUFFER_SIZE envelopes; events leave it only while ready, through a capacity-1 token bucket
+      at SC_LINK_MAX_EVENTS_PER_SEC (P-4). relayed counts frames handed to ws.send without a callback error (P-7).
+      {type:'heartbeat'} every 30 s and a WS ping every 15 s while ready. chat.error is matched to the last 1 000
+      sent ids by metadata.id, logged and counted in gatewayErrors, never resent; unmatched ones are logged at warn
+      and counted too. Every other inbound frame is logged at debug and ignored.
+    delivery: >-
+      At most once across a socket drop (no gateway ack); events still queued survive reconnects in order.
     notes:
       - Each whitelisted type needs a matching BitBrat event-router rule, or the event goes to internal.router.dlq.v1.
       - The gateway sends no success ack and has no app-level rate limit; sc-link must pace itself.

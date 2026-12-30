@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T02:02:35Z
+  updated_at: 2026-12-30T02:03:15Z
   status_values:
     - todo
     - in-progress
@@ -603,7 +603,7 @@ items:
   - id: BL-014
     title: Document the relay
     priority: P1
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -613,8 +613,13 @@ items:
       - architecture.yaml components.gateway-relay records implementation paths, states, timings and decisions P-1 to P-7
       - technical-architecture 5.3 records the ready timeout, ping interval, pacing capacity and the relayed definition
       - README explains gateway connection states and that inject mode needs a token with event:inject
-    evidence: []
-    updated_at: 2026-12-30T02:02:35Z
+    evidence:
+      - "architecture.yaml components.gateway-relay: implementation, states, sending, delivery (P-1 to P-7)"
+      - "planning/sprint-1-c8ce67/technical-architecture.md 5.3: values fixed in sprint 5 (ready timeout, ping, bucket
+        capacity, relayed, fatal)"
+      - "README.md: Connecting to BitBrat (token and event:inject, ws:// warning, gateway state table, buffer and
+        at-most-once), status and layout updated; architecture.yaml parses"
+    updated_at: 2026-12-30T02:03:15Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -632,10 +637,15 @@ items:
         to: in-progress
         reason: BL-013 done; starting the documentation
         turn_id: REQ-003
+      - at: 2026-12-30T02:03:15Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-015
     title: "Validation: relay component tests in test:component and the sprint script"
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -648,7 +658,7 @@ items:
         scripts/validate.sh, and passes
       - CI (validate workflow) is green on the pushed branch
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T02:03:15Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -660,6 +670,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T02:03:15Z
+        from: todo
+        to: in-progress
+        reason: BL-014 done; starting validation
         turn_id: REQ-003
   - id: BL-016
     title: Verification, retro, learnings, publication and sprint index

@@ -246,6 +246,8 @@ Any other gRPC status is treated like `waiting_for_game` and logged with its cod
 | Inbound frames | Any other frame (for example a reply routed back to the connection) is logged at `debug` and ignored in v1. |
 | Transport security | `wss://` recommended. `ws://` is allowed for a LAN POC; sc-link logs a warning when the token is sent over `ws://` to a host that is not loopback. |
 
+Values fixed in sprint-5-f6d469 (P-3 to P-7), where this table left them open: no `connection.ready` within 10 s of the socket opening closes it and backs off; a WS ping goes out every 15 s and a socket with no pong by the next ping is terminated (dead within 30 s), separately from the 30 s `heartbeat` frame; the token bucket has capacity 1, so no second carries more than the rate; `relayed` counts frames handed to `ws.send` without a callback error; a missing `event:inject` makes the relay emit `fatal` with exit code 1, and the entry point performs the exit. Implementation: `src/relay/`, documented in `architecture.yaml` `components.gateway-relay`.
+
 ### 5.4 Observability
 
 | Signal | Design |
