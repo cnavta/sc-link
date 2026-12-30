@@ -1,0 +1,57 @@
+{
+  "header": {
+    "sequence": "221",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+      "playerName": "FixturePilot",
+      "location": {
+        "hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.crusader",
+            "displayName": "Crusader"
+          },
+          {
+            "id": "stanton.crusader.orison",
+            "displayName": "Orison"
+          }
+        ],
+        "jurisdiction": {
+          "id": "crusader-industries",
+          "displayName": "Crusader Industries"
+        },
+        "armisticeZone": true
+      },
+      "trackedContract": {
+        "revision": 4,
+        "details": {
+          "contractId": "contract-0002",
+          "title": "Fixture Recovery",
+          "giverName": "Fixture Giver",
+          "currentObjective": {
+            "text": "Recover the fixture crate"
+          },
+          "objectivesCompleted": 0,
+          "objectivesTotal": 2
+        }
+      }
+    }
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_DOWNED"
+      }
+    ]
+  }
+}

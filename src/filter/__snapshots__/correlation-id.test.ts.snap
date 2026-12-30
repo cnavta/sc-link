@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`correlationId (technical-architecture 4.2, 7.3) pins the encoding and namespace (a change would break dedupe in BitBrat) 1`] = `"348dbd10-787b-5f4d-9fc2-bcd31a645077"`;

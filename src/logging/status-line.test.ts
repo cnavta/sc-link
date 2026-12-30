@@ -11,6 +11,7 @@ describe('status line', () => {
         eventsSeen: 7,
         relayed: 5,
         droppedByWhitelist: 1,
+        mapErrors: 3,
         droppedAsResend: 1,
         droppedByBuffer: 0,
         gatewayErrors: 2,
@@ -18,7 +19,7 @@ describe('status line', () => {
     });
     expect(line.msg).toBe(
       'status telemetry=streaming gateway=ready uptime=61s frames=1200 events=7 relayed=5 ' +
-        'dropped.whitelist=1 dropped.resend=1 dropped.buffer=0 gateway.errors=2',
+        'dropped.whitelist=1 dropped.maperror=3 dropped.resend=1 dropped.buffer=0 gateway.errors=2',
     );
     expect(line.fields.status).toEqual({
       telemetry: 'streaming',
@@ -28,6 +29,7 @@ describe('status line', () => {
       eventsSeen: 7,
       relayed: 5,
       droppedByWhitelist: 1,
+      mapErrors: 3,
       droppedAsResend: 1,
       droppedByBuffer: 0,
       gatewayErrors: 2,

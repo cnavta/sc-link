@@ -1,0 +1,17 @@
+{
+  "header": {
+    "sequence": "220",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_FRONT_END",
+    "menuOpen": true
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_SPAWN"
+      }
+    ]
+  }
+}

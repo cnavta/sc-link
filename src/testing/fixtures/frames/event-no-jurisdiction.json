@@ -1,0 +1,31 @@
+{
+  "header": {
+    "sequence": "223",
+    "gameTimeUnixMs": "1767038400000"
+  },
+  "game": {
+    "state": "GAME_STATE_IN_GAME",
+    "gameMode": "SC_Default"
+  },
+  "actor": {
+    "state": {
+      "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+      "playerName": "FixturePilot",
+      "location": {
+        "hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          }
+        ]
+      }
+    }
+  },
+  "events": {
+    "events": [
+      {
+        "type": "GAME_EVENT_TYPE_ACTOR_DEAD"
+      }
+    ]
+  }
+}

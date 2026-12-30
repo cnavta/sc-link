@@ -9,9 +9,11 @@ on its whitelist, and sends the rest to BitBrat over a WebSocket (`/ws/v1`).
 ## Status
 
 In development (v1 POC). Sprint 2 built the foundation (configuration, logging, vendored SDK protos, tests, CI).
-Sprint 3 added the telemetry client: `npm start` connects to the game's telemetry stream, reconnects through
-every documented failure and counts frames, but nothing is relayed to BitBrat yet. The filter, mapper and
-relay arrive in sprints 4 and 5 ([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
+Sprint 3 added the telemetry client: `npm start` connects to the game's telemetry stream and reconnects through
+every documented failure. Sprint 4 added the whitelist filter and envelope mapper: each whitelisted event becomes
+a BitBrat InternalEventV2 (see [Relayed events](#relayed-events)), logged at `debug`, but nothing is sent to
+BitBrat yet. The gateway relay arrives in sprint 5
+([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
 
 ## Connecting to Star Citizen
 
@@ -39,6 +41,34 @@ passphrase off loopback and logs a warning.
 
 Each state is logged once when it starts, not on every retry. Set `LOG_LEVEL=debug` to see each frame and
 retry.
+
+## Relayed events
+
+Star Citizen sends six discrete events, each with no data but its type. sc-link turns each whitelisted one into
+an InternalEventV2 and takes everything else from the frame it arrived in:
+
+| Game event | BitBrat `type` | `kind` |
+|---|---|---|
+| `GAME_EVENT_TYPE_ACTOR_SPAWN` | `external.sc.actor.spawned.v1` | `actor_spawn` |
+| `GAME_EVENT_TYPE_ACTOR_DEAD` | `external.sc.actor.dead.v1` | `actor_dead` |
+| `GAME_EVENT_TYPE_ACTOR_DOWNED` | `external.sc.actor.downed.v1` | `actor_downed` |
+| `GAME_EVENT_TYPE_ACTOR_RESPAWN` | `external.sc.actor.respawned.v1` | `actor_respawn` |
+| `GAME_EVENT_TYPE_ACTOR_ENTER_SEAT` | `external.sc.seat.entered.v1` | `actor_enter_seat` |
+| `GAME_EVENT_TYPE_ACTOR_LEAVE_SEAT` | `external.sc.seat.left.v1` | `actor_leave_seat` |
+
+- `identity.external.id` is always `SC_LINK_PLAYER_ID`; the in-game name only becomes `displayName`.
+- `payload` (and `externalEvent.metadata`) holds a small context: `kind`, `player.name`, `game.state`/`mode`,
+  `location.path`/`ids`/`jurisdiction`/`armistice`, `actor.locomotion`/`seat`/`operatorMode`,
+  `vehicle.name`/`className`, `contract.title`/`objective`, `frame.sequence`/`gameTime`. A key is left out
+  when the game didn't send it. Enums lose their prefix (`ON_FOOT`, not `ACTOR_LOCOMOTION_STATE_ON_FOOT`).
+- `externalEvent.rawPayload` holds the event and the whole frame. To leave fields out, list their paths in
+  `SC_LINK_RAW_DROP`, comma separated, in the decoded camelCase spelling: `actor.state.uecBalance,game.debug`.
+- `correlationId` is a UUID v5 of the connection, the frame's sequence and the event's position, so a resent
+  frame gets the same id and BitBrat drops the copy.
+
+A full example is pinned as a snapshot in `src/filter/__snapshots__/envelope-snapshot.test.ts.snap`. A frame
+sc-link can't map (no sequence or game time) logs one error and is counted as `dropped.maperror` in the status
+line; the stream keeps going.
 
 ## Development
 
@@ -75,7 +105,8 @@ stop relaying that event; an unknown name stops sc-link at startup.
 | `src/config/` | Environment schema and loader, whitelist loader |
 | `src/logging/` | pino logger with secret redaction, status-line formatter |
 | `src/telemetry/` | Proto loader, telemetry client, connection state table, backoff, frame context, state logging |
-| `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`), v1 event type names |
+| `src/filter/` | Event type map, whitelist filter, context builder, raw drop list, correlation ids, envelope mapper, frame processor |
+| `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`) and its Zod schema, v1 event type names |
 | `src/testing/` | Test support only (mock telemetry server, fixture frames, soak script); production code can't import it (lint rule) |
 | `proto/` | Star Citizen SDK `sc-5.0.5` protos, unmodified, with their licence ([SOURCE.md](proto/SOURCE.md)) |
 | `config/whitelist.yaml` | Default event whitelist |

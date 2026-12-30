@@ -9,6 +9,7 @@
 #      waiting_for_game, SIGTERM, expect exit 0
 #   8. config check: start with required variables unset, expect exit 1 naming each one
 #   9. secret scan of tracked files
+#  10. (with 4) the src/filter/ 90% line-coverage gate is enforced (sprint 4)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -24,6 +25,15 @@ npm run build
 echo "🔎 Type-checking and linting..."
 npm run typecheck
 npm run lint
+
+echo "🎯 Checking the src/filter/ coverage gate is enforced (90% lines)..."
+node -e '
+const c = require("./jest.config.js").coverageThreshold || {};
+const filter = c["./src/filter/"];
+if (!filter || filter.lines !== 90) { console.error("❌ src/filter/ 90% line threshold missing from jest.config.js"); process.exit(1); }
+if (!c.global || c.global.lines !== 85) { console.error("❌ global 85% line threshold missing from jest.config.js"); process.exit(1); }
+console.log("   global 85%, src/filter/ 90% (lines)");
+'
 
 echo "🧪 Running unit and component tests with coverage..."
 npx jest --coverage --ci

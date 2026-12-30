@@ -4,6 +4,8 @@ import { CaptureStream } from './testing/capture-stream';
 import { FakeTelemetryTransport } from './testing/fake-telemetry-transport';
 import { loadFixture, withSequence } from './testing/fixtures';
 import { startApp } from './app';
+import type { InternalEventV2 } from './types/internal-event-v2';
+import { internalEventV2Schema } from './types/internal-event-v2.schema';
 
 const PASSPHRASE = 'pp-SECRET-entry-test';
 const TOKEN = 'tok-SECRET-entry-test';
@@ -18,6 +20,7 @@ const validEnv = (): NodeJS.ProcessEnv => ({
 });
 
 function run(env: NodeJS.ProcessEnv) {
+  const mapped: InternalEventV2[] = [];
   const transport = new FakeTelemetryTransport();
   const transportFor = jest.fn(() => transport.factory);
   const signals = new EventEmitter();
@@ -33,8 +36,9 @@ function run(env: NodeJS.ProcessEnv) {
     writeError: (t) => errors.push(t),
     logDestination: out,
     telemetryTransport: transportFor,
+    onEvent: (e) => mapped.push(e),
   });
-  return { app, signals, exit, errors, out, transport, transportFor };
+  return { app, signals, exit, errors, out, transport, transportFor, mapped };
 }
 
 describe('startApp', () => {
@@ -128,5 +132,71 @@ describe('startApp telemetry wiring (P-2)', () => {
     await expect(app.stopped).resolves.toBe(1);
     expect(transportFor).not.toHaveBeenCalled();
     expect(app.telemetry).toBeUndefined();
+  });
+});
+
+describe('startApp filter and mapper wiring (sprint-4-903354 P-1)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const ONLY_DEAD = path.resolve(__dirname, 'testing', 'fixtures', 'whitelist-only-dead.yaml');
+
+  it('maps a whitelisted event, logs it at debug only and sends nothing', async () => {
+    const { app, signals, out, transport, mapped } = run({ ...validEnv(), LOG_LEVEL: 'debug', SC_LINK_CHANNEL: 'org' });
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
+    expect(mapped).toHaveLength(1);
+    expect(internalEventV2Schema.safeParse(mapped[0]).success).toBe(true);
+    expect(mapped[0]).toMatchObject({
+      type: 'external.sc.actor.dead.v1',
+      identity: { external: { id: 'player-1' } },
+      ingress: { channel: 'org' },
+    });
+    const lines = out.records().filter((r) => r.msg === 'telemetry event mapped');
+    expect(lines).toEqual([
+      expect.objectContaining({ level: 20, event: { type: 'external.sc.actor.dead.v1', correlationId: mapped[0]!.correlationId } }),
+    ]);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('logs no mapped line at info', async () => {
+    const { app, signals, out, transport, mapped } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('event-two'), 1));
+    expect(mapped).toHaveLength(2);
+    expect(out.records().filter((r) => r.msg === 'telemetry event mapped')).toEqual([]);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('counts a non-whitelisted event as droppedByWhitelist', async () => {
+    const { app, signals, transport, mapped } = run({ ...validEnv(), SC_LINK_WHITELIST: ONLY_DEAD });
+    transport.last.cb.onFrame(withSequence(loadFixture('event-two'), 1));
+    expect(mapped.map((e) => e.type)).toEqual(['external.sc.actor.dead.v1']);
+    expect(app.counters).toMatchObject({ droppedByWhitelist: 1, mapErrors: 0 });
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('drops a resent frame before mapping', async () => {
+    const { app, signals, transport, mapped } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 5));
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 5));
+    expect(mapped).toHaveLength(1);
+    expect(app.counters).toMatchObject({ droppedAsResend: 1 });
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('a malformed frame is counted as a map error and the client keeps streaming', async () => {
+    const { app, signals, transport, mapped } = run(validEnv());
+    const frame = withSequence(loadFixture('event-actor-dead'), 6);
+    delete frame.header!.gameTimeUnixMs;
+    transport.last.cb.onFrame(frame);
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 7));
+    expect(mapped).toHaveLength(1);
+    expect(app.counters?.mapErrors).toBe(1);
+    expect(app.telemetry?.state).toBe('streaming');
+    signals.emit('SIGTERM');
+    await app.stopped;
   });
 });

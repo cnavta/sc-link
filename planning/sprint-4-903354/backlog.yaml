@@ -1,0 +1,640 @@
+# Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-4-903354-backlog
+  updated_at: '2026-12-30T01:36:37Z'
+  status_values:
+  - todo
+  - in-progress
+  - blocked
+  - done
+  - deferred
+  - cancelled
+  approval_values:
+  - not-required
+  - pending
+  - approved
+sprint:
+  id: sprint-4-903354
+  goal: A pure, fully tested function that turns one telemetry event plus its frame into the exact InternalEventV2 the architecture
+    specifies, and a whitelist that drops everything else.
+  status: complete
+  wip_limit: 1
+items:
+- id: BL-001
+  title: SDK GameEventType to external.sc.* type and kind map
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - src/filter/event-types.ts maps each of the six GAME_EVENT_TYPE_* names to the technical-architecture 4.1 type and kind
+  - The set of mapped types equals SC_EVENT_TYPES (test), so the map and architecture.yaml event-filter.v1_whitelist cannot
+    drift
+  - Every GameEventType value in the vendored proto except UNSPECIFIED is mapped (test reads the enum from loadTelemetryProto)
+  - GAME_EVENT_TYPE_UNSPECIFIED, an unknown name and an unknown enum number map to nothing
+  evidence:
+  - src/filter/event-types.ts, src/testing/proto-enums.ts
+  - 'src/filter/event-types.test.ts: 15 tests pass (six rows, pinned to SC_EVENT_TYPES and the proto GameEventType enum, unmapped
+    values)'
+  updated_at: '2026-12-30T01:15:43Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: in-progress
+    reason: No dependencies; starting the event type map
+    turn_id: REQ-003
+  - at: '2026-12-30T01:15:43Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-002
+  title: Whitelist filter with the never-relay invariant table test
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-001
+  blocked_reason: null
+  acceptance:
+  - src/filter/whitelist.ts selectEvents(frame, whitelist) returns only events whose type is both mapped and whitelisted,
+    each with its eventIndex in the frame list and its mapping
+  - A frame without events (or with an empty list) returns at once with nothing selected
+  - 'Table test (technical-architecture 7.3): six types x whitelisted/not, plus UNSPECIFIED, an unknown name and an unknown
+    number; only mapped and whitelisted types are selected'
+  - eventIndex keeps the original position when earlier events in the frame are dropped
+  - Returns counts of events dropped by the whitelist and of unmapped events
+  evidence:
+  - src/filter/whitelist.ts
+  - 'src/filter/whitelist.test.ts: 21 tests pass (6 types x whitelisted/not table, UNSPECIFIED/unknown name/unknown number/missing
+    type, no-events hot path, stable eventIndex, counts)'
+  updated_at: '2026-12-30T01:16:18Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:15:43Z'
+    from: todo
+    to: in-progress
+    reason: BL-001 done; starting the whitelist filter
+    turn_id: REQ-003
+  - at: '2026-12-30T01:16:18Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-003
+  title: Deterministic UUID v5 correlation ids
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - src/filter/correlation-id.ts computes UUID v5 of "<linkSessionId>:<sequence>:<eventIndex>" in a fixed namespace UUID constant
+    (P-4)
+  - Same inputs give the same id; a change in session, sequence or index gives a different id (technical-architecture 7.3)
+  - Ids pass uuid.validate and uuid.version is 5; sequences above 2^53 (decimal strings) are supported
+  - The namespace and name encoding are recorded in architecture.yaml event-mapper.correlation_id (BL-012)
+  evidence:
+  - src/filter/correlation-id.ts (namespace 17732c56-a724-4365-bd0c-7a95383c32a3, name <linkSessionId>:<sequence>:<eventIndex>)
+  - 'src/filter/correlation-id.test.ts: 9 tests pass incl. a snapshot pinning the encoding; src/filter/__snapshots__/correlation-id.test.ts.snap'
+  - architecture.yaml components.event-mapper.correlation_id records the namespace and name format
+  updated_at: '2026-12-30T01:16:42Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:16:18Z'
+    from: todo
+    to: in-progress
+    reason: Starting deterministic correlation ids
+    turn_id: REQ-003
+  - at: '2026-12-30T01:16:42Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified (architecture.yaml correlation_id updated in the same commit)
+    turn_id: REQ-003
+- id: BL-004
+  title: Raw section drop list over camelCase frame paths
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - src/filter/raw-drop.ts dropPaths(frame, paths) returns a deep copy of the frame with each dot path removed (for example
+    actor.state.uecBalance)
+  - An empty drop list keeps the full frame; a path that does not exist is ignored; a top-level path removes the whole sub-frame
+  - The input frame is never mutated (asserted), because every event in a frame shares it
+  evidence:
+  - src/filter/raw-drop.ts
+  - 'src/filter/raw-drop.test.ts: 10 tests pass (empty list, nested and top-level paths, missing and array-crossing paths
+    ignored, input never mutated)'
+  updated_at: '2026-12-30T01:17:14Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:16:42Z'
+    from: todo
+    to: in-progress
+    reason: Starting the raw drop list
+    turn_id: REQ-003
+  - at: '2026-12-30T01:17:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-005
+  title: Normalized context builder (technical-architecture 4.5)
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - src/filter/context.ts buildContext(frame, contract, kind) returns kind, player.name, game.state, game.mode, location.path,
+    location.ids, location.jurisdiction, location.armistice, actor.locomotion, actor.seat, actor.operatorMode, vehicle.name,
+    vehicle.className, contract.title, contract.objective, frame.sequence, frame.gameTime
+  - Every key above is produced from a full fixture (test)
+  - Absent sub-frames give absent keys, never undefined values or throws (toStrictEqual plus a JSON round trip), including
+    no actor, no location, no vehicle, no contract and in-menu frames
+  - location.armistice defaults to false when a location exists and armisticeZone is absent
+  - Enum names lose their own type prefix (GAME_STATE_IN_GAME -> IN_GAME, ACTOR_LOCOMOTION_STATE_ON_FOOT -> ON_FOOT); a value
+    without the prefix passes through unchanged (P-3)
+  - frame.sequence stays a decimal string; frame.gameTime is header.gameTimeUnixMs as ISO 8601
+  - contract.title and contract.objective come from the carried-over KnownContract details, so they are present on frames
+    that omit details
+  evidence:
+  - src/filter/context.ts
+  - 'src/filter/context.test.ts: 32 tests pass (every 4.5 key from a full frame, in-menu, header-only, no location/player/vehicle/contract,
+    armistice default, carried-over contract, enum prefixes pinned to the proto enums, int64 strings, ISO times)'
+  updated_at: '2026-12-30T01:18:22Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:17:14Z'
+    from: todo
+    to: in-progress
+    reason: Starting the normalized context builder
+    turn_id: REQ-003
+  - at: '2026-12-30T01:18:22Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-006
+  title: Zod schema of the emitted InternalEventV2
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - 'src/types/internal-event-v2.schema.ts validates the envelope sc-link emits: v, type (one of SC_EVENT_TYPES), correlationId
+    and traceId UUIDs, ingress, identity, egress, externalEvent, payload, annotations, routing'
+  - 'Strict at the top level and in ingress: an extra top-level field or ingress.principal fails'
+  - Accepts the technical-architecture 4.6 example; rejects a missing required field and a wrong type
+  - A type test checks that z.infer of the schema is assignable to InternalEventV2
+  evidence:
+  - src/types/internal-event-v2.schema.ts
+  - 'src/types/internal-event-v2.schema.test.ts: 17 tests pass (4.6 example accepted; missing fields, wrong type, extra top-level
+    fields, ingress.principal, non-ISO createdAt rejected; z.infer assignable to InternalEventV2)'
+  updated_at: '2026-12-30T01:18:55Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:18:22Z'
+    from: todo
+    to: in-progress
+    reason: Starting the Zod envelope schema
+    turn_id: REQ-003
+  - at: '2026-12-30T01:18:55Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-007
+  title: Fixture frames for every bootstrap situation
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies: []
+  blocked_reason: null
+  acceptance:
+  - 'Fixtures exist for: an event on foot, an event seated in a vehicle, an event in menu (no actor sub-frame), an event with
+    a tracked contract with details, an event with location unknown (actor without location), an event outside any jurisdiction
+    and outside armistice, an unknown event type number, and the technical-architecture 4.6 example (dead, Stanton > Hurston
+    > Lorville)'
+  - Every new fixture round-trips through the vendored protos unchanged (existing fixtures.test.ts) and the fixture list test
+    names them
+  - No real game capture is committed
+  evidence:
+  - src/testing/fixtures/frames/{example-4-6,event-in-menu,event-contract,event-location-unknown,event-no-jurisdiction,event-unknown-type}.json;
+    on foot and seated-in-vehicle situations are the existing event-actor-dead and event-actor-enter-seat
+  - 'src/testing/fixtures.test.ts: 24 tests pass (each new fixture round-trips through the vendored protos; the fixture list
+    test names them); all hand-written, no game capture'
+  updated_at: '2026-12-30T01:19:39Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:18:55Z'
+    from: todo
+    to: in-progress
+    reason: Starting the new fixture frames
+    turn_id: REQ-003
+  - at: '2026-12-30T01:19:39Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-008
+  title: Envelope mapper (technical-architecture 4.2)
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-001
+  - BL-003
+  - BL-004
+  - BL-005
+  - BL-006
+  - BL-007
+  blocked_reason: null
+  acceptance:
+  - 'src/filter/envelope-mapper.ts mapEvent(input, deps) sets every 4.2 field: v 2, type, correlationId = externalEvent.id,
+    traceId from injected newTraceId, ingress {ingressAt, source sc-link, connector api, channel only when SC_LINK_CHANNEL
+    is set}, egress {destination SC_LINK_EGRESS_DESTINATION, connector api, type event}, externalEvent {source star-citizen.telemetry,
+    kind, version SDK_SCHEMA_VERSION, createdAt, metadata, rawPayload {event, frame}}, payload = context, annotations [],
+    routing {initial, [], []}'
+  - identity.external.id is always SC_LINK_PLAYER_ID, never the in-game name, even when playerName is present; platform star-citizen;
+    displayName absent when there is no actor or no player name
+  - message, candidates, qos, metadata and ingress.principal are never set
+  - A frame with a missing or non-decimal header.sequence or header.gameTimeUnixMs throws MalformedFrameError (P-5)
+  - For each of the six event fixtures the output validates against the BL-006 schema
+  evidence:
+  - src/filter/envelope-mapper.ts; SDK_SCHEMA_VERSION moved to src/telemetry/sdk-version.ts (re-exported by src/app.ts) so
+    the mapper does not import the app
+  - 'src/filter/envelope-mapper.test.ts: 31 tests pass (six types schema-valid, every bootstrap fixture schema-valid, constants,
+    forbidden fields absent, identity rules, ids, channel/egress, context and raw section, MalformedFrameError cases)'
+  updated_at: '2026-12-30T01:20:50Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:19:39Z'
+    from: todo
+    to: in-progress
+    reason: Dependencies BL-001, 003, 004, 005, 006, 007 done; starting the envelope mapper
+    turn_id: REQ-003
+  - at: '2026-12-30T01:20:50Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-009
+  title: Snapshot of the 4.6 example and per-type mapping tests
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-008
+  blocked_reason: null
+  acceptance:
+  - A Jest snapshot pins the envelope produced from the 4.6 example fixture with a fixed trace id, clock and session; the
+    snapshot is committed
+  - A table test checks type and kind for each of the six types end to end through selectEvents and mapEvent
+  - A two-event frame yields two envelopes with different correlationIds and the same rawPayload.frame
+  evidence:
+  - src/filter/envelope-snapshot.test.ts + src/filter/__snapshots__/envelope-snapshot.test.ts.snap (4.6 example pinned with
+    fixed trace id, clock and session; also matched field by field to the document)
+  - 'Per-type table through selectEvents and mapEvent: src/filter/envelope-mapper.test.ts (six EVENT_FIXTURES rows); two-event
+    frame: envelope-snapshot.test.ts'
+  updated_at: '2026-12-30T01:21:14Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:20:50Z'
+    from: todo
+    to: in-progress
+    reason: BL-008 done; starting the 4.6 snapshot and end-to-end type table
+    turn_id: REQ-003
+  - at: '2026-12-30T01:21:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-010
+  title: Frame processor with per-event error handling and counters
+  priority: P0
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-002
+  - BL-008
+  blocked_reason: null
+  acceptance:
+  - src/filter/frame-processor.ts processFrame(frameEvent, deps) selects and maps events, each inside its own try/catch (technical-architecture
+    5.2)
+  - A malformed frame or a mapper exception logs exactly one error line with the sequence and event index and yields no envelope
+    for that event; other events in the same frame are still mapped; processFrame never throws
+  - droppedByWhitelist counts whitelist drops; a new mapErrors status counter counts mapping failures (P-2) and appears in
+    the status line
+  - Neither secret appears in the error line when the config holds them (capture-stream test)
+  evidence:
+  - src/filter/frame-processor.ts; mapErrors counter and dropped.maperror in src/logging/status-line.ts (P-2)
+  - 'src/filter/frame-processor.test.ts: 9 tests pass (schema-valid output, whitelist drops counted, unmapped at debug, malformed
+    frame -> one error per event and no throw, one failing event leaves the others mapped, non-list events, secrets scrubbed
+    from error lines); src/filter/ line coverage 100%'
+  updated_at: '2026-12-30T01:22:34Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:21:14Z'
+    from: todo
+    to: in-progress
+    reason: BL-002 and BL-008 done; starting the frame processor
+    turn_id: REQ-003
+  - at: '2026-12-30T01:22:34Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-011
+  title: Wire the filter and mapper into npm start (nothing sent)
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-010
+  blocked_reason: null
+  acceptance:
+  - src/app.ts runs processFrame on every telemetry frame event; each mapped event is logged at debug with type and correlationId,
+    never at info (P-1)
+  - 'App test with the fake transport: a whitelisted event produces one debug mapped line; a non-whitelisted one increments
+    droppedByWhitelist; a resend is still dropped before mapping'
+  - Spawned dist/index.js with no game still logs waiting_for_game and exits 0 on SIGTERM (existing component test passes)
+  evidence:
+  - 'src/app.ts: processFrame on every telemetry frame, ''telemetry event mapped'' at debug, AppDeps.onEvent hook for tests
+    and sprint 5; nothing sent'
+  - 'src/app.test.ts: 5 new wiring tests pass (debug-only mapped line, nothing at info, whitelist drop counted with src/testing/fixtures/whitelist-only-dead.yaml,
+    resend dropped before mapping, malformed frame -> mapErrors and stream continues)'
+  - 'npm test: 30 suites, 391 tests pass, incl. src/index.component.test.ts (spawned dist/index.js logs waiting_for_game,
+    exits 0 on SIGTERM)'
+  updated_at: '2026-12-30T01:23:29Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:22:34Z'
+    from: todo
+    to: in-progress
+    reason: BL-010 done; starting the npm start wiring
+    turn_id: REQ-003
+  - at: '2026-12-30T01:23:29Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-012
+  title: Document the filter and mapper decisions
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-008
+  - BL-010
+  blocked_reason: null
+  acceptance:
+  - architecture.yaml event-filter and event-mapper record the implementation paths and P-1 to P-5 (enum prefix rule, id namespace
+    and encoding, malformed-frame rule, mapErrors counter, debug wiring)
+  - technical-architecture 4.5 and 4.6 source paths use camelCase (playerName, gameTimeUnixMs, armisticeZone, ...), closing
+    sprint-3 FOLLOW-003
+  - README describes what a mapped event looks like and how SC_LINK_RAW_DROP paths are spelled
+  evidence:
+  - 'architecture.yaml: components.event-filter.implementation; components.event-mapper.{implementation,enums,malformed_frames,wiring,correlation_id}
+    record P-1 to P-5'
+  - planning/sprint-1-c8ce67/technical-architecture.md 4.2 and 4.5 source paths in camelCase with a spelling note (closes
+    sprint-3 FOLLOW-003); section 3 keeps the proto's own spelling
+  - 'README.md: status, Relayed events section (type table, identity, context keys, SC_LINK_RAW_DROP spelling, ids, map errors),
+    layout'
+  updated_at: '2026-12-30T01:24:14Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:23:29Z'
+    from: todo
+    to: in-progress
+    reason: BL-008 and BL-010 done; starting the documentation
+    turn_id: REQ-003
+  - at: '2026-12-30T01:24:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
+- id: BL-013
+  title: 'Validation: filter coverage gate and sprint script'
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-011
+  blocked_reason: null
+  acceptance:
+  - scripts/validate.sh keeps every sprint 2 and 3 step and fails if the src/filter/ 90% line threshold is not enforced
+  - planning/sprint-4-903354/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
+  - Both pass locally and the CI workflow passes on the pushed branch
+  evidence:
+  - bash scripts/validate.sh exit 0 locally (coverage gate check, 391 tests, lines 98.55%)
+  - planning/sprint-4-903354/validate_deliverable.sh
+  - 'CI validate success on 90d67c3: push run https://github.com/cnavta/sc-link/actions/runs/52654605200 and pull_request
+    run https://github.com/cnavta/sc-link/actions/runs/52654632816'
+  updated_at: '2026-12-30T01:29:12Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:24:14Z'
+    from: todo
+    to: in-progress
+    reason: BL-011 done; starting the validation gate
+    turn_id: REQ-003
+  - at: '2026-12-30T01:26:32Z'
+    from: in-progress
+    to: in-progress
+    reason: Local validation passes; waiting for CI on the pushed branch
+    turn_id: REQ-004
+  - at: '2026-12-30T01:29:12Z'
+    from: in-progress
+    to: done
+    reason: CI passed on the pushed branch; all acceptance criteria verified
+    turn_id: REQ-005
+- id: BL-014
+  title: Verification, retro, learnings, publication and sprint index
+  priority: P1
+  status: done
+  approval: approved
+  owner: llm
+  dependencies:
+  - BL-013
+  blocked_reason: null
+  acceptance:
+  - verification-report.md reconciles every backlog item; retro.md and key-learnings.md follow AGENTS.md 2.9.1
+  - publication.yaml records the branch, head commit, push status and PR
+  - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
+  - Branch pushed and the handoff PR opened and assigned to Chris (P-6)
+  evidence:
+  - verification-report.md, retro.md, key-learnings.md, publication.yaml; planning/sprint-index.yaml regenerated
+  - PR https://github.com/cnavta/sc-link/pull/6 (assigned cnavta; review request refused by GitHub because Chris is the PR
+    author, as in sprint 3)
+  updated_at: '2026-12-30T01:29:12Z'
+  history:
+  - at: '2026-12-30T00:10:00Z'
+    from: null
+    to: todo
+    reason: Derived from the Sprint 4 bootstrap (implementation-plan.md section 4), technical-architecture section 4 and the
+      code on main 870d40f
+    turn_id: REQ-002
+  - at: '2026-12-30T01:14:21Z'
+    from: todo
+    to: todo
+    reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:26:33Z'
+    from: todo
+    to: in-progress
+    reason: BL-013 validated locally; writing the handoff artifacts
+    turn_id: REQ-005
+  - at: '2026-12-30T01:29:12Z'
+    from: in-progress
+    to: done
+    reason: 'Handoff artifacts written, branch pushed, PR #6 opened and assigned to Chris'
+    turn_id: REQ-005
