@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:17:14Z'
+  updated_at: '2026-12-30T01:18:22Z'
   status_values:
   - todo
   - in-progress
@@ -189,7 +189,7 @@ items:
 - id: BL-005
   title: Normalized context builder (technical-architecture 4.5)
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -207,8 +207,11 @@ items:
   - frame.sequence stays a decimal string; frame.gameTime is header.gameTimeUnixMs as ISO 8601
   - contract.title and contract.objective come from the carried-over KnownContract details, so they are present on frames
     that omit details
-  evidence: []
-  updated_at: '2026-12-30T01:17:14Z'
+  evidence:
+  - src/filter/context.ts
+  - 'src/filter/context.test.ts: 32 tests pass (every 4.5 key from a full frame, in-menu, header-only, no location/player/vehicle/contract,
+    armistice default, carried-over contract, enum prefixes pinned to the proto enums, int64 strings, ISO times)'
+  updated_at: '2026-12-30T01:18:22Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -226,10 +229,15 @@ items:
     to: in-progress
     reason: Starting the normalized context builder
     turn_id: REQ-003
+  - at: '2026-12-30T01:18:22Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-006
   title: Zod schema of the emitted InternalEventV2
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies: []
@@ -241,7 +249,7 @@ items:
   - Accepts the technical-architecture 4.6 example; rejects a missing required field and a wrong type
   - A type test checks that z.infer of the schema is assignable to InternalEventV2
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:18:22Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -253,6 +261,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:18:22Z'
+    from: todo
+    to: in-progress
+    reason: Starting the Zod envelope schema
     turn_id: REQ-003
 - id: BL-007
   title: Fixture frames for every bootstrap situation
