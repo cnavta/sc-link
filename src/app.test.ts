@@ -2,6 +2,7 @@ import { EventEmitter } from 'node:events';
 import path from 'node:path';
 import { CaptureStream } from './testing/capture-stream';
 import { FakeTelemetryTransport } from './testing/fake-telemetry-transport';
+import { fakeSocketFactory } from './testing/fake-gateway-socket';
 import { loadFixture, withSequence } from './testing/fixtures';
 import { startApp } from './app';
 import type { InternalEventV2 } from './types/internal-event-v2';
@@ -27,6 +28,7 @@ function run(env: NodeJS.ProcessEnv) {
   const exit = jest.fn<void, [number]>();
   const errors: string[] = [];
   const out = new CaptureStream();
+  const gateway = fakeSocketFactory();
   const app = startApp({
     env,
     cwd: '/nonexistent-cwd',
@@ -37,8 +39,9 @@ function run(env: NodeJS.ProcessEnv) {
     logDestination: out,
     telemetryTransport: transportFor,
     onEvent: (e) => mapped.push(e),
+    gatewaySocketFactory: gateway.factory,
   });
-  return { app, signals, exit, errors, out, transport, transportFor, mapped };
+  return { app, signals, exit, errors, out, transport, transportFor, mapped, gateway };
 }
 
 describe('startApp', () => {
@@ -123,6 +126,7 @@ describe('startApp telemetry wiring (P-2)', () => {
     await expect(app.stopped).resolves.toBe(0);
     expect(exit).toHaveBeenCalledWith(0);
     expect(app.telemetry?.state).toBe('stopped');
+    expect(app.relay?.state).toBe('stopped');
     expect(transport.open).toBe(0);
     expect(jest.getTimerCount()).toBe(0);
   });
@@ -141,7 +145,7 @@ describe('startApp filter and mapper wiring (sprint-4-903354 P-1)', () => {
 
   const ONLY_DEAD = path.resolve(__dirname, 'testing', 'fixtures', 'whitelist-only-dead.yaml');
 
-  it('maps a whitelisted event, logs it at debug only and sends nothing', async () => {
+  it('maps a whitelisted event and logs it at debug only', async () => {
     const { app, signals, out, transport, mapped } = run({ ...validEnv(), LOG_LEVEL: 'debug', SC_LINK_CHANNEL: 'org' });
     transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
     expect(mapped).toHaveLength(1);
@@ -198,5 +202,58 @@ describe('startApp filter and mapper wiring (sprint-4-903354 P-1)', () => {
     expect(app.telemetry?.state).toBe('streaming');
     signals.emit('SIGTERM');
     await app.stopped;
+  });
+});
+
+describe('startApp relay wiring (sprint-6-53fdd0 BL-003)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('builds the relay from config: URL as configured, bearer token', async () => {
+    const { app, signals, gateway } = run(validEnv());
+    expect(gateway.sockets).toHaveLength(1);
+    expect(gateway.last().url).toBe('ws://localhost:3000/ws/v1');
+    expect(gateway.last().headers).toEqual({ Authorization: `Bearer ${TOKEN}` });
+    expect(app.relay?.state).toBe('connecting');
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('queues a mapped event and sends it as event.inject.v2 once the gateway is ready', async () => {
+    const { app, signals, transport, gateway, mapped, out } = run(validEnv());
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
+    expect(app.relay?.queued).toBe(1);
+    gateway.last().open();
+    gateway.last().ready();
+    const frames = gateway.last().frames();
+    expect(frames).toEqual([expect.objectContaining({ type: 'event.inject.v2', metadata: expect.objectContaining({ id: mapped[0]!.correlationId }) })]);
+    expect(app.counters?.relayed).toBe(1);
+    expect(out.records().filter((r) => r.msg === 'event relayed')).toHaveLength(1);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('frame mode sends a plain frame with no special permission', async () => {
+    const { app, signals, transport, gateway } = run({ ...validEnv(), SC_LINK_GATEWAY_MODE: 'frame' });
+    gateway.last().open();
+    gateway.last().ready([]);
+    transport.last.cb.onFrame(withSequence(loadFixture('event-actor-dead'), 1));
+    expect(gateway.last().frames().map((f) => f.type)).toEqual(['external.sc.actor.dead.v1']);
+    signals.emit('SIGTERM');
+    await app.stopped;
+  });
+
+  it('relay fatal (inject mode without event:inject): one error, telemetry stopped, exit 1 (P-4)', async () => {
+    const { app, exit, gateway, out, transport } = run(validEnv());
+    gateway.last().open();
+    gateway.last().ready(['chat']);
+    await expect(app.stopped).resolves.toBe(1);
+    expect(exit).toHaveBeenCalledTimes(1);
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(out.records().filter((r) => r.level === 50).map((r) => r.msg)).toEqual([expect.stringContaining('gateway state fatal')]);
+    expect(app.telemetry?.state).toBe('stopped');
+    expect(transport.open).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+    expect(out.text).not.toContain(TOKEN);
   });
 });

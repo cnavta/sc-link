@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:35:12Z'
+  updated_at: '2026-12-30T17:36:56Z'
   status_values:
   - todo
   - in-progress
@@ -105,7 +105,7 @@ items:
 - id: BL-003
   title: npm start relays mapped events to the gateway; relay fatal exits 1
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -119,8 +119,15 @@ items:
     with SC_LINK_GATEWAY_MODE=frame it arrives as a plain frame'
   - Relay fatal (inject mode without event:inject) logs one error, stops telemetry and the relay, and the app exits 1 (P-4)
   - Startup log and README Status no longer say the relay is unattached
-  evidence: []
-  updated_at: '2026-12-30T17:35:12Z'
+  evidence:
+  - src/app.ts (GatewayRelay built from config, attachRelayLogging, onEvent -> relay.enqueue, relay fatal -> exit 1; AppDeps.gatewaySocketFactory
+    and relayTimings)
+  - 'src/app.test.ts: 4 new relay wiring tests pass (URL and bearer, inject frame after ready, frame mode, fatal -> one
+    error and exit 1 with no timers left)'
+  - 'src/app.component.test.ts: 3 tests pass against the real mock gateway (event.inject.v2 with bearer and /ws/v1, frame
+    mode with no permission, missing event:inject -> exit 1)'
+  - README.md Status no longer says the relay is unattached; full suite 549/549 pass
+  updated_at: '2026-12-30T17:36:56Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -138,10 +145,15 @@ items:
     to: in-progress
     reason: BL-002 done; starting the pipeline wiring
     turn_id: REQ-005
+  - at: '2026-12-30T17:36:56Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-004
   title: 'Graceful shutdown: stream closed, FIFO flushed for at most 2 s, socket closed, exit 0'
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -155,7 +167,7 @@ items:
   - A second signal while stopping is ignored and the exit code stays 0 (P-3)
   - validate.sh runtime check (no game, no gateway) still exits 0 on SIGTERM
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:36:56Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -168,6 +180,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:36:56Z'
+    from: todo
+    to: in-progress
+    reason: BL-003 done; starting graceful shutdown
+    turn_id: REQ-005
 - id: BL-005
   title: Status line every 60 s and a final status line on stop
   priority: P1

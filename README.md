@@ -12,8 +12,8 @@ In development (v1 POC). Sprint 2 built the foundation (configuration, logging, 
 Sprint 3 added the telemetry client: `npm start` connects to the game's telemetry stream and reconnects through
 every documented failure. Sprint 4 added the whitelist filter and envelope mapper: each whitelisted event becomes
 a BitBrat InternalEventV2 (see [Relayed events](#relayed-events)), logged at `debug`. Sprint 5 added the gateway
-relay (`src/relay/`, see [Connecting to BitBrat](#connecting-to-bitbrat)), tested against a mock gateway; `npm
-start` doesn't attach it yet, so nothing is sent to BitBrat until sprint 6 wires the pipeline
+relay (`src/relay/`, see [Connecting to BitBrat](#connecting-to-bitbrat)). Sprint 6 wires the pipeline: `npm start`
+reads telemetry, filters and maps each whitelisted event and relays it to BitBrat
 ([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
 
 ## Connecting to Star Citizen

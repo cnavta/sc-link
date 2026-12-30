@@ -86,3 +86,5 @@ Per-item commits below; each lists staged scope and validation.
   typecheck, lint, mock-telemetry-server component suite 16/16 pass.
 - **BL-002** (relay flush): staged `src/relay/gateway-client{,.test}.ts`, backlog. Validation: typecheck, lint,
   relay unit 132/132 and component 54/54 pass.
+- **BL-003** (pipeline wiring): staged `src/app.ts`, `src/app.test.ts`, `src/app.component.test.ts`, README
+  Status, backlog. Validation: typecheck, lint, build, full suite 549/549 pass.
