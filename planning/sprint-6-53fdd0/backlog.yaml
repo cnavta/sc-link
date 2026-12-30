@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T22:25:56Z'
+  updated_at: '2026-12-30T22:28:12Z'
   status_values:
   - todo
   - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-6-53fdd0
   goal: 'npm start runs the whole pipeline: real game events arrive in a local BitBrat as external.sc.* events, are routed
     by rules, and the setup is documented so it can be repeated.'
-  status: in-progress
+  status: complete
   wip_limit: 1
 items:
 - id: BL-001
@@ -694,7 +694,7 @@ items:
 - id: BL-016
   title: Verification, retro, learnings, publication, sprint index and handoff PR
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -719,8 +719,12 @@ items:
   - retro.md and key-learnings.md follow AGENTS.md 2.9.1; publication.yaml records branch, head commit, push and PR
   - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
   - Branch pushed; one PR to main opened and assigned to Chris (P-9)
-  evidence: []
-  updated_at: '2026-12-30T22:25:56Z'
+  evidence:
+  - planning/sprint-6-53fdd0/{verification-report,retro,key-learnings}.md, publication.yaml
+  - planning/sprint-index.yaml regenerated (6 sprints, 0 problems)
+  - validate_deliverable.sh exit 0 (570 tests, lines 98.54%)
+  - Branch pushed; PR https://github.com/cnavta/sc-link/pull/8 opened to main, assigned to cnavta
+  updated_at: '2026-12-30T22:28:12Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -737,4 +741,9 @@ items:
     from: todo
     to: in-progress
     reason: Human declared Sprint complete; writing completion artifacts
+    turn_id: REQ-006
+  - at: '2026-12-30T22:28:12Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
     turn_id: REQ-006

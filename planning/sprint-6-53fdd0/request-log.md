@@ -135,3 +135,4 @@ Per-item commits below; each lists staged scope and validation.
 - **Final validation:** `bash planning/sprint-6-53fdd0/validate_deliverable.sh` exit 0 (artifacts, YAML incl. the
   six rule files, backlog evidence, then `scripts/validate.sh`: 42+ suites, 570 tests, lines 98.54%, open-handle
   run, soak, runtime check, dev:mock passed, broken run exit 1, config check, secret scan). Container Node 22.24.0.
+- **Handoff:** PR #8 opened (https://github.com/cnavta/sc-link/pull/8), assigned to Chris; the review request is refused by GitHub because Chris is the author (expected). BL-016 `done`.
