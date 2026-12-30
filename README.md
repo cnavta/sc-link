@@ -95,6 +95,31 @@ status telemetry=streaming gateway=ready uptime=120s frames=2400 events=3 relaye
 | `dropped.whitelist` grows | That type is not whitelisted | Add it to `config/whitelist.yaml` and restart |
 | `gateway.errors` grows | The gateway rejected an event; the `error` line names it | Check the gateway's message in that line |
 
+### Manual POC checklist
+
+Run once per release candidate with the game and a patched BitBrat (runbook steps 1 to 6), with
+`LOG_LEVEL=info`. For each row, keep the evidence named in the last column: the sc-link log line, and for
+events the `npm run brat -- fleet trace <correlationId>` output. Remove secrets before sharing anything.
+
+| # | Do | Expect | Evidence |
+|---|---|---|---|
+| M-1 | Start sc-link with the game closed | `telemetry state waiting_for_game`, `gateway state ready` | both log lines |
+| M-2 | Start the game and reach the menu | `telemetry state streaming`; status line `frames` growing | log line, status line |
+| M-3 | Spawn into the universe | `event relayed` for `external.sc.actor.spawned.v1`; BitBrat shows the event with `identity.external.id` = `SC_LINK_PLAYER_ID`, `payload` context (location, game state) and `externalEvent.rawPayload` | log line, `fleet trace` |
+| M-4 | Sit in a ship seat | same for `external.sc.seat.entered.v1`, with `payload.vehicle` | log line, `fleet trace` |
+| M-5 | Leave the seat | same for `external.sc.seat.left.v1` | log line, `fleet trace` |
+| M-6 | Get downed | same for `external.sc.actor.downed.v1` | log line, `fleet trace` |
+| M-7 | Die | same for `external.sc.actor.dead.v1`; the trace shows the `llm-bot` step from the example rule | log line, `fleet trace` |
+| M-8 | Respawn | same for `external.sc.actor.respawned.v1` | log line, `fleet trace` |
+| M-9 | Every event above | each matched its routing rule, none reached `internal.router.dlq.v1` | `fleet trace` per event |
+| M-10 | Remove one type (e.g. `external.sc.seat.left.v1`) from `config/whitelist.yaml`, restart, repeat that action | no `event relayed` for it; `dropped.whitelist` grows | status line |
+| M-11 | Set a wrong `SC_TELEMETRY_PASSPHRASE`, restart | `telemetry state auth_failed`, no passphrase in the output | log line |
+| M-12 | Close the game while sc-link runs | `telemetry state stalled` or `waiting_for_game`, then `streaming` after the game is back | log lines |
+| M-13 | Stop BitBrat (or its gateway) while sc-link runs, cause one event, start BitBrat again | `gateway state waiting_for_gateway`, then `ready`; the queued event is relayed after the reconnect | log lines, `fleet trace` |
+| M-14 | Ctrl+C | `final status` line, exit code 0 | log line |
+
+Restore the whitelist and passphrase afterwards.
+
 ## Connecting to Star Citizen
 
 1. In the game options, under **Comms, FOIP, VR & ...**, turn on **Game Telemetry** and copy the

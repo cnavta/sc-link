@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:48:54Z'
+  updated_at: '2026-12-30T17:49:12Z'
   status_values:
   - todo
   - in-progress
@@ -520,7 +520,7 @@ items:
 - id: BL-012
   title: Manual POC checklist in the README
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -532,8 +532,11 @@ items:
   - 'Rows: removing one type from the whitelist stops it after restart; a wrong passphrase shows auth_failed; a closed game
     shows waiting_for_game; stopping and restarting BitBrat recovers to ready'
   - Each row names the log line or trace output that is the evidence
-  evidence: []
-  updated_at: '2026-12-30T17:48:54Z'
+  evidence:
+  - 'README.md ''Manual POC checklist'': M-1 to M-14 (all six event types with player id, payload, rawPayload and fleet
+    trace; rules not DLQ; whitelist removal; wrong passphrase; closed game; BitBrat restart with queued event; shutdown),
+    each row naming its evidence'
+  updated_at: '2026-12-30T17:49:12Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -551,10 +554,15 @@ items:
     to: in-progress
     reason: BL-011 done; starting the manual POC checklist
     turn_id: REQ-005
+  - at: '2026-12-30T17:49:12Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-013
   title: architecture.yaml and technical-architecture record the wired pipeline
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -568,7 +576,7 @@ items:
   - technical-architecture 5 entry row and 5.4 note the final status line and the flush behaviour
   - architecture.yaml status reflects the v1 POC state
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:49:12Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -581,6 +589,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:49:12Z'
+    from: todo
+    to: in-progress
+    reason: BL-004, BL-005, BL-009 done; starting the architecture docs
+    turn_id: REQ-005
 - id: BL-014
   title: 'BitBrat ready for the POC run: patched gateway, token, routing rules'
   priority: P0
