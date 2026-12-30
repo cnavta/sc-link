@@ -11,6 +11,8 @@
 #   9. secret scan of tracked files
 #  10. (with 4) the src/filter/ 90% line-coverage gate is enforced (sprint 4)
 #  11. (with 5) the gateway relay and mock-gateway component suites ran and passed (sprint 5)
+#  12. end to end: npm run dev:mock, the built process between the mock telemetry server and the mock gateway
+#      (technical-architecture 7.1, sprint 6), plus a deliberately broken run that must fail
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -92,6 +94,15 @@ if grep -qF -e "$TEST_PASS" -e "$TEST_TOKEN" "$WORK/run.out" "$WORK/run.err"; th
   echo "❌ a secret appeared in sc-link output"; exit 1
 fi
 echo "   started, reported waiting_for_game, stopped on SIGTERM with exit 0, no secret in output"
+
+echo "🔁 End to end: dev:mock (mock telemetry -> sc-link process -> mock gateway)..."
+node dist/testing/dev-mock.js
+echo "   dev:mock must also catch a non-whitelisted type (deliberately broken run)..."
+set +e; node dist/testing/dev-mock.js --break=whitelist >"$WORK/broken.out" 2>&1; CODE=$?; set -e
+if [[ $CODE -ne 1 ]] || ! grep -q 'no non-whitelisted or unknown type reached the gateway' "$WORK/broken.out"; then
+  echo "❌ the deliberately broken dev:mock run did not fail as expected (exit $CODE)"; cat "$WORK/broken.out"; exit 1
+fi
+echo "   broken run failed as expected (exit 1)"
 
 echo "🚫 Config check: required variables unset..."
 mkdir -p "$WORK/empty"

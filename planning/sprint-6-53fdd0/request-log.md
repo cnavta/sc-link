@@ -100,3 +100,9 @@ Per-item commits below; each lists staged scope and validation.
   respawned is the non-whitelisted mapped type, so relayed = 7). Validation: typecheck, lint, lint-boundary test;
   `npm run dev:mock` passed 4 runs in a row (27 checks); deliberately broken run
   `node dist/testing/dev-mock.js --break=whitelist` failed 6 checks and exited 1 (acceptance 4).
+- **BL-009** (dev:mock in validation): staged `scripts/validate.sh` (step 12: dev:mock plus the deliberately
+  broken run that must exit 1), `planning/sprint-6-53fdd0/validate_deliverable.sh`, a fix to a timing-dependent
+  status-line assertion in `src/app.test.ts` (it now compares with the states at the tick), backlog.
+  Validation: `bash scripts/validate.sh` exit 0 locally (559 tests, open-handle run, soak, runtime check, dev:mock
+  pass, broken run exit 1, config check, secret scan). The branch is pushed now, earlier than handoff, to collect
+  the CI evidence BL-009 requires (AGENTS.md 2.5.1 allows a push the sprint needs; recorded here as a deviation).

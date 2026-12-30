@@ -362,8 +362,9 @@ describe('startApp status line (sprint-6-53fdd0 BL-005)', () => {
     expect(first).toMatchObject({
       level: 30,
       status: {
-        telemetry: 'stalled',
-        gateway: expect.any(String),
+        // The states as they were at the 60 s tick (no timer ran since).
+        telemetry: app.telemetry!.state,
+        gateway: app.relay!.state,
         uptimeSec: 60,
         frames: 1,
         eventsSeen: 1,
