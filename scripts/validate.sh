@@ -10,6 +10,7 @@
 #   8. config check: start with required variables unset, expect exit 1 naming each one
 #   9. secret scan of tracked files
 #  10. (with 4) the src/filter/ 90% line-coverage gate is enforced (sprint 4)
+#  11. (with 5) the gateway relay and mock-gateway component suites ran and passed (sprint 5)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -39,11 +40,19 @@ echo "🧪 Running unit and component tests with coverage..."
 npx jest --coverage --ci
 
 echo "🔌 Component tests with open-handle detection..."
-npx jest --selectProjects component --ci --detectOpenHandles >"$WORK/handles.out" 2>&1 || { cat "$WORK/handles.out"; exit 1; }
+npx jest --selectProjects component --ci --detectOpenHandles --json --outputFile="$WORK/handles.json" >"$WORK/handles.out" 2>&1 || { cat "$WORK/handles.out"; exit 1; }
 if grep -q "open handle" "$WORK/handles.out"; then
   echo "❌ component tests leaked open handles"; cat "$WORK/handles.out"; exit 1
 fi
 grep -E '^Tests:' "$WORK/handles.out" | sed 's/^/   /'
+node -e '
+const r = require(process.argv[1]);
+const passed = new Set(r.testResults.filter((t) => t.status === "passed").map((t) => require("path").relative(process.cwd(), t.name)));
+const want = ["src/relay/gateway-client.component.test.ts", "src/relay/relay-secrets.component.test.ts", "src/testing/mock-gateway.component.test.ts"];
+const missing = want.filter((f) => !passed.has(f));
+if (missing.length) { console.error("❌ relay component suites did not run and pass: " + missing.join(", ")); process.exit(1); }
+console.log("   relay and mock-gateway component suites ran and passed");
+' "$WORK/handles.json"
 
 echo "📈 Telemetry soak: 1 200 frames, stable memory..."
 node --expose-gc dist/testing/soak-telemetry.js

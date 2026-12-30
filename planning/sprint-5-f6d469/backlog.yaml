@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T02:03:15Z
+  updated_at: 2026-12-30T02:05:47Z
   status_values:
     - todo
     - in-progress
@@ -657,8 +657,13 @@ items:
       - planning/sprint-5-f6d469/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls
         scripts/validate.sh, and passes
       - CI (validate workflow) is green on the pushed branch
-    evidence: []
-    updated_at: 2026-12-30T02:03:15Z
+    evidence:
+      - "scripts/validate.sh: component open-handle run writes Jest JSON and fails unless gateway-client, relay-secrets
+        and mock-gateway component suites passed (negative check with a partial result exits 1)"
+      - "bash scripts/validate.sh locally (Node 22.24.0): exit 0; 40 suites, 534 tests pass; lines 98.33% (global 85%
+        and src/filter/ 90% gates hold); component --detectOpenHandles 52 tests, no open handle; soak 1 200 frames heap
+        +0.26 MB; runtime and config checks pass"
+    updated_at: 2026-12-30T02:05:47Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -675,6 +680,11 @@ items:
         from: todo
         to: in-progress
         reason: BL-014 done; starting validation
+        turn_id: REQ-003
+      - at: 2026-12-30T02:05:47Z
+        from: in-progress
+        to: in-progress
+        reason: Local validation passes; CI result pending on push
         turn_id: REQ-003
   - id: BL-016
     title: Verification, retro, learnings, publication and sprint index
