@@ -84,3 +84,5 @@
 Per-item commits below; each lists staged scope and validation.
 - **BL-001** (per-connection frames): staged `src/testing/mock-telemetry-server*.ts`, backlog. Validation:
   typecheck, lint, mock-telemetry-server component suite 16/16 pass.
+- **BL-002** (relay flush): staged `src/relay/gateway-client{,.test}.ts`, backlog. Validation: typecheck, lint,
+  relay unit 132/132 and component 54/54 pass.

@@ -445,3 +445,88 @@ describe('GatewayRelay: reconnect and 401 policy (BL-011)', () => {
     void relay.stop();
   });
 });
+
+describe('GatewayRelay: shutdown flush (sprint-6-53fdd0 BL-002)', () => {
+  it('resolves at once with nothing queued', async () => {
+    const { relay } = readyRelay();
+    await expect(relay.flush(2_000)).resolves.toEqual({ sent: 0, left: 0 });
+    void relay.stop();
+  });
+
+  it('drains the queue in order at the paced rate while ready, then resolves', async () => {
+    const { relay, fake } = readyRelay({ maxEventsPerSec: 10 });
+    fake.last().readyState = 3; // hold events back so they queue up
+    const events = exampleEnvelopes(5);
+    events.forEach((e) => relay.enqueue(e));
+    expect(relay.queued).toBe(5);
+    fake.last().readyState = 1;
+    let result: { sent: number; left: number } | undefined;
+    void relay.flush(2_000).then((r) => (result = r));
+    await Promise.resolve();
+    expect(result).toBeUndefined();
+    // The held-back attempt used the first token, so five events leave at 100 ms intervals.
+    jest.advanceTimersByTime(400);
+    await Promise.resolve();
+    expect(result).toBeUndefined();
+    jest.advanceTimersByTime(100);
+    await Promise.resolve();
+    expect(result).toEqual({ sent: 5, left: 0 });
+    expect(fake.last().frames().map((f) => f.metadata?.id)).toEqual(events.map((e) => e.correlationId));
+    void relay.stop();
+  });
+
+  it('waits for the send callback of a handed frame before resolving', async () => {
+    const { relay, fake } = readyRelay();
+    const socket = fake.last();
+    let callback: ((err?: Error) => void) | undefined;
+    socket.send = (data: string, cb: (err?: Error) => void) => {
+      socket.sent.push(data);
+      callback = cb;
+    };
+    relay.enqueue(exampleEnvelope());
+    let result: { sent: number; left: number } | undefined;
+    void relay.flush(2_000).then((r) => (result = r));
+    await Promise.resolve();
+    expect(result).toBeUndefined();
+    callback!();
+    await Promise.resolve();
+    expect(result).toEqual({ sent: 1, left: 0 });
+    void relay.stop();
+  });
+
+  it('does not wait for a reconnect: not ready resolves at once with the queue left', async () => {
+    const { relay, fake } = setup();
+    relay.start();
+    exampleEnvelopes(3).forEach((e) => relay.enqueue(e));
+    await expect(relay.flush(2_000)).resolves.toEqual({ sent: 0, left: 3 });
+    expect(fake.sockets).toHaveLength(1);
+    void relay.stop();
+  });
+
+  it('resolves when the socket drops during the flush', async () => {
+    const { relay, fake } = readyRelay({ maxEventsPerSec: 1 });
+    exampleEnvelopes(3).forEach((e) => relay.enqueue(e));
+    let result: { sent: number; left: number } | undefined;
+    void relay.flush(2_000).then((r) => (result = r));
+    fake.last().drop();
+    await Promise.resolve();
+    expect(result).toEqual({ sent: 0, left: 2 });
+    void relay.stop();
+  });
+
+  it('never takes longer than timeoutMs', async () => {
+    const { relay } = readyRelay({ maxEventsPerSec: 1 });
+    exampleEnvelopes(10).forEach((e) => relay.enqueue(e));
+    let result: { sent: number; left: number } | undefined;
+    void relay.flush(2_000).then((r) => (result = r));
+    jest.advanceTimersByTime(1_999);
+    await Promise.resolve();
+    expect(result).toBeUndefined();
+    jest.advanceTimersByTime(1);
+    await Promise.resolve();
+    expect(result).toBeDefined();
+    expect(result!.left).toBeGreaterThan(0);
+    expect(result!.left + result!.sent).toBe(9); // the first event left on enqueue, before the flush
+    void relay.stop();
+  });
+});
