@@ -2,7 +2,7 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T01:44:04Z'
+generatedAt: '2026-12-30T02:06:37Z'
 totalSprints: 5
 activeSprints: 1
 completedSprints: 4
@@ -59,7 +59,7 @@ sprints:
 - id: sprint-5-f6d469
   title: 'Gateway relay: mapped envelopes reliably reach a BitBrat api-gateway over
     /ws/v1'
-  status: planning
+  status: ready-for-handoff
   owner: '@cnavta'
   createdAt: '2026-12-30T01:40:02Z'
   startedAt: '2026-12-30T01:40:02Z'
@@ -72,7 +72,7 @@ sprints:
 statistics:
   byStatus:
     complete: 4
-    planning: 1
+    ready-for-handoff: 1
   byCompletionMode:
     normal: 4
   averageSprintDuration: PT1H56M51S

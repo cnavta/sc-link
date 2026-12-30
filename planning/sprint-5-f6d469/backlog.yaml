@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T02:05:47Z
+  updated_at: 2026-12-30T02:07:56Z
   status_values:
     - todo
     - in-progress
@@ -17,7 +17,7 @@ sprint:
   id: sprint-5-f6d469
   goal: Envelopes from the mapper reliably reach a BitBrat api-gateway over /ws/v1, in inject mode by default and frame
     mode as fallback.
-  status: in-progress
+  status: ready-for-handoff
   wip_limit: 1
 items:
   - id: BL-001
@@ -645,7 +645,7 @@ items:
   - id: BL-015
     title: "Validation: relay component tests in test:component and the sprint script"
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -663,7 +663,8 @@ items:
       - "bash scripts/validate.sh locally (Node 22.24.0): exit 0; 40 suites, 534 tests pass; lines 98.33% (global 85%
         and src/filter/ 90% gates hold); component --detectOpenHandles 52 tests, no open handle; soak 1 200 frames heap
         +0.26 MB; runtime and config checks pass"
-    updated_at: 2026-12-30T02:05:47Z
+      - "CI validate workflow (push) passed on 2d76051: https://github.com/cnavta/sc-link/actions/runs/52659959493"
+    updated_at: 2026-12-30T02:07:56Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -686,10 +687,15 @@ items:
         to: in-progress
         reason: Local validation passes; CI result pending on push
         turn_id: REQ-003
+      - at: 2026-12-30T02:07:56Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified, CI green on the pushed branch
+        turn_id: REQ-003
   - id: BL-016
     title: Verification, retro, learnings, publication and sprint index
     priority: P1
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -700,8 +706,11 @@ items:
       - retro.md and key-learnings.md follow AGENTS.md 2.9.1
       - publication.yaml records branch, head commit, push status and PR (P-8)
       - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - planning/sprint-5-f6d469/verification-report.md (16 items, acceptance 1 to 9, DEV-001 to DEV-004)
+      - planning/sprint-5-f6d469/retro.md (OBS-001..005, PART-001, FOLLOW-001..002), key-learnings.md (LEARN-001..003)
+      - planning/sprint-5-f6d469/publication.yaml; planning/sprint-index.yaml regenerated (5 sprints, 0 problems)
+    updated_at: 2026-12-30T02:07:56Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -713,4 +722,14 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T02:07:56Z
+        from: todo
+        to: in-progress
+        reason: BL-015 done; writing completion artifacts
+        turn_id: REQ-003
+      - at: 2026-12-30T02:07:56Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
         turn_id: REQ-003

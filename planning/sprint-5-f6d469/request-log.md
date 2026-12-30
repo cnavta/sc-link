@@ -70,3 +70,16 @@
   the relay already uses.
 - **Validation:** `npx jest` for each item's tests, `tsc --noEmit`, `eslint src`; the relay component suite run 5
   times in a row green; component project with `--detectOpenHandles`: 51 tests, no open handle.
+- **Later commits:** 6a3b957 BL-012; d1f80f2 BL-013; 2bfa032 BL-014; 2d76051 BL-015.
+- **Validation:** `bash scripts/validate.sh` exit 0 locally (40 suites, 534 tests, lines 98.33%, no open handles,
+  soak heap +0.26 MB). First attempt failed at the new suite guard (grep of the default reporter found no PASS
+  lines); the guard now reads Jest's JSON result, and a negative check with a partial result exits 1.
+- **Push:** `git push -u origin claude/project-thread-pz0hia` succeeded at 2d76051; CI validate (push) passed:
+  https://github.com/cnavta/sc-link/actions/runs/52659959493
+
+## REQ-005 — 2026-12-30T02:07:56Z — Verification and completion handoff
+
+- **Artifacts:** verification-report.md, retro.md, key-learnings.md, publication.yaml; sprint index regenerated.
+- **State:** every backlog item `done` with evidence; manifest and backlog sprint status `ready-for-handoff`.
+- **PR (P-8):** the LLM opens one PR to `main` and assigns Chris; merge and the "Sprint complete" declaration are
+  Chris's.
