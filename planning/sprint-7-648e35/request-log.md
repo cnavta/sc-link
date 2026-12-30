@@ -115,3 +115,13 @@
   line, whitelist, checklist rows M-15 to M-18, layout). `jest.config.js` gets the `src/derive/` 90% lines gate;
   `scripts/validate.sh` checks that gate and that the five derived suites ran and passed (step 13);
   `planning/sprint-7-648e35/validate_deliverable.sh` extends sprint 6's.
+
+## REQ-010 — 2026-12-31T01:25:00Z — Validation and completion artifacts
+
+- **Validation:** `bash scripts/validate.sh`: first run exit 1 because the broken-run grep still matched the
+  sprint-6 check text; the grep now requires both the native/derived never-relay check and the `fuel.low` check
+  to fail. Second run exit 0: 724 tests, lines 98.57%, derive and filter gates enforced, derived suites ran,
+  soak passed (261 derived changes), dev:mock passed, broken run exit 1.
+  `bash planning/sprint-7-648e35/validate_deliverable.sh`: exit 0 (open: BL-017 until CI, BL-018).
+- **Artifacts:** verification-report.md, retro.md, key-learnings.md, publication.yaml.
+- **Next:** push the branch, check CI, open the handoff PR (P-8).

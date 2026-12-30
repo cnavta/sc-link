@@ -109,9 +109,10 @@ echo "   started, reported waiting_for_game, stopped on SIGTERM with exit 0, no 
 
 echo "🔁 End to end: dev:mock (mock telemetry -> sc-link process -> mock gateway)..."
 node dist/testing/dev-mock.js
-echo "   dev:mock must also catch a non-whitelisted type (deliberately broken run)..."
+echo "   dev:mock must also catch a non-whitelisted native and derived type (deliberately broken run)..."
 set +e; node dist/testing/dev-mock.js --break=whitelist >"$WORK/broken.out" 2>&1; CODE=$?; set -e
-if [[ $CODE -ne 1 ]] || ! grep -q 'no non-whitelisted or unknown type reached the gateway' "$WORK/broken.out"; then
+if [[ $CODE -ne 1 ]] || ! grep -qF '✗ no non-whitelisted (native or derived) or unknown type reached the gateway' "$WORK/broken.out" \
+   || ! grep -qF '✗ external.sc.fuel.low.v1 (not whitelisted) never arrived' "$WORK/broken.out"; then
   echo "❌ the deliberately broken dev:mock run did not fail as expected (exit $CODE)"; cat "$WORK/broken.out"; exit 1
 fi
 echo "   broken run failed as expected (exit 1)"

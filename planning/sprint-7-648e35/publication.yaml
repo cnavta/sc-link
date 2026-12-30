@@ -1,0 +1,12 @@
+branch: claude/project-thread-s5g577
+headCommit: null  # set after the completion push
+pushStatus: "pending"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Pushed at the approval gate (c04894c) and at the completion handoff.
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-8, approved REQ-003)
+  status: "planned"
+  url: null
