@@ -144,7 +144,7 @@ items:
   - id: BL-004
     title: Token-bucket pacer
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies: []
@@ -153,8 +153,11 @@ items:
       - "src/relay/token-bucket.ts with an injected clock: rate SC_LINK_MAX_EVENTS_PER_SEC, capacity 1 (P-4)"
       - A burst of 50 at 10/s never takes more than 10 tokens in any 1 s window (fake clock)
       - An idle bucket grants the first take at once; msUntilNext reports the wait for the next token
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - src/relay/token-bucket.ts (capacity 1 by default, P-4)
+      - "src/relay/token-bucket.test.ts: 8 tests pass (idle first take at once, burst of 50 at 10/s never more than 10
+        in any 1 s window and spans 4.9 s, no accumulation past capacity, fractional rate never fast, backwards clock)"
+    updated_at: 2026-12-30T01:53:04Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -166,6 +169,16 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T01:53:04Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting the token bucket
+        turn_id: REQ-003
+      - at: 2026-12-30T01:53:04Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
         turn_id: REQ-003
   - id: BL-005
     title: Relay state table with backoff, 401 and fatal policies
