@@ -40,7 +40,7 @@ without crashing, and never logs the token. It is not attached to `npm start` (P
 | 6 | 401 every 60 s, backoff otherwise, dead socket detected, 50 drops no crash | met (BL-009, BL-011) |
 | 7 | chat.error logged with id, counted, not resent; unknown frames ignored | met (BL-010, BL-012) |
 | 8 | Token absent from every captured log line and error | met (BL-013) |
-| 9 | Coverage gates hold; validate passes; no open handles | met locally; CI recorded in `publication.yaml` |
+| 9 | Coverage gates hold; validate passes; no open handles | met locally and in CI (2d76051, 21f7908) |
 
 ## Partial / deferred
 
@@ -62,5 +62,5 @@ cancelled.
 
 ## Completion
 
-Chris declared "Sprint complete" at 2026-12-30T17:08:29Z (REQ-006): status , completion mode . PR #7 is open
+Chris declared "Sprint complete" at 2026-12-30T17:08:29Z (REQ-006): status `complete`, completion mode `normal`. PR #7 is open
 and green; merging it is Chris's call.
