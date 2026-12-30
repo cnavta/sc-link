@@ -1,6 +1,6 @@
 # Execution Plan — sprint-5-f6d469: Gateway relay
 
-Status: **pending approval** · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
+Status: **approved** by Chris 2026-12-30T01:50:05Z (REQ-003), including P-1 to P-8 · Requests: REQ-001, REQ-002 · Backlog: [backlog.yaml](./backlog.yaml)
 
 **What**: sc-link gets a WebSocket relay in `src/relay/` that takes mapped `InternalEventV2` envelopes and delivers them to a BitBrat api-gateway on `/ws/v1`: bearer auth, `connection.ready` handshake with a permission check, frames in `inject` mode (default) or `frame` mode, heartbeat and dead-socket detection, reconnect with backoff and the 401 policy, one bounded drop-oldest FIFO, token-bucket pacing, and `chat.error` handling. It is proven against a mock gateway that mirrors BitBrat `api-gateway.ts` at `ee2c386`. **The relay is not wired to the telemetry client** this sprint (bootstrap *Out of scope*; that is sprint 6).
 

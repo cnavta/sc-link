@@ -85,6 +85,16 @@ export function loadConfig(options: LoadConfigOptions = {}): LoadedConfig {
     );
   }
 
+  // technical-architecture 5.3: the token travels in the upgrade request, so plain ws:// off this machine
+  // exposes it on the network (sprint-5-f6d469 BL-001). The warning names the host, never the token.
+  const gatewayUrl = new URL(env2.BITBRAT_GATEWAY_URL);
+  const gatewayHost = gatewayUrl.hostname.replace(/^\[(.*)\]$/, '$1');
+  if (gatewayUrl.protocol === 'ws:' && !isLoopbackHost(gatewayHost)) {
+    warnings.push(
+      `BITBRAT_GATEWAY_URL sends the API token unencrypted over ws:// to ${gatewayHost}, which is not loopback; use wss:// beyond a trusted LAN`,
+    );
+  }
+
   const config: Config = {
     telemetry: {
       endpoint: env2.SC_TELEMETRY_ENDPOINT,
