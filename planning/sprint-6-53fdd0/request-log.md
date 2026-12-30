@@ -121,3 +121,17 @@ Per-item commits below; each lists staged scope and validation.
 - **State after BL-013** (2026-12-30): BL-001 to BL-013 done, branch pushed (head after this entry). BL-014 is
   `in-progress` and needs Chris: asked which BitBrat the game run targets (staging, recommended, or a local
   stack on the sprint-385 branch). BL-015 needs Chris at the game. BL-016 follows.
+
+## REQ-006 — 2026-12-30T22:25:36Z — Game run passed; sprint complete
+
+- **Human intent (Chris):** "We've run through the tests in game and are satisfied with the results. Sprint
+  Complete. Please finalized all documentation, complete the sprint, then commit and push all changes."
+- **LLM interpretation:** BL-014 and BL-015 are done on Chris's attestation (target: staging with the BitBrat
+  sprint-385 fix, per the coordinator's call on the LLM's recommendation at 17:50Z). Row-level evidence was not
+  shared; recorded as EXC-001, accepted by the completion declaration. Human declaration "Sprint Complete"
+  (Rule S2) → `status: complete`, `completionMode: normal`. Push and open the handoff PR (P-9). No release (P-8).
+- **Changes:** backlog BL-014, BL-015 `done`, BL-016 `done` after the PR; manifest `complete`;
+  `verification-report.md`, `retro.md`, `key-learnings.md`, `publication.yaml` written; sprint index regenerated.
+- **Final validation:** `bash planning/sprint-6-53fdd0/validate_deliverable.sh` exit 0 (artifacts, YAML incl. the
+  six rule files, backlog evidence, then `scripts/validate.sh`: 42+ suites, 570 tests, lines 98.54%, open-handle
+  run, soak, runtime check, dev:mock passed, broken run exit 1, config check, secret scan). Container Node 22.24.0.

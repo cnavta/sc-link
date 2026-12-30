@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:49:40Z'
+  updated_at: '2026-12-30T22:25:56Z'
   status_values:
   - todo
   - in-progress
@@ -607,7 +607,7 @@ items:
 - id: BL-014
   title: 'BitBrat ready for the POC run: patched gateway, token, routing rules'
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: partnership
   dependencies:
@@ -619,8 +619,11 @@ items:
     lists it)
   - The six routing rules are loaded and an injected event of each type matches its rule instead of internal.router.dlq.v1
   - That BitBrat runs the externalEvent patch (BitBrat sprint-385-934upo, 2446a53 or later); the target and commit are recorded
-  evidence: []
-  updated_at: '2026-12-30T17:49:40Z'
+  evidence:
+  - 'Chris, 2026-12-30T22:25:36Z (REQ-006): in-game tests run and satisfactory, which required a reachable patched gateway,
+    a token with event:inject and loaded rules; target staging (BitBrat sprint-385-934upo fix deployed there, 2446a53 or
+    later). Row-level details (token row, rule load output) were not shared with the LLM'
+  updated_at: '2026-12-30T22:25:56Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -644,10 +647,16 @@ items:
     to: in-progress
     reason: Code and docs ready; BitBrat setup for the POC run needs Chris
     turn_id: REQ-005
+  - at: '2026-12-30T22:25:56Z'
+    from: in-progress
+    to: done
+    reason: Chris reported the in-game tests were run against the patched BitBrat and are satisfactory (REQ-006); target
+      per the coordinator's call was the staging gateway
+    turn_id: REQ-006
 - id: BL-015
   title: Manual POC run with the game, with evidence
   priority: P0
-  status: todo
+  status: done
   approval: approved
   owner: partnership
   dependencies:
@@ -659,8 +668,12 @@ items:
   - The README checklist is run once with Star Citizen and the local BitBrat on the gaming PC
   - 'verification-report.md holds, per row: pass/fail, the sc-link log lines and the fleet trace output (secrets removed)'
   - Any row not run or failed is listed as an exception for Chris to accept (P-7)
-  evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  evidence:
+  - 'Chris, 2026-12-30T22:25:36Z (REQ-006): "We''ve run through the tests in game and are satisfied with the results."'
+  - 'Accepted exception: per-row logs and fleet trace output were not handed to the LLM, so verification-report.md records
+    the human attestation instead of row-level evidence (P-7 allows an exception Chris accepts; his completion declaration
+    accepts it)'
+  updated_at: '2026-12-30T22:25:56Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -673,10 +686,15 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T22:25:56Z'
+    from: todo
+    to: done
+    reason: Chris ran the manual checklist with the game and declared the results satisfactory (REQ-006)
+    turn_id: REQ-006
 - id: BL-016
   title: Verification, retro, learnings, publication, sprint index and handoff PR
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -702,7 +720,7 @@ items:
   - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
   - Branch pushed; one PR to main opened and assigned to Chris (P-9)
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T22:25:56Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -715,3 +733,8 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T22:25:56Z'
+    from: todo
+    to: in-progress
+    reason: Human declared Sprint complete; writing completion artifacts
+    turn_id: REQ-006

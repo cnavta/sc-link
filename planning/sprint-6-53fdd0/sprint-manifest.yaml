@@ -6,9 +6,9 @@ goal: >-
 owner: "@cnavta"
 createdAt: "2026-12-30T17:11:07Z"
 startedAt: "2026-12-30T17:11:07Z"
-completedAt: null
-status: in-progress
-completionMode: null
+completedAt: "2026-12-30T22:25:36Z"
+status: complete
+completionMode: normal
 blockers: []
 links:
   branch: "claude/project-thread-pn7rzb"
@@ -25,3 +25,5 @@ notes: |
   Entry condition: the BitBrat externalEvent patch is on BitBrat branch feature/sprint-385-934upo-... (2446a53),
   deployed on staging, not yet on BitBrat main (REQ-003). Execution-plan P-1 covers which BitBrat the POC run uses.
   Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
+  Completed 2026-12-30T22:25:36Z by human declaration "Sprint Complete" (REQ-006), after Chris ran the in-game
+  tests and found them satisfactory. No release or tag (P-8).
