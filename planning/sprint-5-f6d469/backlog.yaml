@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T02:00:49Z
+  updated_at: 2026-12-30T02:01:47Z
   status_values:
     - todo
     - in-progress
@@ -514,7 +514,7 @@ items:
   - id: BL-012
     title: Relay logging and status counters
     priority: P1
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -527,8 +527,14 @@ items:
         warn once per outage then debug
       - relayed, droppedByBuffer and gatewayErrors in StatusCounters are updated from relay events (tests)
       - GatewayRelay exposes its current state for the status line
-    evidence: []
-    updated_at: 2026-12-30T02:00:49Z
+    evidence:
+      - src/relay/relay-log.ts attachRelayLogging (state hints, relayed/droppedByBuffer/gatewayErrors counters);
+        GatewayRelay.state getter
+      - "src/relay/relay-log.test.ts: 9 tests pass (connecting/ready/relayed at info with only type and correlationId,
+        outage logged once, 401 at error once naming BITBRAT_API_TOKEN and 60 s, fatal at error with exit code 1 and the
+        fix, drop warn once per outage then debug with counter, matched chat.error at error / unmatched at warn with
+        counter, inbound and connection.ready at debug only, lost send at warn not counted, state for the status line)"
+    updated_at: 2026-12-30T02:01:47Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -546,10 +552,15 @@ items:
         to: in-progress
         reason: BL-011 done; starting relay logging and counters
         turn_id: REQ-003
+      - at: 2026-12-30T02:01:47Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-013
     title: "Secrets: the token never appears in relay logs or errors"
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -560,7 +571,7 @@ items:
         dead-socket paths; the token value is absent (component)
       - A ws error whose message would carry the Authorization header is scrubbed by the logger (unit)
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T02:01:47Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -572,6 +583,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T02:01:47Z
+        from: todo
+        to: in-progress
+        reason: BL-012 done; starting the secret tests
         turn_id: REQ-003
   - id: BL-014
     title: Document the relay
