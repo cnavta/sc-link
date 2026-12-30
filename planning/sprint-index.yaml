@@ -2,9 +2,9 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T01:36:38Z'
-totalSprints: 4
-activeSprints: 0
+generatedAt: '2026-12-30T01:44:04Z'
+totalSprints: 5
+activeSprints: 1
 completedSprints: 4
 sprints:
 - id: sprint-1-c8ce67
@@ -56,9 +56,23 @@ sprints:
   branch: claude/project-thread-055ef9
   pr: https://github.com/cnavta/sc-link/pull/6
   worktreePath: .worktrees/sprint-4-903354
+- id: sprint-5-f6d469
+  title: 'Gateway relay: mapped envelopes reliably reach a BitBrat api-gateway over
+    /ws/v1'
+  status: planning
+  owner: '@cnavta'
+  createdAt: '2026-12-30T01:40:02Z'
+  startedAt: '2026-12-30T01:40:02Z'
+  completedAt: null
+  completionMode: null
+  manifestPath: planning/sprint-5-f6d469/sprint-manifest.yaml
+  branch: claude/project-thread-pz0hia
+  pr: null
+  worktreePath: .worktrees/sprint-5-f6d469
 statistics:
   byStatus:
     complete: 4
+    planning: 1
   byCompletionMode:
     normal: 4
   averageSprintDuration: PT1H56M51S

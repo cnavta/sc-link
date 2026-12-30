@@ -1,0 +1,408 @@
+# Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-5-f6d469-backlog
+  updated_at: 2026-12-30T01:45:00Z
+  status_values:
+    - todo
+    - in-progress
+    - blocked
+    - done
+    - deferred
+    - cancelled
+  approval_values:
+    - not-required
+    - pending
+    - approved
+sprint:
+  id: sprint-5-f6d469
+  goal: Envelopes from the mapper reliably reach a BitBrat api-gateway over /ws/v1, in inject mode by default and frame
+    mode as fallback.
+  status: planning
+  wip_limit: 1
+items:
+  - id: BL-001
+    title: Warn at startup when the token goes over ws:// to a non-loopback host
+    priority: P1
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - loadConfig adds one warning when BITBRAT_GATEWAY_URL is ws:// and its host is not loopback (isLoopbackHost),
+        recommending wss://
+      - ws://localhost, ws://127.0.0.1, ws://[::1] and any wss:// URL produce no warning (tests)
+      - The warning names the host, never the token
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-002
+    title: Frame builders for inject and frame mode
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - "src/relay/frame-builder.ts buildFrame(event, 'inject', now) returns exactly {type: 'event.inject.v2', payload:
+        {event}, metadata: {id: correlationId, timestamp}} (technical-architecture 4.3)"
+      - "buildFrame(event, 'frame', now) returns exactly {type: event.type, payload: {...event.payload, playerId:
+        identity.external.id, externalEvent}, metadata: {id, timestamp}} (4.4)"
+      - Jest snapshots of both modes built from the 4.6 example envelope with a fixed clock
+      - The input envelope is not mutated (deep-equal before and after)
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-003
+    title: Bounded FIFO with drop-oldest
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - src/relay/fifo.ts BoundedFifo keeps insertion order across push/shift and ring wrap-around
+      - push on a full FIFO drops and returns the oldest item; size never exceeds capacity (capacity 1 and 500 tested)
+      - peek returns the head without removing it
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-004
+    title: Token-bucket pacer
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - "src/relay/token-bucket.ts with an injected clock: rate SC_LINK_MAX_EVENTS_PER_SEC, capacity 1 (P-4)"
+      - A burst of 50 at 10/s never takes more than 10 tokens in any 1 s window (fake clock)
+      - An idle bucket grants the first take at once; msUntilNext reports the wait for the next token
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-005
+    title: Relay state table with backoff, 401 and fatal policies
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - src/relay/gateway-state.ts is a pure transition function over connecting, ready, waiting_for_gateway,
+        auth_failed, fatal, stopped
+      - unauthorized (401) -> auth_failed with a fixed 60 s wait; open_failed, closed, ready_timeout, dead_socket ->
+        waiting_for_gateway with backoff (src/telemetry/backoff.ts, P-1)
+      - ready_ok -> ready and resets backoff; ready_missing_permission -> fatal with exit code 1 and no retry; stop ->
+        stopped from every state
+      - Table test covers every state x input pair
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-006
+    title: Mock api-gateway with every technical-architecture 7.2 capability
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - src/testing/mock-gateway.ts runs a real ws server on 127.0.0.1 port 0 and mirrors BitBrat api-gateway.ts at
+        ee2c386
+      - Rejects an upgrade without the expected bearer token with HTTP 401; accepts only /ws/v1
+      - Sends connection.ready {user_id, permissions} with configurable permissions; records every frame and each
+        upgrade request (headers, URL)
+      - Can reply chat.error for a given metadata.id, and answers event.inject.v2 without event:inject with chat.error
+        like ingress.ts
+      - Can drop every socket on command, stop answering pings, and send arbitrary raw frames
+      - Its own component test proves each capability; close() leaves no open handle
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-007
+    title: "Gateway client: bearer connect, connection.ready handshake, permission check"
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-002
+      - BL-003
+      - BL-004
+      - BL-005
+      - BL-006
+    blocked_reason: null
+    acceptance:
+      - "src/relay/gateway-client.ts GatewayRelay connects with Authorization: Bearer <token> and the configured URL
+        with no ?userId= (asserted on the mock)"
+      - No frame is sent before connection.ready; no connection.ready within 10 s of open closes and backs off (P-5,
+        fake timers)
+      - "inject mode with connection.ready lacking event:inject: exactly one error, state fatal, a fatal event with exit
+        code 1, no reconnect (P-3)"
+      - frame mode connects and sends with an empty permission list
+      - enqueue never throws; start/stop are idempotent like TelemetryClient; stop closes the socket and clears every
+        timer
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-008
+    title: "Send loop: FIFO to pacing to socket, order kept across reconnects"
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-007
+    blocked_reason: null
+    acceptance:
+      - Events are taken from the FIFO only while ready and only when the bucket grants a token, then sent with
+        buildFrame in the configured mode
+      - Events enqueued while disconnected arrive at the mock after reconnect in enqueue order, each exactly once
+        (component)
+      - A full FIFO drops the oldest and emits dropped (droppedByBuffer)
+      - A frame handed to ws.send without a callback error emits sent (relayed, P-7)
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-009
+    title: Heartbeat and ping/pong dead-socket detection
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-007
+    blocked_reason: null
+    acceptance:
+      - "{type:'heartbeat'} is sent every 30 s while ready (fake timers)"
+      - A WS ping is sent every 15 s; no pong before the next ping terminates the socket and reconnects (P-6, fake
+        socket)
+      - "Component: a mock that stops answering pings is detected and the relay reconnects and is ready again"
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-010
+    title: "Inbound frames: chat.error by metadata.id, others ignored"
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-007
+    blocked_reason: null
+    acceptance:
+      - chat.error whose metadata.id matches a sent event emits gatewayError with that id and the gateway message; the
+        event is not resent (component)
+      - chat.error without an id or with an unknown id is reported at warn and still counted (P-7)
+      - Any other inbound frame type and unparsable data are reported at debug and ignored; the relay stays ready
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-011
+    title: Reconnect and 401 policy, crash-free under repeated drops
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-008
+      - BL-009
+      - BL-010
+    blocked_reason: null
+    acceptance:
+      - A 401 upgrade enters auth_failed and retries every 60 s (fake timers), then becomes ready once the mock accepts
+        the token
+      - Refused connections and closes back off 1 s, 2 s, 4 s ... capped at 30 s with jitter (fake timers, injected
+        random)
+      - "Component: 50 forced drops by the mock never raise an unhandled error or exception and the relay ends ready
+        with queued events delivered"
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-012
+    title: Relay logging and status counters
+    priority: P1
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-011
+    blocked_reason: null
+    acceptance:
+      - src/relay/relay-log.ts attachRelayLogging logs one line per real state change (401 and missing permission at
+        error, with a hint naming BITBRAT_API_TOKEN or event:inject)
+      - Each relayed event is logged at info with type and correlationId only; inbound frames at debug; buffer drops at
+        warn once per outage then debug
+      - relayed, droppedByBuffer and gatewayErrors in StatusCounters are updated from relay events (tests)
+      - GatewayRelay exposes its current state for the status line
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-013
+    title: "Secrets: the token never appears in relay logs or errors"
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-012
+    blocked_reason: null
+    acceptance:
+      - Capture every log line and error message across 401, refused, ready timeout, missing permission, chat.error and
+        dead-socket paths; the token value is absent (component)
+      - A ws error whose message would carry the Authorization header is scrubbed by the logger (unit)
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-014
+    title: Document the relay
+    priority: P1
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-013
+    blocked_reason: null
+    acceptance:
+      - architecture.yaml components.gateway-relay records implementation paths, states, timings and decisions P-1 to P-7
+      - technical-architecture 5.3 records the ready timeout, ping interval, pacing capacity and the relayed definition
+      - README explains gateway connection states and that inject mode needs a token with event:inject
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-015
+    title: "Validation: relay component tests in test:component and the sprint script"
+    priority: P0
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-014
+    blocked_reason: null
+    acceptance:
+      - scripts/validate.sh keeps every earlier step and fails if the relay and mock-gateway component suites did not run
+      - The --detectOpenHandles component run passes with the relay suites included
+      - planning/sprint-5-f6d469/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls
+        scripts/validate.sh, and passes
+      - CI (validate workflow) is green on the pushed branch
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
+  - id: BL-016
+    title: Verification, retro, learnings, publication and sprint index
+    priority: P1
+    status: todo
+    approval: pending
+    owner: llm
+    dependencies:
+      - BL-015
+    blocked_reason: null
+    acceptance:
+      - verification-report.md reconciles every backlog item and sprint acceptance 1 to 9
+      - retro.md and key-learnings.md follow AGENTS.md 2.9.1
+      - publication.yaml records branch, head commit, push status and PR (P-8)
+      - planning/sprint-index.yaml regenerated with scripts/regenerate-sprint-index.py
+    evidence: []
+    updated_at: 2026-12-30T01:45:00Z
+    history:
+      - at: 2026-12-30T01:45:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 5 bootstrap (implementation-plan.md section 5), technical-architecture 4.3, 4.4, 5.3,
+          7.2 and the code on main 9ee5bf0
+        turn_id: REQ-002
