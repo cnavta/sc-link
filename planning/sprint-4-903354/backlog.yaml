@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:26:33Z'
+  updated_at: '2026-12-30T01:29:12Z'
   status_values:
   - todo
   - in-progress
@@ -554,7 +554,7 @@ items:
 - id: BL-013
   title: 'Validation: filter coverage gate and sprint script'
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -567,7 +567,9 @@ items:
   evidence:
   - bash scripts/validate.sh exit 0 locally (coverage gate check, 391 tests, lines 98.55%)
   - planning/sprint-4-903354/validate_deliverable.sh
-  updated_at: '2026-12-30T01:26:32Z'
+  - 'CI validate success on 90d67c3: push run https://github.com/cnavta/sc-link/actions/runs/52654605200 and pull_request
+    run https://github.com/cnavta/sc-link/actions/runs/52654632816'
+  updated_at: '2026-12-30T01:29:12Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -590,10 +592,15 @@ items:
     to: in-progress
     reason: Local validation passes; waiting for CI on the pushed branch
     turn_id: REQ-004
+  - at: '2026-12-30T01:29:12Z'
+    from: in-progress
+    to: done
+    reason: CI passed on the pushed branch; all acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -604,8 +611,11 @@ items:
   - publication.yaml records the branch, head commit, push status and PR
   - planning/sprint-index.yaml regenerated with python3 scripts/regenerate-sprint-index.py
   - Branch pushed and the handoff PR opened and assigned to Chris (P-6)
-  evidence: []
-  updated_at: '2026-12-30T01:26:33Z'
+  evidence:
+  - verification-report.md, retro.md, key-learnings.md, publication.yaml; planning/sprint-index.yaml regenerated
+  - PR https://github.com/cnavta/sc-link/pull/6 (assigned cnavta; review request refused by GitHub because Chris is the PR
+    author, as in sprint 3)
+  updated_at: '2026-12-30T01:29:12Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -622,4 +632,9 @@ items:
     from: todo
     to: in-progress
     reason: BL-013 validated locally; writing the handoff artifacts
+    turn_id: REQ-005
+  - at: '2026-12-30T01:29:12Z'
+    from: in-progress
+    to: done
+    reason: 'Handoff artifacts written, branch pushed, PR #6 opened and assigned to Chris'
     turn_id: REQ-005

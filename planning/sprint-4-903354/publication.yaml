@@ -1,13 +1,13 @@
 branch: claude/project-thread-055ef9
-headCommit: pending  # set after the push
-pushStatus: "pending"
+headCommit: 90d67c355a1c20c11a62f092c64a783c00a1e222  # validated handoff commit; the evidence commit after it changes only sprint records
+pushStatus: "succeeded"
 notes: |
   Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
   The planning commit (e6f7180) was pushed for review at the approval gate; implementation commits were pushed
-  together at handoff.
+  together at handoff. CI (validate) passed on 90d67c3 for both the push and the pull_request runs.
 pr:
   desired: true
   owner: llm
   timing: at completion handoff (P-6, approved REQ-003)
-  status: "planned"
-  url: null
+  status: "created"  # open and green; merge is the human's
+  url: "https://github.com/cnavta/sc-link/pull/6"

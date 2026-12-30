@@ -1,12 +1,12 @@
 # Verification Report — sprint-4-903354 (Filter and envelope mapper)
 
-**Result**: BL-001 to BL-012 are `done` with evidence; BL-013 is done locally and closes with the CI run on the pushed branch; BL-014 is this handoff. All eight sprint acceptance criteria (execution-plan section 7) are met. No deviation from the approved plan; one small refactor (SDK_SCHEMA_VERSION moved to `src/telemetry/sdk-version.ts`, re-exported by `src/app.ts`, so the mapper doesn't import the app).
+**Result**: BL-001 to BL-014 are `done` with evidence. CI passed on the handoff head 90d67c3 ([push run](https://github.com/cnavta/sc-link/actions/runs/52654605200), [PR run](https://github.com/cnavta/sc-link/actions/runs/52654632816)); PR [#6](https://github.com/cnavta/sc-link/pull/6) is open for Chris. All eight sprint acceptance criteria (execution-plan section 7) are met. No deviation from the approved plan; one small refactor (SDK_SCHEMA_VERSION moved to `src/telemetry/sdk-version.ts`, re-exported by `src/app.ts`, so the mapper doesn't import the app).
 
 ## 1. Sprint acceptance
 
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
-| 1 | Every bootstrap *Tests* row test exists and passes, locally and in CI | met | section 3; 391/391 Jest tests (233 before the sprint); CI on the pushed branch (publication.yaml) |
+| 1 | Every bootstrap *Tests* row test exists and passes, locally and in CI | met | section 3; 391/391 Jest tests (233 before the sprint); CI success on 90d67c3 (Node 24) |
 | 2 | Only mapped **and** whitelisted types produce an envelope | met | `whitelist.test.ts`: 6 types × whitelisted/not, plus UNSPECIFIED, unknown name, unknown number, missing type |
 | 3 | `identity.external.id` always `SC_LINK_PLAYER_ID`; `displayName` absent without actor or name | met | `envelope-mapper.test.ts` identity block (3 tests) |
 | 4 | `correlationId` valid UUID, deterministic, changes with any input | met | `correlation-id.test.ts` (9, incl. a snapshot pinning the encoding); mapper ids block |
@@ -31,7 +31,7 @@
 | BL-010 Frame processor (P-2) | done | `frame-processor.test.ts` 9; `status-line.test.ts` |
 | BL-011 `npm start` wiring (P-1) | done | `app.test.ts` 15 (5 new); `index.component.test.ts` |
 | BL-012 Docs | done | `architecture.yaml` parses; technical-architecture 4.2/4.5 camelCase; README |
-| BL-013 Validation | done | validate.sh pass locally; CI result in publication.yaml |
+| BL-013 Validation | done | validate.sh pass locally; CI success on 90d67c3 |
 | BL-014 Handoff | done | this report, retro, key-learnings, publication.yaml, sprint index |
 
 No item is `blocked`, `deferred` or `cancelled`.
