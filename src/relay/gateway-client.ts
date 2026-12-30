@@ -145,6 +145,9 @@ export class GatewayRelay extends EventEmitter<GatewayRelayEvents> {
   private retryTimer: NodeJS.Timeout | undefined;
   private sendTimer: NodeJS.Timeout | undefined;
   private awaitingPong = false;
+  /** Frames handed to ws.send whose callback has not fired yet. */
+  private inFlight = 0;
+  private flushWaiter: (() => void) | undefined;
 
   constructor(private readonly options: GatewayRelayOptions) {
     super();
@@ -177,6 +180,36 @@ export class GatewayRelay extends EventEmitter<GatewayRelayEvents> {
       return;
     }
     this.apply({ kind: 'stop' });
+  }
+
+  /**
+   * Shutdown flush (technical-architecture 5, sprint-6-53fdd0 P-3): keep sending queued events while the relay is
+   * `ready` and resolve when the FIFO is empty and every handed frame's send callback has fired, or when
+   * `timeoutMs` passes, or as soon as the relay is (or becomes) anything but `ready`. It never opens a socket or
+   * waits for a reconnect. `sent` counts events confirmed by their send callback during the flush; `left` is what
+   * is still queued. Never rejects.
+   */
+  flush(timeoutMs: number): Promise<{ sent: number; left: number }> {
+    return new Promise((resolve) => {
+      let sent = 0;
+      const onSent = () => {
+        sent += 1;
+      };
+      this.on('sent', onSent);
+      const done = () => {
+        clearTimeout(timer);
+        this.off('sent', onSent);
+        if (this.flushWaiter === check) this.flushWaiter = undefined;
+        resolve({ sent, left: this.fifo.size });
+      };
+      const check = () => {
+        if (this.current !== 'ready' || (this.fifo.size === 0 && this.inFlight === 0)) done();
+      };
+      const timer = setTimeout(done, Math.max(0, timeoutMs));
+      this.flushWaiter = check;
+      this.pump();
+      check();
+    });
   }
 
   /**
@@ -233,6 +266,7 @@ export class GatewayRelay extends EventEmitter<GatewayRelayEvents> {
   private setState(change: RelayStateChange): void {
     this.current = change.to;
     this.emit('state', change);
+    if (change.to !== 'ready') this.flushWaiter?.();
   }
 
   // --- socket ----------------------------------------------------------------------------------------------
@@ -287,6 +321,7 @@ export class GatewayRelay extends EventEmitter<GatewayRelayEvents> {
     const socket = this.socket;
     this.socket = undefined;
     this.socketId += 1; // late callbacks from the closed socket are ignored
+    this.inFlight = 0;
     try {
       socket?.terminate();
     } catch {
@@ -394,11 +429,16 @@ export class GatewayRelay extends EventEmitter<GatewayRelayEvents> {
         continue;
       }
       this.rememberSent(ref);
+      const socketId = this.socketId;
+      this.inFlight += 1;
       const handed = this.sendRaw(data, (err) => {
+        if (socketId === this.socketId) this.inFlight -= 1;
         if (err) this.emit('sendFailed', { ...ref, error: errorName(err) });
         else this.emit('sent', ref);
+        this.flushWaiter?.();
       });
       if (!handed) {
+        this.inFlight -= 1;
         // The socket went away between the state check and the send: keep the event for the next connection.
         this.sentIds.delete(ref.id);
         this.requeueFront(event);

@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-actor-downed",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player downed (external.sc.actor.downed.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.actor.downed.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Player downed: hang in there!"
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

@@ -1,0 +1,13 @@
+branch: claude/project-thread-pn7rzb
+headCommit: 269f911  # validated implementation head; the completion commit changes only sprint records
+pushStatus: "succeeded"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Pushed at the approval gate (64ce371, 5969be5), after BL-009 to collect CI evidence (ae51f01, CI run
+  52805838291 green), after BL-013 (f8b57b0, 269f911), and with the completion commit.
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-9, approved REQ-004)
+  status: "created"  # open at sprint completion; merge is the human's
+  url: "https://github.com/cnavta/sc-link/pull/8"

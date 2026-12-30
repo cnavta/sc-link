@@ -1,0 +1,29 @@
+id: sprint-6-53fdd0
+title: "End to end and POC run: npm start relays real game events to a local BitBrat"
+goal: >-
+  npm start runs the whole pipeline: real game events arrive in a local BitBrat as external.sc.* events, are routed
+  by rules, and the setup is documented so it can be repeated (implementation-plan.md section 6, Sprint 6 bootstrap).
+owner: "@cnavta"
+createdAt: "2026-12-30T17:11:07Z"
+startedAt: "2026-12-30T17:11:07Z"
+completedAt: "2026-12-30T22:25:36Z"
+status: complete
+completionMode: normal
+blockers: []
+links:
+  branch: "claude/project-thread-pn7rzb"
+  pr: "https://github.com/cnavta/sc-link/pull/8"
+  bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#6-sprint-6-end-to-end-and-poc-run"
+  architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
+notes: |
+  Started by the human's "Start a new sprint" for Sprint 6 of the v1 implementation plan (REQ-001).
+  Baseline: main = 8efefc1 (PR #7 merged sprint-5-f6d469, including its completion commits).
+  Branch deviation: AGENTS.md 2.2 step 4 names feature/<sprint-id>-<desc>. This session may push only to
+  claude/project-thread-pn7rzb, so the worktree .worktrees/sprint-6-53fdd0 uses that branch (from main 8efefc1).
+  Templates cited by AGENTS.md under documentation/reference/ still do not exist; the execution plan and backlog
+  follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-5-f6d469's artifacts as the model.
+  Entry condition: the BitBrat externalEvent patch is on BitBrat branch feature/sprint-385-934upo-... (2446a53),
+  deployed on staging, not yet on BitBrat main (REQ-003). Execution-plan P-1 covers which BitBrat the POC run uses.
+  Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
+  Completed 2026-12-30T22:25:36Z by human declaration "Sprint Complete" (REQ-006), after Chris ran the in-game
+  tests and found them satisfactory. No release or tag (P-8).

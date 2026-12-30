@@ -1,0 +1,31 @@
+{
+  "id": "sc-link-actor-dead",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player died (to llm-bot) (external.sc.actor.dead.v1, sc-link example rule)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.actor.dead.v1\"]}",
+  "enrichments": {
+    "annotations": [
+      {
+        "id": "sc-link-dead-prompt",
+        "kind": "prompt",
+        "source": "event-router",
+        "value": "A Star Citizen player just died in game. Using the event payload (location, cause, vehicle and contract context when present), write one short, sympathetic and lightly humorous line for the player's chat. Do not invent details that are not in the event."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "analysis",
+    "slip": [
+      {
+        "v": "1",
+        "id": "llm-bot",
+        "nextTopic": "internal.llmbot.v1",
+        "attributes": {
+          "origin": "event-router"
+        },
+        "maxAttempts": 2
+      }
+    ]
+  }
+}

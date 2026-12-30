@@ -6,6 +6,9 @@ project:
   name: sc-link
   version: 0.0.0
   status: in-development
+  stage: >-
+    v1 POC pipeline wired end to end and proven by dev:mock (sprint-6-53fdd0); the manual run with the game is the
+    remaining v1 acceptance step.
   description: >
     Runs beside the Star Citizen client. Subscribes to the local telemetry gRPC stream, keeps only whitelisted
     discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
@@ -58,11 +61,30 @@ runtime:
     lint: ESLint 10 flat config + typescript-eslint; production code may not import src/testing/.
     coverage: 85% lines overall, 90% lines for src/filter/; src/testing/ excluded.
     soak: npm run soak:telemetry (src/testing/soak-telemetry.ts), run by scripts/validate.sh (sprint-3 P-6).
+    end_to_end: >-
+      npm run dev:mock (src/testing/dev-mock.ts, sprint-6-53fdd0 P-5): the built dist/index.js as a child process
+      between the mock telemetry server and the mock gateway, scripted scenario (game absent, stream, resend,
+      non-whitelisted and unknown types, stall, gateway drop, SIGTERM), exit non-zero on any failed check or after
+      60 s. scripts/validate.sh runs it as the runtime health check, plus a deliberately broken run (--break=whitelist)
+      that must exit 1.
   validation:
     entry_point: scripts/validate.sh
     ci: .github/workflows/validate.yml runs scripts/validate.sh on every push and pull request.
     rule: Each sprint's validate_deliverable.sh calls scripts/validate.sh; later sprints extend it and never shrink it.
 components:
+  entry:
+    description: >-
+      Process entry and pipeline wiring: src/index.ts calls startApp (src/app.ts), which loads config and the
+      whitelist and runs telemetry client -> frame context -> filter -> mapper -> FIFO -> gateway relay
+      (sprint-6-53fdd0).
+    shutdown: >-
+      SIGINT/SIGTERM: stop the status timer and the telemetry stream, flush the FIFO for at most 2 s (only while the
+      gateway is ready; it never waits for a reconnect, and it waits for each handed frame's send callback), close the
+      socket, log the final status line, exit 0. Events still queued are logged once at warn with their count. A
+      second signal while stopping is ignored (P-3). Relay fatal stops without a flush and exits 1 (P-4).
+    status_line: >-
+      Every 60 s at info and once more when stopping (final: true): telemetry and gateway state, uptime and every
+      counter (technical-architecture 5.4, P-2). No env var; tests shorten it through AppDeps.statusIntervalMs.
   telemetry-client:
     description: gRPC client for the local Star Citizen telemetry stream.
     protocol: gRPC
@@ -135,7 +157,7 @@ components:
       try/catch, so other events of the frame survive (sprint-4 P-2, P-5).
     wiring: >-
       npm start runs the frame processor on every telemetry frame; mapped events are logged at debug (type and
-      correlationId) and passed to AppDeps.onEvent, where the gateway relay attaches in sprint 5 (sprint-4 P-1).
+      correlationId) and queued on the gateway relay (sprint-6-53fdd0).
     correlation_id: >-
       UUID v5 of the name "<linkSessionId>:<header.sequence>:<eventIndex>" in namespace
       17732c56-a724-4365-bd0c-7a95383c32a3 (src/filter/correlation-id.ts, sprint-4-903354 P-4), so resent frames
@@ -149,7 +171,9 @@ components:
     modes:
       inject: >-
         Default. Sends {type: event.inject.v2, payload: {event: InternalEventV2}, metadata: {id}}. The token needs
-        the event:inject permission. BitBrat must keep externalEvent in event.inject.v2 (one-field gateway patch).
+        the event:inject permission. BitBrat must keep externalEvent in event.inject.v2: done in BitBrat
+        sprint-385-934upo (branch feature/sprint-385-934upo-preserve-raw-event-properties-, deployed on staging,
+        not yet on BitBrat main at 2026-12-30).
       frame: >-
         Fallback (SC_LINK_GATEWAY_MODE=frame). Sends {type, payload, metadata: {id}}; the gateway builds the
         envelope, so identity and externalEvent travel inside payload.
@@ -157,8 +181,8 @@ components:
       src/relay/ (sprint-5-f6d469): frame-builder.ts (4.3 / 4.4 frames, metadata.id = correlationId), fifo.ts
       (bounded drop-oldest), token-bucket.ts, gateway-state.ts (pure transition table), gateway-client.ts
       (GatewayRelay, ws with an injectable socket factory), relay-log.ts (state lines and counters). Tested against
-      src/testing/mock-gateway.ts, which mirrors BitBrat api-gateway.ts at ee2c386. Not attached to npm start until
-      sprint 6 (sprint-5 P-2).
+      src/testing/mock-gateway.ts, which mirrors BitBrat api-gateway.ts at ee2c386. Attached to npm start in
+      sprint-6-53fdd0; flush(timeoutMs) serves the shutdown flush.
     states: >-
       connecting (socket opening or waiting for connection.ready), ready, waiting_for_gateway (refused, closed,
       no connection.ready within 10 s (P-5), no pong by the next 15 s ping (P-6); shared backoff 1 s to 30 s, x2,
@@ -175,6 +199,8 @@ components:
       At most once across a socket drop (no gateway ack); events still queued survive reconnects in order.
     notes:
       - Each whitelisted type needs a matching BitBrat event-router rule, or the event goes to internal.router.dlq.v1.
+        Example rules, one per type, are in config/bitbrat/routing-rules/ (BitBrat routing_rules rows; P-6);
+        scripts/routing-rules-sql.js prints the upsert SQL.
       - The gateway sends no success ack and has no app-level rate limit; sc-link must pace itself.
       - BitBrat's ApiGatewayClient (tools/brat) is not a published package; do not depend on it.
 configuration:

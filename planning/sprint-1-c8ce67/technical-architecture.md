@@ -211,7 +211,7 @@ Layout follows AGENTS.md §6.
 | Mapper | `src/filter/envelope-mapper.ts` | Pure function `(event, eventIndex, frame, context, config) → InternalEventV2`, per §4. Applies the raw-field drop list. Most unit tests live here. |
 | Relay | `src/relay/` | `ws` client to `BITBRAT_GATEWAY_URL` with `Authorization: Bearer <token>`. Waits for `connection.ready`, sends frames in mode (a) or (b), heartbeats, reconnects, buffers, paces (§5.3). Does **not** depend on BitBrat's `ApiGatewayClient`. |
 | Types | `src/types/` | A local copy of the InternalEventV2 subset sc-link writes, with the BitBrat commit it was copied from. BitBrat publishes no types package. |
-| Entry | `src/index.ts` | Wires modules, logging (pino, JSON lines), and graceful shutdown on SIGINT/SIGTERM (close the stream, flush the buffer for up to 2 s, close the socket). |
+| Entry | `src/index.ts` | Wires modules, logging (pino, JSON lines), and graceful shutdown on SIGINT/SIGTERM (close the stream, flush the buffer for up to 2 s, close the socket). Implemented in `src/app.ts` (sprint-6-53fdd0): the flush runs only while the gateway is `ready` and never waits for a reconnect; undelivered events are logged once with their count; relay `fatal` exits 1 without a flush. |
 
 ### 5.1 Telemetry connection states
 
@@ -253,7 +253,7 @@ Values fixed in sprint-5-f6d469 (P-3 to P-7), where this table left them open: n
 | Signal | Design |
 |---|---|
 | Logs | pino JSON lines to stdout. `info`: state changes (telemetry and gateway), each relayed event (type, `correlationId`), startup summary with secrets redacted. `debug`: dropped events with the reason, inbound gateway frames. `error`: failures with context. Never per frame at `info`. |
-| Status line | Every 60 s at `info`: telemetry state, gateway state, counters since start (frames, events seen, relayed, dropped by whitelist, dropped as resend, dropped by buffer, gateway errors). |
+| Status line | Every 60 s at `info`: telemetry state, gateway state, counters since start (frames, events seen, relayed, dropped by whitelist, dropped as resend, dropped by buffer, gateway errors). Also logged once when sc-link stops (`final status …`, sprint-6-53fdd0 P-2), so a short run still reports its counters. |
 | Redaction | The logger is configured with redaction paths for the passphrase and the token, and config objects are logged only through a redacting serializer. |
 
 ### 5.5 Configuration

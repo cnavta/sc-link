@@ -1,6 +1,6 @@
 /**
  * Status line (technical-architecture 5.4): every 60 s at info, the telemetry and gateway states and the
- * counters since start. This module only formats it; the timer is wired with the pipeline in sprint 6.
+ * counters since start. This module only formats it; src/app.ts runs the timer and logs a final line on stop.
  */
 export interface StatusCounters {
   frames: number;
