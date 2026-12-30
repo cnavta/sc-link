@@ -55,3 +55,18 @@
   that delivers the item.
 - **Changes:** every item `approval: approved`; manifest and backlog sprint status `in-progress`; BL-001
   `in-progress` (WIP limit 1).
+
+## REQ-004 — 2026-12-30T01:50Z onward — Implementation
+
+- **Scope:** approved items only, in backlog order, WIP limit 1. Each item's start and completion is written to
+  `backlog.yaml` in the commit that delivers it (REQ-003 instruction).
+- **Commits so far:** a803c0e BL-001; 6eea2ca BL-002; 9bdd39b BL-003; 1856889 BL-004; 23ee393 BL-005;
+  e4c193a BL-006; 8b93867 BL-007 (GatewayRelay class with handshake tests).
+- **Commit grouping (deviation, recorded):** BL-008 to BL-011 are tests and small fixes of behaviour that lives in
+  one class (`GatewayRelay`) and one pair of test files; splitting the shared test files into four commits would
+  have meant partial-hunk staging with no reviewable gain, so they land in one commit whose message lists all four.
+- **Fixes found by tests:** the throwing-factory path used `queueMicrotask`, which Jest fake timers intercept; it
+  now uses a resolved promise. `MockGateway.start()` takes a port so a test can bring a gateway back on the URL
+  the relay already uses.
+- **Validation:** `npx jest` for each item's tests, `tsc --noEmit`, `eslint src`; the relay component suite run 5
+  times in a row green; component project with `--detectOpenHandles`: 51 tests, no open handle.

@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-5-f6d469 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-5-f6d469-backlog
-  updated_at: 2026-12-30T01:57:44Z
+  updated_at: 2026-12-30T02:00:49Z
   status_values:
     - todo
     - in-progress
@@ -328,7 +328,7 @@ items:
   - id: BL-008
     title: "Send loop: FIFO to pacing to socket, order kept across reconnects"
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -341,8 +341,15 @@ items:
         (component)
       - A full FIFO drops the oldest and emits dropped (droppedByBuffer)
       - A frame handed to ws.send without a callback error emits sent (relayed, P-7)
-    evidence: []
-    updated_at: 2026-12-30T01:57:44Z
+    evidence:
+      - "src/relay/gateway-client.ts pump(): FIFO -> token bucket -> ws.send only while ready; requeue at the front if
+        the socket closed between check and send"
+      - "src/relay/gateway-client.test.ts send loop: 5 unit tests pass (25-event burst paced 10/s in order,
+        queued-while-disconnected sent in order on the next socket and nothing twice, drop-oldest at bufferSize 3, send
+        callback error = sendFailed not sent, closing socket keeps the event)"
+      - "src/relay/gateway-client.component.test.ts delivery: 20 events across a drop arrive in order each once; a burst
+        is paced at 100/s"
+    updated_at: 2026-12-30T02:00:48Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -360,10 +367,15 @@ items:
         to: in-progress
         reason: BL-007 done; starting the send loop tests
         turn_id: REQ-003
+      - at: 2026-12-30T02:00:48Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-009
     title: Heartbeat and ping/pong dead-socket detection
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -374,8 +386,15 @@ items:
       - A WS ping is sent every 15 s; no pong before the next ping terminates the socket and reconnects (P-6, fake
         socket)
       - "Component: a mock that stops answering pings is detected and the relay reconnects and is ready again"
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - src/relay/gateway-client.ts onReady/onPingTick (heartbeat 30 s, ping 15 s, no pong by next ping = dead_socket,
+        P-6)
+      - "src/relay/gateway-client.test.ts liveness: 4 unit tests pass with fake timers (heartbeat at exactly 30 s then
+        every 30 s, pings every 15 s kept alive by pongs, no pong -> terminate + 1 s backoff + new socket, nothing
+        before ready)"
+      - "component: heartbeats on schedule; a mock that stops answering pings is detected and the relay is ready again
+        on a new connection"
+    updated_at: 2026-12-30T02:00:48Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -388,10 +407,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
         turn_id: REQ-003
+      - at: 2026-12-30T02:00:48Z
+        from: todo
+        to: in-progress
+        reason: BL-007 done; liveness was implemented with the client, testing it now
+        turn_id: REQ-003
+      - at: 2026-12-30T02:00:48Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-010
     title: "Inbound frames: chat.error by metadata.id, others ignored"
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -402,8 +431,14 @@ items:
         event is not resent (component)
       - chat.error without an id or with an unknown id is reported at warn and still counted (P-7)
       - Any other inbound frame type and unparsable data are reported at debug and ignored; the relay stays ready
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - src/relay/gateway-client.ts onMessage (chat.error matched against the last 1 000 sent ids; other frames emitted
+        as inbound)
+      - "src/relay/gateway-client.test.ts inbound: 4 unit tests pass (matched chat.error not resent, unmatched/no-id
+        reported matched:false, other types and unparsable data ignored while staying ready, 1 000-id memory)"
+      - "component: chat.error for the 2nd of 3 events reported with its id, each event received exactly once; unknown
+        frames ignored and sending continues"
+    updated_at: 2026-12-30T02:00:49Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -416,10 +451,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
         turn_id: REQ-003
+      - at: 2026-12-30T02:00:49Z
+        from: todo
+        to: in-progress
+        reason: BL-007 done; testing inbound handling
+        turn_id: REQ-003
+      - at: 2026-12-30T02:00:49Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-011
     title: Reconnect and 401 policy, crash-free under repeated drops
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -434,8 +479,16 @@ items:
         random)
       - "Component: 50 forced drops by the mock never raise an unhandled error or exception and the relay ends ready
         with queued events delivered"
-    evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    evidence:
+      - src/relay/gateway-client.ts apply() executes the gateway-state waits with the shared Backoff (P-1);
+        MockGateway.start(port) added to bring a gateway back on the same port
+      - "src/relay/gateway-client.test.ts reconnect: 6 unit tests pass (401 retried at exactly 60 s three times then
+        ready; backoff 1,2,4,8,16,30,30,30 s incl. an HTTP 503; +20% jitter = 1 200 ms; backoff reset after ready; close
+        before open; late events from a closed socket ignored)"
+      - "component: wrong token retried on the fixed interval until accepted; gateway down retried 10/20/40 ms then
+        ready when it comes back; 50 forced drops with no uncaught exception or rejection, ends ready, queue drained, no
+        duplicate and order kept; 5 consecutive runs green; component project --detectOpenHandles clean (51 tests)"
+    updated_at: 2026-12-30T02:00:49Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -448,10 +501,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
         turn_id: REQ-003
+      - at: 2026-12-30T02:00:49Z
+        from: todo
+        to: in-progress
+        reason: BL-008 to BL-010 done; testing reconnect policies
+        turn_id: REQ-003
+      - at: 2026-12-30T02:00:49Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-003
   - id: BL-012
     title: Relay logging and status counters
     priority: P1
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -465,7 +528,7 @@ items:
       - relayed, droppedByBuffer and gatewayErrors in StatusCounters are updated from relay events (tests)
       - GatewayRelay exposes its current state for the status line
     evidence: []
-    updated_at: 2026-12-30T01:50:43Z
+    updated_at: 2026-12-30T02:00:49Z
     history:
       - at: 2026-12-30T01:45:00Z
         from: null
@@ -477,6 +540,11 @@ items:
         from: todo
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-8 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T02:00:49Z
+        from: todo
+        to: in-progress
+        reason: BL-011 done; starting relay logging and counters
         turn_id: REQ-003
   - id: BL-013
     title: "Secrets: the token never appears in relay logs or errors"

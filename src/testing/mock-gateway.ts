@@ -145,8 +145,15 @@ export class MockGateway extends EventEmitter {
     if (ws.readyState === ws.OPEN) ws.send(typeof frame === 'string' ? frame : JSON.stringify(frame));
   }
 
-  async start(): Promise<number> {
-    await new Promise<void>((resolve) => this.http.listen(0, '127.0.0.1', resolve));
+  /** Listen on 127.0.0.1; port 0 (default) picks a free port. A fixed port lets a test bring a gateway back. */
+  async start(port = 0): Promise<number> {
+    await new Promise<void>((resolve, reject) => {
+      this.http.once('error', reject);
+      this.http.listen(port, '127.0.0.1', () => {
+        this.http.off('error', reject);
+        resolve();
+      });
+    });
     return this.port;
   }
 
