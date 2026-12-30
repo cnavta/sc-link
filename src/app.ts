@@ -6,9 +6,9 @@ import type { Config } from './config/schema';
 import { emptyCounters, type StatusCounters } from './logging/status-line';
 import { TelemetryClient, grpcStreamFactory, type StreamFactory } from './telemetry/telemetry-client';
 import { attachTelemetryLogging } from './telemetry/telemetry-log';
+import { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 
-/** Vendored SDK schema version, recorded in every relayed event (technical-architecture 4.2). */
-export const SDK_SCHEMA_VERSION = 'sc.game.telemetry.v1@sc-5.0.5';
+export { SDK_SCHEMA_VERSION } from './telemetry/sdk-version';
 
 type Signal = 'SIGINT' | 'SIGTERM';
 const SHUTDOWN_SIGNALS: Signal[] = ['SIGINT', 'SIGTERM'];

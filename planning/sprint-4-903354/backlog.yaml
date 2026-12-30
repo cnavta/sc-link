@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:19:39Z'
+  updated_at: '2026-12-30T01:20:50Z'
   status_values:
   - todo
   - in-progress
@@ -322,7 +322,7 @@ items:
 - id: BL-008
   title: Envelope mapper (technical-architecture 4.2)
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -344,8 +344,12 @@ items:
   - message, candidates, qos, metadata and ingress.principal are never set
   - A frame with a missing or non-decimal header.sequence or header.gameTimeUnixMs throws MalformedFrameError (P-5)
   - For each of the six event fixtures the output validates against the BL-006 schema
-  evidence: []
-  updated_at: '2026-12-30T01:19:39Z'
+  evidence:
+  - src/filter/envelope-mapper.ts; SDK_SCHEMA_VERSION moved to src/telemetry/sdk-version.ts (re-exported by src/app.ts) so
+    the mapper does not import the app
+  - 'src/filter/envelope-mapper.test.ts: 31 tests pass (six types schema-valid, every bootstrap fixture schema-valid, constants,
+    forbidden fields absent, identity rules, ids, channel/egress, context and raw section, MalformedFrameError cases)'
+  updated_at: '2026-12-30T01:20:50Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -363,10 +367,15 @@ items:
     to: in-progress
     reason: Dependencies BL-001, 003, 004, 005, 006, 007 done; starting the envelope mapper
     turn_id: REQ-003
+  - at: '2026-12-30T01:20:50Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-009
   title: Snapshot of the 4.6 example and per-type mapping tests
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -378,7 +387,7 @@ items:
   - A table test checks type and kind for each of the six types end to end through selectEvents and mapEvent
   - A two-event frame yields two envelopes with different correlationIds and the same rawPayload.frame
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:20:50Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -390,6 +399,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:20:50Z'
+    from: todo
+    to: in-progress
+    reason: BL-008 done; starting the 4.6 snapshot and end-to-end type table
     turn_id: REQ-003
 - id: BL-010
   title: Frame processor with per-event error handling and counters
