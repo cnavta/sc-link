@@ -110,13 +110,13 @@ An entry that is not one of the six mapped types is a startup error, so a typo c
 | `ingress.principal` | not set | The gateway always stamps it. |
 | `identity.external.id` | `SC_LINK_PLAYER_ID` (required) | config. The in-game name is not used as the id, so BitBrat keys the player on an id the player chose (human decision, REQ-005). |
 | `identity.external.platform` | `'star-citizen'` | constant |
-| `identity.external.displayName` | `actor.state.player_name` | frame (absent while no actor exists) |
+| `identity.external.displayName` | `actor.state.playerName` | frame (absent while no actor exists) |
 | `egress` | `{ destination: SC_LINK_EGRESS_DESTINATION ?? 'api-gateway', connector: 'api', type: 'event' }` | The gateway delivers `api` egress to the connection whose id equals `identity.external.id`. sc-link's connection id is the token owner's uid, so a reply reaches sc-link only if `SC_LINK_PLAYER_ID` equals that uid. v1 ignores replies anyway (§5.3); routing rules that answer should set their own egress (for example Discord). |
 | `externalEvent.id` | same as `correlationId` | |
 | `externalEvent.source` | `'star-citizen.telemetry'` | constant |
 | `externalEvent.kind` | per §4.1 | |
 | `externalEvent.version` | `'sc.game.telemetry.v1@sc-5.0.5'` | vendored SDK version |
-| `externalEvent.createdAt` | `header.game_time_unix_ms` as ISO 8601 | frame |
+| `externalEvent.createdAt` | `header.gameTimeUnixMs` as ISO 8601 | frame |
 | `externalEvent.metadata` | normalized context, §4.5 | frame |
 | `externalEvent.rawPayload` | `{ event: <GameEvent as JSON>, frame: <TelemetryStreamResponse as JSON minus dropped fields> }` (A4) | frame |
 | `payload` | the same normalized context as `externalEvent.metadata`, plus `kind` | Routing rules and llm-bot read `payload` today, and the gateway keeps it in both modes. |
@@ -147,20 +147,22 @@ The gateway builds the envelope: `correlationId` = `metadata.id` (dedupe still w
 
 Built from the frame that carried the event. A field is omitted when its sub-frame is absent.
 
+Source paths use the decoded lowerCamelCase spelling (proto-loader `keepCase: false`, sprint-3-88b7f0 P-5; updated in sprint-4-903354 BL-012). The .proto files spell the same fields in snake_case.
+
 | Key | From |
 |---|---|
 | `kind` | §4.1 |
-| `player.name` | `actor.state.player_name` |
-| `game.state`, `game.mode` | `game.state` (enum name), `game.game_mode` |
-| `location.path` | `actor.state.location.hierarchy[].display_name`, outermost first |
+| `player.name` | `actor.state.playerName` |
+| `game.state`, `game.mode` | `game.state` (enum name), `game.gameMode` |
+| `location.path` | `actor.state.location.hierarchy[].displayName`, outermost first |
 | `location.ids` | `actor.state.location.hierarchy[].id` (stable, non-localized; use these in routing rules) |
-| `location.jurisdiction`, `location.armistice` | `actor.state.location.jurisdiction.display_name`, `armistice_zone` |
-| `actor.locomotion`, `actor.seat`, `actor.operatorMode` | `actor.state.locomotion`, `seat_name`, `operator_mode` |
-| `vehicle.name`, `vehicle.className` | `vehicle.state.name`, `class_name` |
+| `location.jurisdiction`, `location.armistice` | `actor.state.location.jurisdiction.displayName`, `armisticeZone` |
+| `actor.locomotion`, `actor.seat`, `actor.operatorMode` | `actor.state.locomotion`, `seatName`, `operatorMode` |
+| `vehicle.name`, `vehicle.className` | `vehicle.state.name`, `className` |
 | `contract.title`, `contract.objective` | last known `ActorContract.details` (§5.2) |
-| `frame.sequence`, `frame.gameTime` | `header.sequence`, `header.game_time_unix_ms` |
+| `frame.sequence`, `frame.gameTime` | `header.sequence`, `header.gameTimeUnixMs` |
 
-Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTION_STATE_ON_FOOT` or `1`). Proto decoding uses `@grpc/proto-loader` options `{ enums: String, longs: String, defaults: false, oneofs: true, includeDirs: ['proto'] }`; `int64` values become strings. With `defaults: false` an unset proto3 scalar is absent (for example `armistice_zone: false` is not sent), so the context builder applies proto3 defaults for booleans it reports (`location.armistice`), and omits everything else that is absent. `rawPayload.frame` stays exactly as decoded.
+Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTION_STATE_ON_FOOT` or `1`). Proto decoding uses `@grpc/proto-loader` options `{ enums: String, longs: String, defaults: false, oneofs: true, includeDirs: ['proto'] }`; `int64` values become strings. With `defaults: false` an unset proto3 scalar is absent (for example `armisticeZone: false` is not sent), so the context builder applies proto3 defaults for booleans it reports (`location.armistice`), and omits everything else that is absent. `rawPayload.frame` stays exactly as decoded.
 
 ### 4.6 Example (mode a)
 

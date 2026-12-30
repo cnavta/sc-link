@@ -100,6 +100,10 @@ components:
   event-filter:
     description: Applies the whitelist to telemetry events.
     config: Whitelist is configuration, not code (SC_LINK_WHITELIST, default config/whitelist.yaml).
+    implementation: >-
+      src/filter/event-types.ts (SDK GameEventType -> type and kind; UNSPECIFIED, unknown names and numbers map to
+      nothing) and src/filter/whitelist.ts (selectEvents keeps events that are mapped and whitelisted, with their
+      position in the frame's events list) (sprint-4-903354).
     type_names: >-
       The six v1 type names live in src/types/sc-event-types.ts (shared by the whitelist loader and the filter);
       a test pins them to v1_whitelist below.
@@ -116,6 +120,22 @@ components:
       the event's frame goes in payload and externalEvent.metadata; the full frame, minus SC_LINK_RAW_DROP
       fields, goes in externalEvent.rawPayload.
     type_naming: external.sc.<subject>.<verb>.v1
+    implementation: >-
+      src/filter/envelope-mapper.ts (pure mapEvent), src/filter/context.ts, src/filter/raw-drop.ts,
+      src/filter/frame-processor.ts; emitted shape checked by src/types/internal-event-v2.schema.ts and pinned by
+      the 4.6 snapshot in src/filter/__snapshots__/ (sprint-4-903354).
+    enums: >-
+      Context enums drop their own proto type prefix (GAME_STATE_, ACTOR_LOCOMOTION_STATE_, ACTOR_OPERATOR_MODE_;
+      a test pins them to the vendored enums). A value without the prefix, or a number for an unknown value,
+      passes through unchanged (sprint-4 P-3).
+    malformed_frames: >-
+      A frame without a decimal header.sequence or a valid header.gameTimeUnixMs can't be mapped (no
+      deterministic id, no createdAt): MalformedFrameError, one error line with the sequence and event index, the
+      event is dropped and counted as mapErrors (status line dropped.maperror). Every event is mapped in its own
+      try/catch, so other events of the frame survive (sprint-4 P-2, P-5).
+    wiring: >-
+      npm start runs the frame processor on every telemetry frame; mapped events are logged at debug (type and
+      correlationId) and passed to AppDeps.onEvent, where the gateway relay attaches in sprint 5 (sprint-4 P-1).
     correlation_id: >-
       UUID v5 of the name "<linkSessionId>:<header.sequence>:<eventIndex>" in namespace
       17732c56-a724-4365-bd0c-7a95383c32a3 (src/filter/correlation-id.ts, sprint-4-903354 P-4), so resent frames

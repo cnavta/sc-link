@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:23:29Z'
+  updated_at: '2026-12-30T01:24:14Z'
   status_values:
   - todo
   - in-progress
@@ -508,7 +508,7 @@ items:
 - id: BL-012
   title: Document the filter and mapper decisions
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -521,8 +521,14 @@ items:
   - technical-architecture 4.5 and 4.6 source paths use camelCase (playerName, gameTimeUnixMs, armisticeZone, ...), closing
     sprint-3 FOLLOW-003
   - README describes what a mapped event looks like and how SC_LINK_RAW_DROP paths are spelled
-  evidence: []
-  updated_at: '2026-12-30T01:23:29Z'
+  evidence:
+  - 'architecture.yaml: components.event-filter.implementation; components.event-mapper.{implementation,enums,malformed_frames,wiring,correlation_id}
+    record P-1 to P-5'
+  - planning/sprint-1-c8ce67/technical-architecture.md 4.2 and 4.5 source paths in camelCase with a spelling note (closes
+    sprint-3 FOLLOW-003); section 3 keeps the proto's own spelling
+  - 'README.md: status, Relayed events section (type table, identity, context keys, SC_LINK_RAW_DROP spelling, ids, map errors),
+    layout'
+  updated_at: '2026-12-30T01:24:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -540,10 +546,15 @@ items:
     to: in-progress
     reason: BL-008 and BL-010 done; starting the documentation
     turn_id: REQ-003
+  - at: '2026-12-30T01:24:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-013
   title: 'Validation: filter coverage gate and sprint script'
   priority: P1
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -554,7 +565,7 @@ items:
   - planning/sprint-4-903354/validate_deliverable.sh checks the sprint artifacts and backlog evidence, then calls scripts/validate.sh
   - Both pass locally and the CI workflow passes on the pushed branch
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:24:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -566,6 +577,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:24:14Z'
+    from: todo
+    to: in-progress
+    reason: BL-011 done; starting the validation gate
     turn_id: REQ-003
 - id: BL-014
   title: Verification, retro, learnings, publication and sprint index
