@@ -125,3 +125,11 @@
   `bash planning/sprint-7-648e35/validate_deliverable.sh`: exit 0 (open: BL-017 until CI, BL-018).
 - **Artifacts:** verification-report.md, retro.md, key-learnings.md, publication.yaml.
 - **Next:** push the branch, check CI, open the handoff PR (P-8).
+
+## REQ-011 — 2026-12-31T01:35:00Z — Push, CI, handoff PR
+
+- **Operations:** `git push -u origin claude/project-thread-s5g577` (head 4fe8c7f); CI `validate` run
+  52862991236 on 4fe8c7f: success (Node 24). PR #9 opened (P-8): https://github.com/cnavta/sc-link/pull/9,
+  assigned to cnavta; review request refused with 422 (author is the same account), as in earlier sprints.
+- **State:** BL-017 done; sprint `ready-for-handoff`. BL-018 open for Chris (optional, P-9). Sprint completion
+  waits for the human's "Sprint complete" (AGENTS.md 2.9).

@@ -2,7 +2,7 @@
 # (planning/*/sprint-manifest.yaml), which are authoritative. Regenerate with:
 #   python3 scripts/regenerate-sprint-index.py
 version: '1.0'
-generatedAt: '2026-12-30T22:45:50Z'
+generatedAt: '2026-12-30T23:35:58Z'
 totalSprints: 7
 activeSprints: 1
 completedSprints: 6
@@ -84,7 +84,7 @@ sprints:
 - id: sprint-7-648e35
   title: 'Derived events: relay state changes from the telemetry frame as their own
     whitelisted types'
-  status: planning
+  status: ready-for-handoff
   owner: '@cnavta'
   createdAt: '2026-12-30T22:45:00Z'
   startedAt: '2026-12-30T22:45:00Z'
@@ -92,12 +92,12 @@ sprints:
   completionMode: null
   manifestPath: planning/sprint-7-648e35/sprint-manifest.yaml
   branch: claude/project-thread-s5g577
-  pr: null
+  pr: https://github.com/cnavta/sc-link/pull/9
   worktreePath: .worktrees/sprint-7-648e35
 statistics:
   byStatus:
     complete: 6
-    planning: 1
+    ready-for-handoff: 1
   byCompletionMode:
     normal: 6
   averageSprintDuration: PT4H45M3S

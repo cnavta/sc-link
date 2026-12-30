@@ -8,12 +8,12 @@ owner: "@cnavta"
 createdAt: "2026-12-30T22:45:00Z"
 startedAt: "2026-12-30T22:45:00Z"
 completedAt: null
-status: in-progress
+status: ready-for-handoff
 completionMode: null
 blockers: []
 links:
   branch: "claude/project-thread-s5g577"
-  pr: null
+  pr: "https://github.com/cnavta/sc-link/pull/9"
   bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#9-sprint-7-derived-events"
   architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
 notes: |
@@ -27,3 +27,5 @@ notes: |
   follow AGENTS.md 2.3.1 and 2.4 directly, with sprint-6-53fdd0's artifacts as the model.
   BitBrat drift check (technical-architecture 7.4): BitBrat origin/main is still ee2c386, so no drift.
   Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
+  Ready for handoff 2026-12-31: BL-001 to BL-017 done, CI green on 4fe8c7f, PR #9 opened by the LLM (P-8).
+  BL-018 (optional manual game check) is open for the human.
