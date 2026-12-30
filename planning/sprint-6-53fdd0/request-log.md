@@ -118,3 +118,6 @@ Per-item commits below; each lists staged scope and validation.
 - **BL-011** (README runbook): staged README.md, backlog. Validation: secret-pattern scan of README clean; token SQL checked against BitBrat `documentation/guides/external-mcp-import.md` at ee2c386.
 - **BL-012** (manual POC checklist): staged README.md, backlog.
 - **BL-013** (architecture docs): staged architecture.yaml, technical-architecture.md (sections 5, 5.4), backlog. Validation: architecture.yaml parses.
+- **State after BL-013** (2026-12-30): BL-001 to BL-013 done, branch pushed (head after this entry). BL-014 is
+  `in-progress` and needs Chris: asked which BitBrat the game run targets (staging, recommended, or a local
+  stack on the sprint-385 branch). BL-015 needs Chris at the game. BL-016 follows.
