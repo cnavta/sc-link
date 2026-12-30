@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:16:42Z'
+  updated_at: '2026-12-30T01:17:14Z'
   status_values:
   - todo
   - in-progress
@@ -149,7 +149,7 @@ items:
 - id: BL-004
   title: Raw section drop list over camelCase frame paths
   priority: P0
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies: []
@@ -159,8 +159,11 @@ items:
     actor.state.uecBalance)
   - An empty drop list keeps the full frame; a path that does not exist is ignored; a top-level path removes the whole sub-frame
   - The input frame is never mutated (asserted), because every event in a frame shares it
-  evidence: []
-  updated_at: '2026-12-30T01:16:42Z'
+  evidence:
+  - src/filter/raw-drop.ts
+  - 'src/filter/raw-drop.test.ts: 10 tests pass (empty list, nested and top-level paths, missing and array-crossing paths
+    ignored, input never mutated)'
+  updated_at: '2026-12-30T01:17:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -178,10 +181,15 @@ items:
     to: in-progress
     reason: Starting the raw drop list
     turn_id: REQ-003
+  - at: '2026-12-30T01:17:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-005
   title: Normalized context builder (technical-architecture 4.5)
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies: []
@@ -200,7 +208,7 @@ items:
   - contract.title and contract.objective come from the carried-over KnownContract details, so they are present on frames
     that omit details
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:17:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -212,6 +220,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:17:14Z'
+    from: todo
+    to: in-progress
+    reason: Starting the normalized context builder
     turn_id: REQ-003
 - id: BL-006
   title: Zod schema of the emitted InternalEventV2
