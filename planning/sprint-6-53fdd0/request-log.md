@@ -117,3 +117,4 @@ Per-item commits below; each lists staged scope and validation.
   `src/__tests__/routing-rules.test.ts`, backlog. Validation: lint, typecheck, 11/11 tests.
 - **BL-011** (README runbook): staged README.md, backlog. Validation: secret-pattern scan of README clean; token SQL checked against BitBrat `documentation/guides/external-mcp-import.md` at ee2c386.
 - **BL-012** (manual POC checklist): staged README.md, backlog.
+- **BL-013** (architecture docs): staged architecture.yaml, technical-architecture.md (sections 5, 5.4), backlog. Validation: architecture.yaml parses.

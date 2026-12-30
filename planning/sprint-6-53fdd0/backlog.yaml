@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-6-53fdd0 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-6-53fdd0-backlog
-  updated_at: '2026-12-30T17:49:12Z'
+  updated_at: '2026-12-30T17:49:40Z'
   status_values:
   - todo
   - in-progress
@@ -562,7 +562,7 @@ items:
 - id: BL-013
   title: architecture.yaml and technical-architecture record the wired pipeline
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -575,8 +575,13 @@ items:
     and decisions P-2 to P-6
   - technical-architecture 5 entry row and 5.4 note the final status line and the flush behaviour
   - architecture.yaml status reflects the v1 POC state
-  evidence: []
-  updated_at: '2026-12-30T17:49:12Z'
+  evidence:
+  - 'architecture.yaml: project.stage; runtime.validation-adjacent toolchain.end_to_end (dev:mock); new components.entry
+    (wiring, shutdown P-3/P-4, status_line P-2); event-mapper wiring; gateway-relay inject note (BitBrat sprint-385 patch),
+    implementation (attached, flush), notes (example rules P-6); parses as YAML'
+  - 'planning/sprint-1-c8ce67/technical-architecture.md: section 5 Entry row (src/app.ts shutdown details) and 5.4 Status
+    line row (final line)'
+  updated_at: '2026-12-30T17:49:40Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -594,10 +599,15 @@ items:
     to: in-progress
     reason: BL-004, BL-005, BL-009 done; starting the architecture docs
     turn_id: REQ-005
+  - at: '2026-12-30T17:49:40Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-005
 - id: BL-014
   title: 'BitBrat ready for the POC run: patched gateway, token, routing rules'
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: partnership
   dependencies:
@@ -610,7 +620,7 @@ items:
   - The six routing rules are loaded and an injected event of each type matches its rule instead of internal.router.dlq.v1
   - That BitBrat runs the externalEvent patch (BitBrat sprint-385-934upo, 2446a53 or later); the target and commit are recorded
   evidence: []
-  updated_at: '2026-12-30T17:33:13Z'
+  updated_at: '2026-12-30T17:49:40Z'
   history:
   - at: '2026-12-30T17:15:00Z'
     from: null
@@ -629,6 +639,11 @@ items:
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
     turn_id: REQ-004
+  - at: '2026-12-30T17:49:40Z'
+    from: todo
+    to: in-progress
+    reason: Code and docs ready; BitBrat setup for the POC run needs Chris
+    turn_id: REQ-005
 - id: BL-015
   title: Manual POC run with the game, with evidence
   priority: P0
