@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-4-903354 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-4-903354-backlog
-  updated_at: '2026-12-30T01:20:50Z'
+  updated_at: '2026-12-30T01:21:14Z'
   status_values:
   - todo
   - in-progress
@@ -375,7 +375,7 @@ items:
 - id: BL-009
   title: Snapshot of the 4.6 example and per-type mapping tests
   priority: P1
-  status: in-progress
+  status: done
   approval: approved
   owner: llm
   dependencies:
@@ -386,8 +386,12 @@ items:
     snapshot is committed
   - A table test checks type and kind for each of the six types end to end through selectEvents and mapEvent
   - A two-event frame yields two envelopes with different correlationIds and the same rawPayload.frame
-  evidence: []
-  updated_at: '2026-12-30T01:20:50Z'
+  evidence:
+  - src/filter/envelope-snapshot.test.ts + src/filter/__snapshots__/envelope-snapshot.test.ts.snap (4.6 example pinned with
+    fixed trace id, clock and session; also matched field by field to the document)
+  - 'Per-type table through selectEvents and mapEvent: src/filter/envelope-mapper.test.ts (six EVENT_FIXTURES rows); two-event
+    frame: envelope-snapshot.test.ts'
+  updated_at: '2026-12-30T01:21:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -405,10 +409,15 @@ items:
     to: in-progress
     reason: BL-008 done; starting the 4.6 snapshot and end-to-end type table
     turn_id: REQ-003
+  - at: '2026-12-30T01:21:14Z'
+    from: in-progress
+    to: done
+    reason: All acceptance criteria verified
+    turn_id: REQ-003
 - id: BL-010
   title: Frame processor with per-event error handling and counters
   priority: P0
-  status: todo
+  status: in-progress
   approval: approved
   owner: llm
   dependencies:
@@ -424,7 +433,7 @@ items:
     the status line
   - Neither secret appears in the error line when the config holds them (capture-stream test)
   evidence: []
-  updated_at: '2026-12-30T01:14:21Z'
+  updated_at: '2026-12-30T01:21:14Z'
   history:
   - at: '2026-12-30T00:10:00Z'
     from: null
@@ -436,6 +445,11 @@ items:
     from: todo
     to: todo
     reason: Human approved the sprint plan and backlog (P-1 to P-6 included)
+    turn_id: REQ-003
+  - at: '2026-12-30T01:21:14Z'
+    from: todo
+    to: in-progress
+    reason: BL-002 and BL-008 done; starting the frame processor
     turn_id: REQ-003
 - id: BL-011
   title: Wire the filter and mapper into npm start (nothing sent)
