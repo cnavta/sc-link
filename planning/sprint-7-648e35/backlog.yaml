@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-7-648e35-backlog
-  updated_at: 2026-12-30T23:19:42Z
+  updated_at: 2026-12-30T23:23:17Z
   status_values:
     - todo
     - in-progress
@@ -150,7 +150,7 @@ items:
   - id: BL-004
     title: Per-connection derived state with a baseline and reset
     priority: P0
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -163,8 +163,12 @@ items:
       - The first frame of a connection, and the first frame a rule's sub-frame reappears, record state and fire nothing
         (P-4, P-7)
       - A frame without a valid sequence or gameTimeUnixMs is skipped by the detectors and reported as a map error
-    evidence: []
-    updated_at: 2026-12-30T23:19:42Z
+    evidence:
+      - src/derive/thresholds.ts (DERIVE_THRESHOLDS, pinned in derive.test.ts)
+      - src/derive/derived-state.ts (DerivedState reset/size)
+      - "src/derive/derived-state.test.ts: reset re-baselines, size <= 6 over 10 000 frames"
+      - "src/derive/derive.test.ts: no series fires on step 0; malformed frames skipped (4 cases)"
+    updated_at: 2026-12-30T23:23:16Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -182,10 +186,15 @@ items:
         to: in-progress
         reason: BL-001 done; starting derived state
         turn_id: REQ-005
+      - at: 2026-12-30T23:23:16Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-005
     title: Location changed fires once per settled location change
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -198,8 +207,11 @@ items:
       - Flapping A -> B -> A inside 2000 ms fires nothing; an empty hierarchy or a missing actor sub-frame fires nothing
         and starts a new baseline
       - The change block carries from and to, each with path and ids
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/location.ts detectLocation
+      - series location-settled/-flapping/-unknown-gap/-actor-missing pass in derive.test.ts; change contents in
+        detectors.test.ts
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -212,10 +224,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-006
     title: Quantum travel started and ended fire on the TRAVELING edges
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -228,8 +250,11 @@ items:
       - TRAVELING at baseline fires no started; the vehicle sub-frame disappearing mid-travel fires no ended (P-7)
       - started carries destination, etaSeconds and remainingDistanceM when present; ended carries the last known
         destination and durationMs in game time
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/quantum.ts detectQuantum
+      - series quantum-jump/-traveling-at-baseline/-vehicle-lost; detectors.test.ts (destination, eta, distance,
+        durationMs)
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -242,10 +267,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-007
     title: Contract objective completed fires when the completed count rises
     priority: P1
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -258,8 +293,11 @@ items:
       - Uses the details FrameContext carries across revisions; a revision without details fires nothing
       - A contract switch or no tracked contract starts a new baseline; a decrease only updates the baseline
       - The change block carries completed, total and the last known current objective text before the rise
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/objective.ts detectObjective
+      - series objective-completed/-no-change/-decrease; detectors.test.ts (previous objective, title key, details
+        pending)
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -272,10 +310,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-008
     title: Fuel low fires below 15% and re-arms at 25%
     priority: P1
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -287,8 +335,11 @@ items:
         quantum, ratio and threshold
       - Hovering around 0.15 fires once; the rule re-arms only at or above 0.25; already low at baseline fires nothing
       - An absent quantumFuel never fires a quantum event; at most one fuel event per frame, hydrogen first (P-3)
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/fuel.ts detectFuel
+      - series fuel-hydrogen-low/-low-at-baseline/-both-low; detectors.test.ts (hysteresis, one per frame, quantum
+        optional)
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -301,10 +352,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-009
     title: Incoming missile fires on the warning's rising edge with a 10 s cooldown
     priority: P1
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -317,8 +378,10 @@ items:
       - A warning that stays active fires once; off and on again within 10000 ms of game time does not fire again; after
         10000 ms it does
       - The change block carries the annunciator state without its prefix
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/missile.ts detectMissile
+      - series missile-warning/-active-at-baseline; detectors.test.ts (cooldown boundary 10999/11000)
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -331,10 +394,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-010
     title: derive() runs every detector in order and isolates failures
     priority: P0
-    status: todo
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -349,8 +422,12 @@ items:
       - A detector that throws is logged once at error and counted as a map error; the other detectors still run and
         derive() never throws
       - "No timers and no I/O: output depends only on frames and state (unit tests with no fake timers)"
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - src/derive/derive.ts derive()
+      - "derive.test.ts: table order across 4 rules in one frame, throwing detector isolated and re-baselined,
+        injectable thresholds, no timers"
+      - src/derive/ lines 98.87%
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -363,10 +440,20 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
   - id: BL-011
     title: Derived changes map to InternalEventV2 envelopes
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -380,7 +467,7 @@ items:
       - Every derived envelope passes src/types/internal-event-v2.schema.ts; a snapshot per derived type pins the shape
       - The existing native envelope snapshot is unchanged
     evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    updated_at: 2026-12-30T23:23:17Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -393,6 +480,11 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: BL-002 and BL-010 done; starting derived envelope mapping
+        turn_id: REQ-006
   - id: BL-012
     title: npm start relays whitelisted derived events after the native ones
     priority: P0

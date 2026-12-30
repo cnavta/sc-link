@@ -70,3 +70,16 @@
   0.14000000596…), a zero scalar (`speed: 0`) and an empty repeated field are dropped by `defaults: false`.
   Fixtures now use float32-exact ratios and `unset` for an empty hierarchy.
 - **Validation:** `npx jest src/testing/fixtures.test.ts`: 56 tests pass; typecheck and lint clean.
+
+## REQ-006 — 2026-12-31T00:05:00Z — BL-004 to BL-010 derived state and detectors
+
+- **Work:** `src/derive/` (thresholds, DerivedState, frame readers, location, quantum, objective, fuel, missile
+  detectors as pure functions, `derive()` running them in table order with per-rule try/catch); QuantumTravelState
+  and AnnunciatorState added to `ENUM_PREFIXES` (pinned to the vendored enums by the existing context test);
+  `src/testing/derive-series.ts` runs a series through FrameContext + derive like npm start.
+- **Interpretations within the approved plan:** an empty hierarchy or a level without an id is unknown (P-7);
+  absent hydrogen is 0.0 (proto3 float), absent quantum fuel means no quantum tank; a fuel crossing that loses the
+  one-per-frame slot stays armed and fires on the next frame; a mid-travel baseline still reports `quantum.ended`
+  (without `durationMs`); `objective.completed` also carries the contract title.
+- **Validation:** `npx jest src/derive src/filter/context.test.ts`: 83 tests pass, `src/derive/` lines 98.87%;
+  typecheck and lint clean.
