@@ -11,7 +11,7 @@ completionMode: null
 blockers: []
 links:
   branch: "claude/project-thread-pz0hia"
-  pr: null
+  pr: "https://github.com/cnavta/sc-link/pull/7"
   bootstrap: "planning/sprint-1-c8ce67/implementation-plan.md#5-sprint-5-gateway-relay"
   architecture: "planning/sprint-1-c8ce67/technical-architecture.md"
 notes: |

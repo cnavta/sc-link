@@ -9,5 +9,5 @@ pr:
   desired: true
   owner: llm
   timing: at completion handoff (P-8, approved REQ-003)
-  status: "planned"
-  url: null
+  status: "created"
+  url: "https://github.com/cnavta/sc-link/pull/7"

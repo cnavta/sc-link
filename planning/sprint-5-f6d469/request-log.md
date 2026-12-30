@@ -83,3 +83,4 @@
 - **State:** every backlog item `done` with evidence; manifest and backlog sprint status `ready-for-handoff`.
 - **PR (P-8):** the LLM opens one PR to `main` and assigns Chris; merge and the "Sprint complete" declaration are
   Chris's.
+- **PR:** https://github.com/cnavta/sc-link/pull/7 opened, assigned to cnavta (review request refused with 422 as expected: Chris authored the PR's account).
