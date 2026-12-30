@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-7-648e35-backlog
-  updated_at: 2026-12-30T23:29:27Z
+  updated_at: 2026-12-30T23:30:55Z
   status_values:
     - todo
     - in-progress
@@ -675,7 +675,7 @@ items:
   - id: BL-016
     title: Documentation describes the derived events as built
     priority: P1
-    status: in-progress
+    status: done
     approval: approved
     owner: llm
     dependencies:
@@ -686,8 +686,13 @@ items:
         derived counter"
       - technical-architecture.md gets a section 4.7 (derived events) and the section 9 row points to it
       - "README: derived events table, whitelist note, checklist rows for the manual check"
-    evidence: []
-    updated_at: 2026-12-30T23:29:27Z
+    evidence:
+      - "architecture.yaml: event-filter.derived_whitelist, components.event-deriver (rules, thresholds, baseline, ids,
+        envelope, errors), status_line derived counter, stage text"
+      - planning/sprint-1-c8ce67/technical-architecture.md section 4.7; section 9 row points to it
+      - "README.md: Derived events section, status line derived field, whitelist note, checklist rows M-15 to M-18,
+        layout"
+    updated_at: 2026-12-30T23:30:55Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -705,10 +710,15 @@ items:
         to: in-progress
         reason: BL-012 done; starting docs
         turn_id: REQ-008
+      - at: 2026-12-30T23:30:55Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-009
   - id: BL-017
     title: Sprint validation passes with a coverage gate for src/derive/
     priority: P0
-    status: todo
+    status: in-progress
     approval: approved
     owner: llm
     dependencies:
@@ -722,7 +732,7 @@ items:
       - jest.config.js enforces 90% lines for src/derive/
       - validate_deliverable.sh passes locally and CI is green on the pushed branch
     evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    updated_at: 2026-12-30T23:30:55Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -735,6 +745,11 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-30T23:30:55Z
+        from: todo
+        to: in-progress
+        reason: BL-013 to BL-016 done; starting sprint validation
+        turn_id: REQ-009
   - id: BL-018
     title: "Manual game check: derived events reach BitBrat staging"
     priority: P2

@@ -20,6 +20,10 @@ const coverageThreshold = { global: { lines: 85 } };
 if (fs.existsSync(path.join(__dirname, 'src', 'filter'))) {
   coverageThreshold['./src/filter/'] = { lines: 90 };
 }
+// Derived-event detectors (sprint-7-648e35 BL-017): same bar as the filter.
+if (fs.existsSync(path.join(__dirname, 'src', 'derive'))) {
+  coverageThreshold['./src/derive/'] = { lines: 90 };
+}
 
 /** @type {import('jest').Config} */
 module.exports = {

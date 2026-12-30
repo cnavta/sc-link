@@ -14,7 +14,9 @@ every documented failure. Sprint 4 added the whitelist filter and envelope mappe
 a BitBrat InternalEventV2 (see [Relayed events](#relayed-events)), logged at `debug`. Sprint 5 added the gateway
 relay (`src/relay/`, see [Connecting to BitBrat](#connecting-to-bitbrat)). Sprint 6 wires the pipeline: `npm start`
 reads telemetry, filters and maps each whitelisted event and relays it to BitBrat
-([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)).
+([implementation plan](planning/sprint-1-c8ce67/implementation-plan.md)). Sprint 7 adds
+[derived events](#derived-events): location changes, quantum travel, completed contract objectives, low fuel and
+incoming missiles, detected from the frame state and relayed like the native events.
 
 ## Runbook: game to BitBrat
 
@@ -43,8 +45,8 @@ work). In PowerShell, use `npm.cmd` if script execution blocks `npm`.
    Keep the token itself only in sc-link's `.env`. The gateway caches tokens for up to 5 minutes, so reconnect
    after changing a permission.
 4. **Load the routing rules.** Without a rule, BitBrat's event-router sends an event to `internal.router.dlq.v1`.
-   `config/bitbrat/routing-rules/` has one example rule per type: `actor.dead` goes to `llm-bot` with a prompt
-   annotation, the other five answer with a short text. Upsert them (event-router polls the table, no restart):
+   `config/bitbrat/routing-rules/` has one example rule per type (twelve): `actor.dead` goes to `llm-bot` with a
+   prompt annotation, the others answer with a short text. Upsert them (event-router polls the table, no restart):
 
    ```bash
    node scripts/routing-rules-sql.js | psql "$DATABASE_URL"
@@ -65,7 +67,7 @@ work). In PowerShell, use `npm.cmd` if script execution blocks `npm`.
 Every 60 s, and once when it stops, sc-link logs one `info` line:
 
 ```
-status telemetry=streaming gateway=ready uptime=120s frames=2400 events=3 relayed=3 dropped.whitelist=0 dropped.maperror=0 dropped.resend=0 dropped.buffer=0 gateway.errors=0
+status telemetry=streaming gateway=ready uptime=120s frames=2400 events=3 derived=2 relayed=5 dropped.whitelist=0 dropped.maperror=0 dropped.resend=0 dropped.buffer=0 gateway.errors=0
 ```
 
 | Field | Meaning |
@@ -73,9 +75,10 @@ status telemetry=streaming gateway=ready uptime=120s frames=2400 events=3 relaye
 | `telemetry`, `gateway` | Current connection states (tables below) |
 | `frames` | Telemetry frames received (20 per second while the game streams) |
 | `events` | Discrete game events seen in those frames |
-| `relayed` | Events handed to the gateway socket |
+| `derived` | [Derived events](#derived-events) the detectors found (before the whitelist) |
+| `relayed` | Events handed to the gateway socket, native and derived |
 | `dropped.whitelist` | Events whose type is not in `config/whitelist.yaml` |
-| `dropped.maperror` | Events sc-link could not map (malformed frame) |
+| `dropped.maperror` | Events sc-link could not map (malformed frame), and derived rules that failed |
 | `dropped.resend` | Events in frames the game sent again (same sequence) |
 | `dropped.buffer` | Events dropped because the in-memory queue was full during an outage |
 | `gateway.errors` | `chat.error` replies from the gateway |
@@ -117,6 +120,10 @@ events the `npm run brat -- fleet trace <correlationId>` output. Remove secrets 
 | M-12 | Close the game while sc-link runs | `telemetry state stalled` or `waiting_for_game`, then `streaming` after the game is back | log lines |
 | M-13 | Stop BitBrat (or its gateway) while sc-link runs, cause one event, start BitBrat again | `gateway state waiting_for_gateway`, then `ready`; the queued event is relayed after the reconnect | log lines, `fleet trace` |
 | M-14 | Ctrl+C | `final status` line, exit code 0 | log line |
+| M-15 | Walk or fly to another named location and stay 2 s | `external.sc.location.changed.v1` with `payload.change.from`/`to` and `externalEvent.rawPayload.derived` | log line, `fleet trace` |
+| M-16 | Quantum travel to a destination | `external.sc.quantum.started.v1` when travel starts, `external.sc.quantum.ended.v1` (with `durationMs`) when it ends | log lines, `fleet trace` |
+| M-17 | Complete one objective of a tracked contract | `external.sc.objective.completed.v1` with `completed`/`total` | log line, `fleet trace` |
+| M-18 | Burn hydrogen below 15% (or watch a missile lock) | `external.sc.fuel.low.v1` once (`external.sc.missile.incoming.v1` once per 10 s) | log line, `fleet trace` |
 
 Restore the whitelist and passphrase afterwards.
 
@@ -196,6 +203,28 @@ A full example is pinned as a snapshot in `src/filter/__snapshots__/envelope-sna
 sc-link can't map (no sequence or game time) logs one error and is counted as `dropped.maperror` in the status
 line; the stream keeps going.
 
+### Derived events
+
+sc-link also watches the state in every frame and relays real changes as their own types (sprint 7,
+technical-architecture 4.7). They follow the same whitelist, ids and envelope as the native events.
+
+| BitBrat `type` | `kind` | Fires when | `payload.change` |
+|---|---|---|---|
+| `external.sc.location.changed.v1` | `location_changed` | The named location (by id) changed and the new one held for 2 s of game time | `from`, `to` (`path`, `ids`) |
+| `external.sc.quantum.started.v1` | `quantum_started` | The quantum drive enters travel | `state`, `destination`, `etaSeconds`, `remainingDistanceM` |
+| `external.sc.quantum.ended.v1` | `quantum_ended` | The quantum drive leaves travel | `state`, `destination`, `durationMs` (game time) |
+| `external.sc.objective.completed.v1` | `objective_completed` | The tracked contract's completed-objective count rises | `completed`, `total`, `contract`, `objective` (the one current before) |
+| `external.sc.fuel.low.v1` | `fuel_low` | Hydrogen or quantum fuel drops below 15%; again only after it was back at 25% | `kind` (`hydrogen`/`quantum`), `ratio`, `threshold` |
+| `external.sc.missile.incoming.v1` | `missile_incoming` | The missile warning lights up, at most once per 10 s | `state` (`MAJOR_FLASHING`, ...) |
+
+- Nothing fires on the first frame after connecting, or when a sub-frame comes back (leaving the pilot seat
+  mid-jump fires no `quantum.ended`); a change that happens while sc-link is reconnecting is missed.
+- `payload` is the same context as for native events plus `change`; `externalEvent.rawPayload` is
+  `{ derived: { rule, change }, frame }` (there is no `event`).
+- `correlationId` is a UUID v5 of the connection, the frame's sequence and the kind, so it never collides with a
+  native event's id. Thresholds are constants in `src/derive/thresholds.ts`. Snapshots of each type are in
+  `src/filter/__snapshots__/derived-mapper.test.ts.snap`.
+
 ## Development
 
 Requires Node 24, the current LTS (`.nvmrc`).
@@ -222,8 +251,8 @@ variable, with its default, is listed in `.env.example` and in `architecture.yam
 If anything is missing or invalid, sc-link prints one message listing every problem and exits with code 1.
 The passphrase and token are never logged.
 
-`config/whitelist.yaml` lists the event types sc-link relays (all six v1 types by default). Remove a line to
-stop relaying that event; an unknown name stops sc-link at startup.
+`config/whitelist.yaml` lists the event types sc-link relays (all twelve by default: six native, six derived).
+Remove a line to stop relaying that event; an unknown name stops sc-link at startup.
 
 ### Layout
 
@@ -233,10 +262,11 @@ stop relaying that event; an unknown name stops sc-link at startup.
 | `src/logging/` | pino logger with secret redaction, status-line formatter |
 | `src/app.ts` | Pipeline wiring, status-line timer, graceful shutdown (`src/index.ts` is the process entry) |
 | `src/telemetry/` | Proto loader, telemetry client, connection state table, backoff, frame context, state logging |
-| `src/filter/` | Event type map, whitelist filter, context builder, raw drop list, correlation ids, envelope mapper, frame processor |
+| `src/filter/` | Event type map, whitelist filter, context builder, raw drop list, correlation ids, envelope and derived mappers, frame processor |
+| `src/derive/` | Derived-event detectors (location, quantum, objective, fuel, missile), their per-connection memory and thresholds |
 | `src/relay/` | Gateway frame builders, bounded FIFO, token bucket, gateway state table, WebSocket relay, relay logging |
-| `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`) and its Zod schema, v1 event type names |
-| `src/testing/` | Test support only (mock telemetry server, mock api-gateway, fake sockets, fixture frames, soak script, `dev:mock` scenario); production code can't import it (lint rule) |
+| `src/types/` | InternalEventV2 subset (from BitBrat `ee2c386`) and its Zod schema, native and derived event type names |
+| `src/testing/` | Test support only (mock telemetry server, mock api-gateway, fake sockets, fixture frames and frame series, soak script, `dev:mock` scenario); production code can't import it (lint rule) |
 | `proto/` | Star Citizen SDK `sc-5.0.5` protos, unmodified, with their licence ([SOURCE.md](proto/SOURCE.md)) |
 | `config/whitelist.yaml` | Default event whitelist |
 | `config/bitbrat/routing-rules/` | Example BitBrat routing rules, one per type; `scripts/routing-rules-sql.js` prints the SQL to load them |

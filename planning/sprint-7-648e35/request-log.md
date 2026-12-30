@@ -107,3 +107,11 @@
   2 000 bytes at every frame" instead, which is the boundedness the acceptance asks for.
 - **Validation:** `npm run dev:mock` passed (6.4 s); broken run exit 1 with 9 failed checks; soak exit 0
   (heap +0.27 MB, 261 derived changes); full jest 724 tests, 11 snapshots pass; typecheck and lint clean.
+
+## REQ-009 — 2026-12-31T01:05:00Z — BL-016 docs, BL-017 validation set-up
+
+- **Work:** architecture.yaml (`event-filter.derived_whitelist`, `components.event-deriver`, status-line
+  `derived`, stage text), technical-architecture §4.7 and the §9 row, README (Derived events section, status
+  line, whitelist, checklist rows M-15 to M-18, layout). `jest.config.js` gets the `src/derive/` 90% lines gate;
+  `scripts/validate.sh` checks that gate and that the five derived suites ran and passed (step 13);
+  `planning/sprint-7-648e35/validate_deliverable.sh` extends sprint 6's.

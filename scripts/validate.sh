@@ -12,7 +12,9 @@
 #  10. (with 4) the src/filter/ 90% line-coverage gate is enforced (sprint 4)
 #  11. (with 5) the gateway relay and mock-gateway component suites ran and passed (sprint 5)
 #  12. end to end: npm run dev:mock, the built process between the mock telemetry server and the mock gateway
-#      (technical-architecture 7.1, sprint 6), plus a deliberately broken run that must fail
+#      (technical-architecture 7.1, sprint 6), plus a deliberately broken run that must fail; since sprint 7 the
+#      scenario includes the derived-event segment and the soak runs the detectors
+#  13. (with 4) the src/derive/ 90% line-coverage gate is enforced, and the derived suites ran (sprint 7)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -29,17 +31,27 @@ echo "🔎 Type-checking and linting..."
 npm run typecheck
 npm run lint
 
-echo "🎯 Checking the src/filter/ coverage gate is enforced (90% lines)..."
+echo "🎯 Checking the src/filter/ and src/derive/ coverage gates are enforced (90% lines)..."
 node -e '
 const c = require("./jest.config.js").coverageThreshold || {};
 const filter = c["./src/filter/"];
 if (!filter || filter.lines !== 90) { console.error("❌ src/filter/ 90% line threshold missing from jest.config.js"); process.exit(1); }
+const derive = c["./src/derive/"];
+if (!derive || derive.lines !== 90) { console.error("❌ src/derive/ 90% line threshold missing from jest.config.js"); process.exit(1); }
 if (!c.global || c.global.lines !== 85) { console.error("❌ global 85% line threshold missing from jest.config.js"); process.exit(1); }
-console.log("   global 85%, src/filter/ 90% (lines)");
+console.log("   global 85%, src/filter/ 90%, src/derive/ 90% (lines)");
 '
 
 echo "🧪 Running unit and component tests with coverage..."
-npx jest --coverage --ci
+npx jest --coverage --ci --json --outputFile="$WORK/unit.json"
+node -e '
+const r = require(process.argv[1]);
+const passed = new Set(r.testResults.filter((t) => t.status === "passed").map((t) => require("path").relative(process.cwd(), t.name)));
+const want = ["src/derive/derive.test.ts", "src/derive/detectors.test.ts", "src/derive/derived-state.test.ts", "src/filter/derived-mapper.test.ts", "src/__tests__/never-relay-invariant.test.ts"];
+const missing = want.filter((f) => !passed.has(f));
+if (missing.length) { console.error("❌ derived-event suites did not run and pass: " + missing.join(", ")); process.exit(1); }
+console.log("   derived-event suites ran and passed");
+' "$WORK/unit.json"
 
 echo "🔌 Component tests with open-handle detection..."
 npx jest --selectProjects component --ci --detectOpenHandles --json --outputFile="$WORK/handles.json" >"$WORK/handles.out" 2>&1 || { cat "$WORK/handles.out"; exit 1; }
