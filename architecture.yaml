@@ -7,8 +7,8 @@ project:
   version: 0.0.0
   status: in-development
   stage: >-
-    v1 POC pipeline wired end to end and proven by dev:mock (sprint-6-53fdd0); the manual run with the game is the
-    remaining v1 acceptance step.
+    v1 POC pipeline wired end to end and proven by dev:mock and a manual game run (sprint-6-53fdd0); derived events
+    from frame state added in sprint-7-648e35.
   description: >
     Runs beside the Star Citizen client. Subscribes to the local telemetry gRPC stream, keeps only whitelisted
     discrete events, normalizes them, and sends them over a WebSocket to a BitBrat api-gateway.
@@ -28,6 +28,7 @@ llm_guidance:
     telemetry_api: The Star Citizen SDK telemetry gRPC service exposed by the game client on the local machine.
     frame: One message on the telemetry stream; discrete events arrive in the frame's events list.
     whitelist: The explicit list of telemetry event types sc-link may relay. Anything not listed is dropped.
+    derived_event: An event sc-link makes itself from a state change between frames (sprint-7-648e35); it has its own type and is whitelisted like a native one.
     gateway_frame: The JSON message sc-link sends to BitBrat api-gateway over /ws/v1.
     bitbrat: The target event-driven LLM orchestration platform (https://github.com/cnavta/BitBrat).
   invariants:
@@ -75,7 +76,7 @@ components:
   entry:
     description: >-
       Process entry and pipeline wiring: src/index.ts calls startApp (src/app.ts), which loads config and the
-      whitelist and runs telemetry client -> frame context -> filter -> mapper -> FIFO -> gateway relay
+      whitelist and runs telemetry client -> frame context -> filter -> mapper (+ deriver) -> FIFO -> gateway relay
       (sprint-6-53fdd0).
     shutdown: >-
       SIGINT/SIGTERM: stop the status timer and the telemetry stream, flush the FIFO for at most 2 s (only while the
@@ -84,7 +85,7 @@ components:
       second signal while stopping is ignored (P-3). Relay fatal stops without a flush and exits 1 (P-4).
     status_line: >-
       Every 60 s at info and once more when stopping (final: true): telemetry and gateway state, uptime and every
-      counter (technical-architecture 5.4, P-2). No env var; tests shorten it through AppDeps.statusIntervalMs.
+      counter (technical-architecture 5.4, P-2), including derived (events the detectors found, sprint-7-648e35). No env var; tests shorten it through AppDeps.statusIntervalMs.
   telemetry-client:
     description: gRPC client for the local Star Citizen telemetry stream.
     protocol: gRPC
@@ -127,8 +128,9 @@ components:
       nothing) and src/filter/whitelist.ts (selectEvents keeps events that are mapped and whitelisted, with their
       position in the frame's events list) (sprint-4-903354).
     type_names: >-
-      The six v1 type names live in src/types/sc-event-types.ts (shared by the whitelist loader and the filter);
-      a test pins them to v1_whitelist below.
+      The type names live in src/types/sc-event-types.ts (NATIVE_EVENT_TYPES, DERIVED_EVENT_TYPES, shared by the
+      whitelist loader, the filter and the deriver); a test pins them to v1_whitelist and derived_whitelist below.
+      One whitelist file and list holds both; config/whitelist.yaml lists all twelve (sprint-7-648e35 P-2).
     v1_whitelist:
       - external.sc.actor.spawned.v1
       - external.sc.actor.dead.v1
@@ -136,6 +138,44 @@ components:
       - external.sc.actor.respawned.v1
       - external.sc.seat.entered.v1
       - external.sc.seat.left.v1
+    derived_whitelist:
+      # Derived from state changes in the frame (sprint-7-648e35 P-1); see components.event-deriver.
+      - external.sc.location.changed.v1
+      - external.sc.quantum.started.v1
+      - external.sc.quantum.ended.v1
+      - external.sc.objective.completed.v1
+      - external.sc.fuel.low.v1
+      - external.sc.missile.incoming.v1
+  event-deriver:
+    description: >-
+      Derived events (sprint-7-648e35, technical-architecture 4.7): pure detectors over each non-resent frame turn
+      state changes into derived_whitelist types, after the native events of the same frame.
+    implementation: >-
+      src/derive/ (thresholds.ts, derived-state.ts, location.ts, quantum.ts, objective.ts, fuel.ts, missile.ts,
+      derive.ts); src/filter/derived-mapper.ts; processFrame runs them when given a DerivedState (npm start does).
+    rules:
+      location_changed: hierarchy id list differs from the last reported one and held locationStableMs of game time.
+      quantum_started: quantumTravel.state enters TRAVELING.
+      quantum_ended: quantumTravel.state leaves TRAVELING while the vehicle sub-frame is present (durationMs when known).
+      objective_completed: objectivesCompleted rises on the same contract (contractId, or title when empty).
+      fuel_low: hydrogenFuel or quantumFuel below fuelLowRatio; re-armed at fuelRearmRatio; one fuel event per frame, hydrogen first.
+      missile_incoming: annunciators.misl goes not active -> MINOR_*/MAJOR_*, at most once per missileCooldownMs.
+    thresholds: >-
+      Code constants in src/derive/thresholds.ts (P-5): locationStableMs 2000, fuelLowRatio 0.15, fuelRearmRatio
+      0.25, missileCooldownMs 10000. Game time only (header.gameTimeUnixMs); no timers, no env vars.
+    baseline: >-
+      Memory per linkSessionId, reset on each connect (P-4). The first frame of a connection, and the first frame a
+      rule's sub-frame reappears, only record state. A missing sub-frame is unknown, never a change (P-7). A change
+      during a reconnect is missed by design.
+    correlation_id: >-
+      UUID v5 of "<linkSessionId>:<header.sequence>:derived:<kind>" in the event-mapper namespace (P-3), at most one
+      event per kind per frame; disjoint from native ids. Frozen like the native format.
+    envelope: >-
+      Same as native (shared assembleEnvelope) except payload / externalEvent.metadata add a change block and
+      externalEvent.rawPayload = {derived: {rule, change}, frame} with no event key (P-6).
+    errors: >-
+      Each detector runs in its own try/catch; a failure logs one error, counts mapErrors and re-baselines that
+      rule. A frame without a valid sequence or game time is skipped by the detectors (mapErrors, debug log).
   event-mapper:
     description: >-
       Maps each whitelisted telemetry event to a BitBrat InternalEventV2 (EnvelopeV2). Normalized context from

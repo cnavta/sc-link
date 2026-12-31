@@ -1,0 +1,183 @@
+{
+  "description": "dev:mock derived segment (execution-plan 8.3): every rule fires once, one frame each, in table order: location, quantum started and ended, objective, fuel (not whitelisted in the scenario), missile",
+  "base": {
+    "header": {
+      "sequence": "1",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        },
+        "trackedContract": {
+          "revision": 1,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "currentObjective": {
+              "text": "Reach the station"
+            },
+            "objectivesCompleted": 1,
+            "objectivesTotal": 3
+          }
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_IDLE"
+        },
+        "flight": {
+          "instruments": {
+            "hydrogenFuel": 0.5
+          }
+        },
+        "annunciators": {
+          "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+          "misl": "ANNUNCIATOR_STATE_NOMINAL"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 1000,
+      "set": {
+        "actor.state.location.hierarchy": [
+          {
+            "id": "stanton",
+            "displayName": "Stanton"
+          },
+          {
+            "id": "stanton.crusader",
+            "displayName": "Crusader"
+          },
+          {
+            "id": "stanton.crusader.cru-l1",
+            "displayName": "Cru-L1"
+          }
+        ]
+      }
+    },
+    {
+      "at": 3100
+    },
+    {
+      "at": 4000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_TRAVELING",
+          "spoolRatio": 1,
+          "calibrationRatio": 1,
+          "destination": {
+            "id": "stanton.hurston",
+            "displayName": "Hurston"
+          },
+          "etaSeconds": 2
+        }
+      }
+    },
+    {
+      "at": 6000,
+      "set": {
+        "vehicle.state.quantumTravel": {
+          "state": "QUANTUM_TRAVEL_STATE_COOLDOWN"
+        }
+      }
+    },
+    {
+      "at": 7000,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 2,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "currentObjective": {
+              "text": "Deliver the box"
+            },
+            "objectivesCompleted": 2,
+            "objectivesTotal": 3
+          }
+        }
+      }
+    },
+    {
+      "at": 8000,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.09375
+          }
+        }
+      }
+    },
+    {
+      "at": 9000,
+      "set": {
+        "vehicle.state.annunciators": {
+          "pwr": "ANNUNCIATOR_STATE_NOMINAL",
+          "misl": "ANNUNCIATOR_STATE_MAJOR_FLASHING"
+        }
+      }
+    },
+    {
+      "at": 9500
+    }
+  ],
+  "expect": [
+    {
+      "step": 2,
+      "kind": "location_changed"
+    },
+    {
+      "step": 3,
+      "kind": "quantum_started"
+    },
+    {
+      "step": 4,
+      "kind": "quantum_ended"
+    },
+    {
+      "step": 5,
+      "kind": "objective_completed"
+    },
+    {
+      "step": 6,
+      "kind": "fuel_low"
+    },
+    {
+      "step": 7,
+      "kind": "missile_incoming"
+    }
+  ]
+}

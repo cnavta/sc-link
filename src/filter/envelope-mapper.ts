@@ -3,7 +3,8 @@ import type { KnownContract } from '../telemetry/frame-context';
 import type { GameEvent, TelemetryFrame } from '../telemetry/frame-types';
 import { SDK_SCHEMA_VERSION } from '../telemetry/sdk-version';
 import type { InternalEventV2 } from '../types/internal-event-v2';
-import { buildContext, unixMsToIso } from './context';
+import type { ScEventType } from '../types/sc-event-types';
+import { type NormalizedContext, buildContext, unixMsToIso } from './context';
 import { correlationId } from './correlation-id';
 import type { EventMapping } from './event-types';
 import { dropPaths } from './raw-drop';
@@ -54,7 +55,6 @@ const DECIMAL = /^[0-9]+$/;
 export function mapEvent(input: MapInput, deps: MapperDeps): InternalEventV2 {
   const { event, eventIndex, mapping, frame, linkSessionId, contract, ingressAt } = input;
   const { config } = deps;
-
   const sequence = frame.header?.sequence;
   if (typeof sequence !== 'string' || !DECIMAL.test(sequence)) {
     throw new MalformedFrameError('frame header.sequence is missing or not a decimal string');
@@ -66,15 +66,46 @@ export function mapEvent(input: MapInput, deps: MapperDeps): InternalEventV2 {
 
   const id = correlationId(linkSessionId, sequence, eventIndex);
   const context = buildContext(frame, contract, mapping.kind);
-  const displayName = context.player?.name;
+  return assembleEnvelope(
+    {
+      type: mapping.type,
+      kind: mapping.kind,
+      id,
+      createdAt,
+      context,
+      rawPayload: { event: structuredClone(event), frame: dropPaths(frame, config.rawDrop) },
+      ingressAt,
+    },
+    deps,
+  );
+}
 
+/** Everything that differs between a native and a derived event; the rest of the envelope is shared. */
+export interface EnvelopeParts {
+  type: ScEventType;
+  kind: string;
+  id: string;
+  /** ISO 8601 game time of the frame. */
+  createdAt: string;
+  context: NormalizedContext;
+  rawPayload: Record<string, unknown>;
+  ingressAt: string;
+}
+
+/**
+ * The InternalEventV2 around `parts` (technical-architecture 4.2). Shared by `mapEvent` and the derived mapper
+ * (sprint-7-648e35 BL-011) so identity, egress, ingress and routing can't drift between the two.
+ */
+export function assembleEnvelope(parts: EnvelopeParts, deps: MapperDeps): InternalEventV2 {
+  const { config } = deps;
+  const displayName = parts.context.player?.name;
   return {
     v: '2',
-    type: mapping.type,
-    correlationId: id,
+    type: parts.type,
+    correlationId: parts.id,
     traceId: deps.newTraceId(),
     ingress: {
-      ingressAt,
+      ingressAt: parts.ingressAt,
       source: INGRESS_SOURCE,
       connector: 'api',
       ...(config.channel ? { channel: config.channel } : {}),
@@ -88,15 +119,15 @@ export function mapEvent(input: MapInput, deps: MapperDeps): InternalEventV2 {
       },
     },
     egress: { destination: config.egressDestination, connector: 'api', type: 'event' },
-    payload: context,
+    payload: parts.context,
     externalEvent: {
-      id,
+      id: parts.id,
       source: EXTERNAL_SOURCE,
-      kind: mapping.kind,
+      kind: parts.kind,
       version: SDK_SCHEMA_VERSION,
-      createdAt,
-      metadata: structuredClone(context),
-      rawPayload: { event: structuredClone(event), frame: dropPaths(frame, config.rawDrop) },
+      createdAt: parts.createdAt,
+      metadata: structuredClone(parts.context),
+      rawPayload: parts.rawPayload,
     },
     annotations: [],
     routing: { stage: 'initial', slip: [], history: [] },

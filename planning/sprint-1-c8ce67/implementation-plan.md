@@ -20,6 +20,7 @@ Sprint `sprint-1-c8ce67` · BL-002 · REQ-004, REQ-006 · Status: **accepted** (
 | 4 | Filter and envelope mapper | Fixture frames turn into correct `external.sc.*` InternalEventV2 objects | 2 (3 for live frames) |
 | 5 | Gateway relay | Envelopes reach a mock api-gateway in both modes, with reconnect, buffer and pacing | 2, 4 |
 | 6 | End to end and POC run | `npm start` relays real game events to a local BitBrat; runbook written | 3, 4, 5, BitBrat patch |
+| 7 (after v1) | Derived events | State changes in the frame (location, quantum travel, contract objective, low fuel, missile warning) arrive in BitBrat as their own whitelisted `external.sc.*` types | 6 |
 | BitBrat (separate) | Keep `externalEvent` in `event.inject.v2`; sc-link token and routing rules | Raw section arrives in BitBrat | none; must land before sprint 6 |
 
 Sprints 3 and 4 are independent once sprint 2 is done and can run in either order. The BitBrat change can run any time, in the BitBrat repo under its own sprint protocol.
@@ -158,4 +159,26 @@ BitBrat patch (any time) ─────► S6
 
 ## 8. After v1 (not planned)
 
-Candidates from technical-architecture §9, in suggested order: derived events from state changes (location, quantum travel, contract objectives, low fuel, missile warning), generated `message.text`, packaging and OS keychain secrets, D1 compliance work for non-LAN targets, game actions.
+Candidates from technical-architecture §9, in suggested order: derived events from state changes (location, quantum travel, contract objectives, low fuel, missile warning; now planned as Sprint 7, §9 below), generated `message.text`, packaging and OS keychain secrets, D1 compliance work for non-LAN targets, game actions.
+
+---
+
+## 9. Sprint 7: Derived events
+
+Added 2026-12-30 (sprint-7-648e35 REQ-001): the v1 plan had no Sprint 7, and Chris chose the first "After v1" candidate (§8) for it.
+
+### Bootstrap
+
+| Item | Content |
+|---|---|
+| **Goal** | sc-link watches the state in each frame and relays the changes that matter as their own whitelisted `external.sc.*` events: location changed, quantum travel started and ended, contract objective completed, fuel low, incoming missile. |
+| **Entry conditions** | Sprint 6 complete (v1 pipeline wired, `dev:mock` in CI). No BitBrat code change needed; new routing rules are a BitBrat-side setup step. |
+| **Read first** | technical-architecture §3 (frame and sparse fields), §4 (mapping, ids, context), §5.2 (frame context), §7, §9 (derived events row); `proto/sc/game/telemetry/v1/types.proto` (`ActorLocation`, `VehicleQuantumTravel`, `ContractDetails`, `VehicleFlightInstruments`, `VehicleAnnunciator`). |
+| **In scope** | Pure per-connection derived state and one detector per rule, with debouncing on game time; derived type names and their place in the whitelist; a deterministic id scheme for events that have no event index; envelope mapping for derived events; wiring after the native events of the same frame; fixtures; `dev:mock` scenario steps; example routing rules; architecture.yaml, technical-architecture and README updates. |
+| **Out of scope** | Situation snapshots or periodic state, generated `message.text`, game actions, packaging (technical-architecture §9). Any BitBrat code change. |
+| **Backlog seeds** | Type names and whitelist · Derived ids · Derived state and baseline · One detector per rule · Envelope mapping · Wiring and counters · Fixtures · `dev:mock` steps · Routing rules · Docs · Validation · Optional manual game check |
+| **Tests** | Unit: each detector over frame series (fires once per real change, never on the baseline frame, never while a sub-frame is absent, respects its debounce or hysteresis); ids stable for the same input and distinct from native ids; native envelope snapshot unchanged. Invariants: never relay a non-whitelisted type, now over all native and derived types; secrets never logged. End to end: `dev:mock` sees exactly the whitelisted derived events, once each, after the native events of the same frame. |
+| **Acceptance** | Every derived type reaches the mock gateway in `dev:mock` with the documented shape; removing a type from the whitelist stops it; `validate_deliverable.sh` and CI pass. |
+| **Validation** | `validate_deliverable.sh` extends sprint 6's, with a coverage gate for the new derive module. |
+| **Risks / questions** | Noise (location flapping, fuel hovering at a threshold) needs debouncing; thresholds and names are human decisions at plan approval. A change that happens during a reconnect is missed by design (baseline on connect). |
+

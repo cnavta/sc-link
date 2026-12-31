@@ -1,0 +1,12 @@
+branch: claude/project-thread-s5g577
+headCommit: 4fe8c7f  # validated head, CI run 52862991236 green; later commits (90c175e, completion) change only sprint records
+pushStatus: "succeeded"
+notes: |
+  Branch differs from feature/<sprint-id>-... because this session can push only to its assigned branch.
+  Pushed at the approval gate (c04894c), at the completion handoff (4fe8c7f, 90c175e) and with the completion commit.
+pr:
+  desired: true
+  owner: llm
+  timing: at completion handoff (P-8, approved REQ-003)
+  status: "created"  # open at sprint completion; merge is the human's
+  url: "https://github.com/cnavta/sc-link/pull/9"

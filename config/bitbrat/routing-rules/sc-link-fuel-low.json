@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-fuel-low",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: ship fuel dropped below the low threshold (external.sc.fuel.low.v1, sc-link example rule, derived event)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.fuel.low.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Fuel is running low."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

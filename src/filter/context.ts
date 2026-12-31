@@ -29,6 +29,9 @@ export const ENUM_PREFIXES = {
   'sc.game.telemetry.v1.GameState': 'GAME_STATE_',
   'sc.game.telemetry.v1.ActorLocomotionState': 'ACTOR_LOCOMOTION_STATE_',
   'sc.game.telemetry.v1.ActorOperatorMode': 'ACTOR_OPERATOR_MODE_',
+  // Read by the derived-event detectors (sprint-7-648e35, src/derive/).
+  'sc.game.telemetry.v1.QuantumTravelState': 'QUANTUM_TRAVEL_STATE_',
+  'sc.game.telemetry.v1.VehicleAnnunciator.AnnunciatorState': 'ANNUNCIATOR_STATE_',
 } as const;
 
 export function stripEnumPrefix(value: unknown, prefix: string): string | undefined {

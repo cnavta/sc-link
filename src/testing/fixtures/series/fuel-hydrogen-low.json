@@ -1,0 +1,132 @@
+{
+  "description": "hydrogen 31% -> 14% fires; hovering 12.5-15.6% stays quiet; back to 26.6% re-arms; 11.7% fires again (float32-exact ratios); no quantum fuel",
+  "base": {
+    "header": {
+      "sequence": "2000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_SEATED",
+        "crewRole": "ACTOR_CREW_ROLE_PILOT",
+        "seatName": "Pilot Seat",
+        "operatorMode": "ACTOR_OPERATOR_MODE_FLIGHT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            }
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "state": {
+        "name": "Fixture Runner",
+        "className": "FIXT_Runner",
+        "manufacturer": "Fixture Works",
+        "type": "VEHICLE_TYPE_SPACESHIP",
+        "flight": {
+          "instruments": {
+            "hydrogenFuel": 0.3125
+          }
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0
+    },
+    {
+      "at": 500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.1875
+          }
+        }
+      }
+    },
+    {
+      "at": 1000,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.140625
+          }
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.15625
+          }
+        }
+      }
+    },
+    {
+      "at": 2000,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.125
+          }
+        }
+      }
+    },
+    {
+      "at": 2500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.1875
+          }
+        }
+      }
+    },
+    {
+      "at": 3000,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.265625
+          }
+        }
+      }
+    },
+    {
+      "at": 3500,
+      "set": {
+        "vehicle.state.flight": {
+          "instruments": {
+            "hydrogenFuel": 0.1171875
+          }
+        }
+      }
+    }
+  ],
+  "expect": [
+    {
+      "step": 2,
+      "kind": "fuel_low"
+    },
+    {
+      "step": 7,
+      "kind": "fuel_low"
+    }
+  ]
+}

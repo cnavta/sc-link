@@ -1,0 +1,799 @@
+# Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
+meta:
+  backlog_id: sprint-7-648e35-backlog
+  updated_at: 2026-12-31T02:02:11Z
+  status_values:
+    - todo
+    - in-progress
+    - blocked
+    - done
+    - deferred
+    - cancelled
+  approval_values:
+    - not-required
+    - pending
+    - approved
+sprint:
+  id: sprint-7-648e35
+  goal: sc-link watches the state in each telemetry frame and relays the changes that matter as their own whitelisted
+    external.sc.* events (location changed, quantum travel started and ended, contract objective completed, fuel low,
+    incoming missile).
+  status: complete
+  wip_limit: 1
+items:
+  - id: BL-001
+    title: Derived type names exist and the whitelist accepts native and derived types
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - src/types/sc-event-types.ts exports NATIVE_EVENT_TYPES (the six v1 types), DERIVED_EVENT_TYPES (the six P-1
+        names) and SC_EVENT_TYPES as both
+      - A test pins both lists to architecture.yaml (v1_whitelist and a new derived_whitelist)
+      - The whitelist loader accepts every derived name and still fails at startup on an unknown entry
+      - config/whitelist.yaml lists all twelve types (P-2); env-example and whitelist tests pass
+    evidence:
+      - src/types/sc-event-types.ts (NATIVE_EVENT_TYPES, DERIVED_EVENT_TYPES, SC_EVENT_TYPES)
+      - architecture.yaml event-filter.derived_whitelist
+      - config/whitelist.yaml lists all twelve types
+      - "src/config/whitelist.test.ts: pin to architecture.yaml, derived-only whitelist accepted, derived typo rejected;
+        full jest 43 suites 584 tests pass"
+    updated_at: 2026-12-30T23:17:44Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting derived type names
+        turn_id: REQ-003
+      - at: 2026-12-30T23:17:44Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-004
+  - id: BL-002
+    title: Derived events get deterministic ids that never collide with native ids
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - derivedCorrelationId(session, sequence, kind) is UUID v5 of '<session>:<sequence>:derived:<kind>' in the
+        existing namespace (P-3)
+      - Same input gives the same id; a change in session, sequence or kind gives a different id; ids are valid UUIDs
+      - For the same frame a derived id never equals any native id; the existing correlation-id snapshot is unchanged
+    evidence:
+      - src/filter/correlation-id.ts derivedCorrelationId
+      - "src/filter/correlation-id.test.ts: 6 new tests (UUID v5, deterministic, pinned snapshot, varies with
+        session/sequence/kind, disjoint from 64 native ids); native snapshot unchanged"
+    updated_at: 2026-12-30T23:17:44Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:17:44Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting derived ids
+        turn_id: REQ-004
+      - at: 2026-12-30T23:17:44Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-004
+  - id: BL-003
+    title: Frame-series fixtures cover every derived rule
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies: []
+    blocked_reason: null
+    acceptance:
+      - src/testing/fixtures/series/ holds hand-written proto-JSON frame lists for each series in execution-plan 8.1,
+        with increasing sequence and gameTimeUnixMs
+      - A loader in src/testing/fixtures.ts returns decoded frames; a test encodes and decodes every series frame
+        through the vendored protos
+      - No real game captures are committed
+    evidence:
+      - "src/testing/fixtures/series/*.json: 15 hand-written series (location 4, quantum 3, objective 3, fuel 3, missile
+        2) with expected kinds per step"
+      - src/testing/fixtures.ts loadSeries/seriesNames
+      - "src/testing/fixtures.test.ts: every series frame round-trips through the vendored protos; sequences/times
+        increase; 56 tests pass"
+    updated_at: 2026-12-30T23:19:42Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:17:44Z
+        from: todo
+        to: in-progress
+        reason: No dependencies; starting frame-series fixtures
+        turn_id: REQ-004
+      - at: 2026-12-30T23:19:42Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-005
+  - id: BL-004
+    title: Per-connection derived state with a baseline and reset
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-001
+    blocked_reason: null
+    acceptance:
+      - src/derive/thresholds.ts holds the P-5 constants (2000 ms, 0.15, 0.25, 10000 ms)
+      - src/derive/derived-state.ts keeps state per linkSessionId; reset(session) clears it; size stays constant over 10
+        000 frames
+      - The first frame of a connection, and the first frame a rule's sub-frame reappears, record state and fire nothing
+        (P-4, P-7)
+      - A frame without a valid sequence or gameTimeUnixMs is skipped by the detectors and reported as a map error
+    evidence:
+      - src/derive/thresholds.ts (DERIVE_THRESHOLDS, pinned in derive.test.ts)
+      - src/derive/derived-state.ts (DerivedState reset/size)
+      - "src/derive/derived-state.test.ts: reset re-baselines, size <= 6 over 10 000 frames"
+      - "src/derive/derive.test.ts: no series fires on step 0; malformed frames skipped (4 cases)"
+    updated_at: 2026-12-30T23:23:16Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:19:42Z
+        from: todo
+        to: in-progress
+        reason: BL-001 done; starting derived state
+        turn_id: REQ-005
+      - at: 2026-12-30T23:23:16Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-005
+    title: Location changed fires once per settled location change
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-003
+      - BL-004
+    blocked_reason: null
+    acceptance:
+      - external.sc.location.changed.v1 fires when the hierarchy id list differs from the last emitted one and has been
+        stable for 2000 ms of game time
+      - Flapping A -> B -> A inside 2000 ms fires nothing; an empty hierarchy or a missing actor sub-frame fires nothing
+        and starts a new baseline
+      - The change block carries from and to, each with path and ids
+    evidence:
+      - src/derive/location.ts detectLocation
+      - series location-settled/-flapping/-unknown-gap/-actor-missing pass in derive.test.ts; change contents in
+        detectors.test.ts
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-006
+    title: Quantum travel started and ended fire on the TRAVELING edges
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-003
+      - BL-004
+    blocked_reason: null
+    acceptance:
+      - external.sc.quantum.started.v1 fires when quantumTravel.state enters TRAVELING; external.sc.quantum.ended.v1
+        when it leaves TRAVELING with the vehicle sub-frame present
+      - TRAVELING at baseline fires no started; the vehicle sub-frame disappearing mid-travel fires no ended (P-7)
+      - started carries destination, etaSeconds and remainingDistanceM when present; ended carries the last known
+        destination and durationMs in game time
+    evidence:
+      - src/derive/quantum.ts detectQuantum
+      - series quantum-jump/-traveling-at-baseline/-vehicle-lost; detectors.test.ts (destination, eta, distance,
+        durationMs)
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-007
+    title: Contract objective completed fires when the completed count rises
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-003
+      - BL-004
+    blocked_reason: null
+    acceptance:
+      - external.sc.objective.completed.v1 fires when objectivesCompleted rises on the same contract (contractId, or
+        title when the id is empty)
+      - Uses the details FrameContext carries across revisions; a revision without details fires nothing
+      - A contract switch or no tracked contract starts a new baseline; a decrease only updates the baseline
+      - The change block carries completed, total and the last known current objective text before the rise
+    evidence:
+      - src/derive/objective.ts detectObjective
+      - series objective-completed/-no-change/-decrease; detectors.test.ts (previous objective, title key, details
+        pending)
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-008
+    title: Fuel low fires below 15% and re-arms at 25%
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-003
+      - BL-004
+    blocked_reason: null
+    acceptance:
+      - external.sc.fuel.low.v1 fires when hydrogenFuel or quantumFuel drops below 0.15, with change.kind hydrogen or
+        quantum, ratio and threshold
+      - Hovering around 0.15 fires once; the rule re-arms only at or above 0.25; already low at baseline fires nothing
+      - An absent quantumFuel never fires a quantum event; at most one fuel event per frame, hydrogen first (P-3)
+    evidence:
+      - src/derive/fuel.ts detectFuel
+      - series fuel-hydrogen-low/-low-at-baseline/-both-low; detectors.test.ts (hysteresis, one per frame, quantum
+        optional)
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:16Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-009
+    title: Incoming missile fires on the warning's rising edge with a 10 s cooldown
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-003
+      - BL-004
+    blocked_reason: null
+    acceptance:
+      - external.sc.missile.incoming.v1 fires when annunciators.misl goes from NOMINAL, OFF, UNSPECIFIED or absent to
+        any MINOR_* or MAJOR_* state
+      - A warning that stays active fires once; off and on again within 10000 ms of game time does not fire again; after
+        10000 ms it does
+      - The change block carries the annunciator state without its prefix
+    evidence:
+      - src/derive/missile.ts detectMissile
+      - series missile-warning/-active-at-baseline; detectors.test.ts (cooldown boundary 10999/11000)
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-010
+    title: derive() runs every detector in order and isolates failures
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-005
+      - BL-006
+      - BL-007
+      - BL-008
+      - BL-009
+    blocked_reason: null
+    acceptance:
+      - src/derive/derive.ts returns changes in the execution-plan 4.1 table order
+      - A detector that throws is logged once at error and counted as a map error; the other detectors still run and
+        derive() never throws
+      - "No timers and no I/O: output depends only on frames and state (unit tests with no fake timers)"
+    evidence:
+      - src/derive/derive.ts derive()
+      - "derive.test.ts: table order across 4 rules in one frame, throwing detector isolated and re-baselined,
+        injectable thresholds, no timers"
+      - src/derive/ lines 98.87%
+    updated_at: 2026-12-30T23:23:17Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: Dependencies done; starting
+        turn_id: REQ-006
+      - at: 2026-12-30T23:23:17Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-006
+  - id: BL-011
+    title: Derived changes map to InternalEventV2 envelopes
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-002
+      - BL-010
+    blocked_reason: null
+    acceptance:
+      - "src/filter/derived-mapper.ts builds the execution-plan 4.3 envelope: type, kind, payload and metadata with
+        buildContext plus change, rawPayload {derived, frame} without an event key"
+      - SC_LINK_RAW_DROP applies to rawPayload.frame; identity, egress, ingress and routing match native events
+      - Every derived envelope passes src/types/internal-event-v2.schema.ts; a snapshot per derived type pins the shape
+      - The existing native envelope snapshot is unchanged
+    evidence:
+      - src/filter/derived-mapper.ts mapDerivedEvent; src/filter/envelope-mapper.ts assembleEnvelope (shared by native
+        and derived)
+      - "src/filter/derived-mapper.test.ts: 16 tests, 6 snapshots (one per derived type), schema valid, rawPayload
+        {derived, frame} without event, raw drop, MalformedFrameError"
+      - native 4.6 snapshot unchanged
+    updated_at: 2026-12-30T23:26:20Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:23:17Z
+        from: todo
+        to: in-progress
+        reason: BL-002 and BL-010 done; starting derived envelope mapping
+        turn_id: REQ-006
+      - at: 2026-12-30T23:26:20Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-007
+  - id: BL-012
+    title: npm start relays whitelisted derived events after the native ones
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-011
+    blocked_reason: null
+    acceptance:
+      - processFrame runs derive after native mapping; derived types not on the whitelist are dropped and counted in
+        droppedByWhitelist
+      - Within a frame native events come first, then derived events in table order
+      - src/app.ts resets the derived state when linkSessionId changes; mapped derived events go to relay.enqueue and
+        AppDeps.onEvent
+      - The status line has a derived counter; status-line and app tests pass
+    evidence:
+      - src/filter/frame-processor.ts processDerived (reset on new linkSessionId, whitelist, counters)
+      - src/app.ts DerivedState passed to processFrame
+      - src/logging/status-line.ts derived counter (derived=N)
+      - "frame-processor.test.ts: 9 derived tests (order, whitelist drop, reset, malformed, detector and mapper
+        failures, secrets); app.test.ts: derived events reach the relay queue"
+      - full jest 46 suites pass
+    updated_at: 2026-12-30T23:26:20Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:26:20Z
+        from: todo
+        to: in-progress
+        reason: BL-011 done; starting wiring
+        turn_id: REQ-007
+      - at: 2026-12-30T23:26:20Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-007
+  - id: BL-013
+    title: dev:mock proves derived events end to end
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-012
+    blocked_reason: null
+    acceptance:
+      - dev:mock streams the execution-plan 8.3 series; every whitelisted derived type arrives once, in order, with
+        rawPayload.derived and change
+      - fuel.low is left off the scenario whitelist and never arrives
+      - The derived counter in the final status line matches; the --break=whitelist run still exits 1; dev:mock passes
+        in scripts/validate.sh
+    evidence:
+      - src/testing/dev-mock.ts step 3b (connection 2 streams series dev-mock-derived);
+        src/testing/fixtures/series/dev-mock-derived.json
+      - "npm run dev:mock: all checks pass incl. 5 derived types in table order with payload.change and
+        rawPayload.derived, fuel.low never arrives, final status derived=6, relayed=12, droppedByWhitelist=2"
+      - "node dist/testing/dev-mock.js --break=whitelist: 9 checks fail, exit 1"
+    updated_at: 2026-12-30T23:29:27Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:26:20Z
+        from: todo
+        to: in-progress
+        reason: BL-012 done; starting dev:mock derived segment
+        turn_id: REQ-007
+      - at: 2026-12-30T23:29:27Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-008
+  - id: BL-014
+    title: Invariant tests cover all twelve types, secrets and soak
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-012
+    blocked_reason: null
+    acceptance:
+      - The never-relay-non-whitelisted table runs over all twelve types x whitelisted/not, plus UNSPECIFIED and an
+        unknown enum number
+      - Captured logs and errors from the derive path never contain the passphrase or the token
+      - npm run soak:telemetry feeds frames that exercise the detectors and memory stays flat (derived state size
+        constant)
+    evidence:
+      - "src/__tests__/never-relay-invariant.test.ts: 12 types x whitelisted/not, UNSPECIFIED, unknown number 42, empty
+        whitelist (28 tests)"
+      - "src/filter/frame-processor.test.ts: neither secret written from the derive path (detector error carrying both
+        secrets)"
+      - "npm run soak:telemetry: 1200 frames, 261 derived changes, heap growth 0.27 MB, derived memory max 6 slots / 548
+        bytes"
+    updated_at: 2026-12-30T23:29:27Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:29:27Z
+        from: todo
+        to: in-progress
+        reason: BL-012 done; starting invariants and soak
+        turn_id: REQ-008
+      - at: 2026-12-30T23:29:27Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-008
+  - id: BL-015
+    title: Example BitBrat routing rules exist for the six derived types
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-001
+    blocked_reason: null
+    acceptance:
+      - config/bitbrat/routing-rules/ has one rule per derived type in BitBrat's routing_rules shape
+      - The routing-rules test checks each new rule matches only its own type and that all rules cover the default
+        whitelist
+      - scripts/routing-rules-sql.js prints upserts for all twelve rules
+    evidence:
+      - config/bitbrat/routing-rules/sc-link-{location-changed,quantum-started,quantum-ended,objective-completed,fuel-low,missile-incoming}.json
+      - "src/__tests__/routing-rules.test.ts: each rule matches only its type, rules cover the twelve-type default
+        whitelist, SQL prints 12 upserts"
+    updated_at: 2026-12-30T23:17:44Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:17:44Z
+        from: todo
+        to: in-progress
+        reason: "Started right after BL-001 (its only dependency): the twelve-type default whitelist breaks the routing-rules
+          coverage test until the derived rules exist, and AGENTS.md 2.5.1 forbids committing a broken state"
+        turn_id: REQ-004
+      - at: 2026-12-30T23:17:44Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-004
+  - id: BL-016
+    title: Documentation describes the derived events as built
+    priority: P1
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-012
+    blocked_reason: null
+    acceptance:
+      - "architecture.yaml: derived_whitelist, a new event-deriver component (rules, thresholds, baseline, ids) and the
+        derived counter"
+      - technical-architecture.md gets a section 4.7 (derived events) and the section 9 row points to it
+      - "README: derived events table, whitelist note, checklist rows for the manual check"
+    evidence:
+      - "architecture.yaml: event-filter.derived_whitelist, components.event-deriver (rules, thresholds, baseline, ids,
+        envelope, errors), status_line derived counter, stage text"
+      - planning/sprint-1-c8ce67/technical-architecture.md section 4.7; section 9 row points to it
+      - "README.md: Derived events section, status line derived field, whitelist note, checklist rows M-15 to M-18,
+        layout"
+    updated_at: 2026-12-30T23:30:55Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:29:27Z
+        from: todo
+        to: in-progress
+        reason: BL-012 done; starting docs
+        turn_id: REQ-008
+      - at: 2026-12-30T23:30:55Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-009
+  - id: BL-017
+    title: Sprint validation passes with a coverage gate for src/derive/
+    priority: P0
+    status: done
+    approval: approved
+    owner: llm
+    dependencies:
+      - BL-013
+      - BL-014
+      - BL-015
+      - BL-016
+    blocked_reason: null
+    acceptance:
+      - planning/sprint-7-648e35/validate_deliverable.sh checks the sprint artifacts and calls scripts/validate.sh
+      - jest.config.js enforces 90% lines for src/derive/
+      - validate_deliverable.sh passes locally and CI is green on the pushed branch
+    evidence:
+      - planning/sprint-7-648e35/validate_deliverable.sh exit 0; scripts/validate.sh exit 0 (724 tests, 98.57% lines)
+      - jest.config.js ./src/derive/ 90% lines; scripts/validate.sh step 13 checks the gate and the derived suites
+      - "CI validate run 52862991236 on 4fe8c7f: success"
+    updated_at: 2026-12-30T23:35:58Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-30T23:30:55Z
+        from: todo
+        to: in-progress
+        reason: BL-013 to BL-016 done; starting sprint validation
+        turn_id: REQ-009
+      - at: 2026-12-30T23:35:58Z
+        from: in-progress
+        to: done
+        reason: All acceptance criteria verified
+        turn_id: REQ-011
+  - id: BL-018
+    title: "Manual game check: derived events reach BitBrat staging"
+    priority: P2
+    status: done
+    approval: approved
+    owner: human
+    dependencies:
+      - BL-017
+    blocked_reason: null
+    acceptance:
+      - Chris adds the six new routing rules on staging and plays a short session
+      - At least location.changed and one quantum event appear in BitBrat with payload.change and rawPayload.derived,
+        traced by correlationId
+      - Result (or Chris's attestation) is recorded in verification-report.md; this item may be deferred by Chris (P-9)
+    evidence:
+      - "Chris's attestation 2026-12-31T02:01:39Z: 'Tested and approved.' Row-level logs and traces not shared (EXC-001)"
+    updated_at: 2026-12-31T02:02:11Z
+    history:
+      - at: 2026-12-30T22:50:00Z
+        from: null
+        to: todo
+        reason: Derived from the Sprint 7 bootstrap (implementation-plan.md section 9), technical-architecture 3, 4, 5.2, 7, 9,
+          the sc-5.0.5 protos and the code on main afae989
+        turn_id: REQ-002
+      - at: 2026-12-30T23:15:30Z
+        from: todo
+        to: todo
+        reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
+        turn_id: REQ-003
+      - at: 2026-12-31T02:02:11Z
+        from: todo
+        to: in-progress
+        reason: Chris ran the game check
+        turn_id: REQ-012
+      - at: 2026-12-31T02:02:11Z
+        from: in-progress
+        to: done
+        reason: Chris tested in game and approved (attestation, REQ-012)
+        turn_id: REQ-012

@@ -1,0 +1,124 @@
+{
+  "description": "a new revision with the same count, a revision without details, and a contract switch with a higher count: nothing fires",
+  "base": {
+    "header": {
+      "sequence": "1000",
+      "gameTimeUnixMs": "1767038400000"
+    },
+    "game": {
+      "state": "GAME_STATE_IN_GAME",
+      "gameMode": "SC_Default"
+    },
+    "actor": {
+      "state": {
+        "locomotion": "ACTOR_LOCOMOTION_STATE_ON_FOOT",
+        "playerName": "FixturePilot",
+        "location": {
+          "hierarchy": [
+            {
+              "id": "stanton",
+              "displayName": "Stanton"
+            },
+            {
+              "id": "stanton.crusader",
+              "displayName": "Crusader"
+            },
+            {
+              "id": "stanton.crusader.orison",
+              "displayName": "Orison"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": 0,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 3,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 1,
+            "objectivesTotal": 3,
+            "currentObjective": {
+              "text": "Deliver the fixture box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": 500,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 4,
+          "details": {
+            "contractId": "contract-0001",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 1,
+            "objectivesTotal": 3,
+            "currentObjective": {
+              "text": "Deliver the other box"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": 1000,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 5
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 6,
+          "details": {
+            "contractId": "contract-0002",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 2,
+            "objectivesTotal": 4,
+            "currentObjective": {
+              "text": "Next contract objective"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": 2000,
+      "unset": [
+        "actor.state.trackedContract"
+      ]
+    },
+    {
+      "at": 2500,
+      "set": {
+        "actor.state.trackedContract": {
+          "revision": 7,
+          "details": {
+            "contractId": "contract-0002",
+            "title": "Fixture Delivery",
+            "giverName": "Fixture Giver",
+            "objectivesCompleted": 3,
+            "objectivesTotal": 4,
+            "currentObjective": {
+              "text": "Last objective"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": []
+}

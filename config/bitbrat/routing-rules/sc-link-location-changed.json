@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-location-changed",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: player arrived at a new location (external.sc.location.changed.v1, sc-link example rule, derived event)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.location.changed.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Arrived somewhere new."
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

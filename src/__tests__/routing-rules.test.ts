@@ -34,7 +34,7 @@ function evaluate(logic: unknown, data: Record<string, unknown>): unknown {
 
 describe('example BitBrat routing rules', () => {
   it('has one file per SDK-mapped type, named by its id', () => {
-    expect(rules).toHaveLength(6);
+    expect(rules).toHaveLength(12);
     for (const [i, rule] of rules.entries()) expect(files[i]).toBe(`${rule.id}.json`);
   });
 
@@ -77,8 +77,8 @@ describe('example BitBrat routing rules', () => {
     const sql = execFileSync(process.execPath, [path.join(root, 'scripts', 'routing-rules-sql.js')], { encoding: 'utf8' });
     expect(sql.startsWith('BEGIN;\n')).toBe(true);
     expect(sql.trimEnd().endsWith('COMMIT;')).toBe(true);
-    expect(sql.match(/INSERT INTO routing_rules \(id, data\)/g)).toHaveLength(6);
-    expect(sql.match(/ON CONFLICT \(id\) DO UPDATE/g)).toHaveLength(6);
+    expect(sql.match(/INSERT INTO routing_rules \(id, data\)/g)).toHaveLength(12);
+    expect(sql.match(/ON CONFLICT \(id\) DO UPDATE/g)).toHaveLength(12);
     for (const rule of rules) expect(sql).toContain(`VALUES ('${rule.id}', '`);
     expect(sql).toContain("player''s chat"); // single quotes are escaped
   });

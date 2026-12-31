@@ -1,0 +1,21 @@
+{
+  "id": "sc-link-missile-incoming",
+  "enabled": true,
+  "priority": 200,
+  "description": "Star Citizen: incoming missile warning (external.sc.missile.incoming.v1, sc-link example rule, derived event)",
+  "logic": "{\"==\":[{\"var\":\"type\"},\"external.sc.missile.incoming.v1\"]}",
+  "enrichments": {
+    "candidates": [
+      {
+        "id": "c1",
+        "kind": "text",
+        "source": "event-router",
+        "text": "Incoming missile!"
+      }
+    ]
+  },
+  "routing": {
+    "stage": "reaction",
+    "slip": []
+  }
+}

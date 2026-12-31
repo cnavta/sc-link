@@ -194,6 +194,25 @@ Enums are sent as their names without the prefix (`ON_FOOT`, not `ACTOR_LOCOMOTI
 }
 ```
 
+### 4.7 Derived events (sprint-7-648e35)
+
+Added in sprint 7 (implementation-plan §9). Human decisions P-1 to P-7 of that sprint's execution plan.
+
+| Rule | BitBrat `type` | `kind` | Fires when |
+|---|---|---|---|
+| Location | `external.sc.location.changed.v1` | `location_changed` | `actor.state.location.hierarchy[].id` differs from the last reported list and held 2 s of game time |
+| Quantum start | `external.sc.quantum.started.v1` | `quantum_started` | `vehicle.state.quantumTravel.state` enters `TRAVELING` |
+| Quantum end | `external.sc.quantum.ended.v1` | `quantum_ended` | it leaves `TRAVELING` while the vehicle sub-frame is present |
+| Objective | `external.sc.objective.completed.v1` | `objective_completed` | `trackedContract.details.objectivesCompleted` rises on the same contract |
+| Fuel | `external.sc.fuel.low.v1` | `fuel_low` | hydrogen or quantum fuel ratio < 0.15; re-armed at ≥ 0.25 |
+| Missile | `external.sc.missile.incoming.v1` | `missile_incoming` | annunciator `misl` goes not active → `MINOR_*`/`MAJOR_*`, at most once per 10 s |
+
+- **Whitelist**: one file and list for native and derived types; the default lists all twelve.
+- **Memory**: per `linkSessionId`, reset on connect. A baseline frame never fires; a missing sub-frame is unknown, not a change. Debounce and cooldowns use `header.gameTimeUnixMs` only.
+- **Ids**: UUID v5 of `"<linkSessionId>:<sequence>:derived:<kind>"` in the §4.2 namespace; at most one event per kind per frame.
+- **Envelope**: §4.2 unchanged except `payload`/`externalEvent.metadata` add `change`, and `externalEvent.rawPayload` = `{ derived: { rule, change }, frame }` with no `event` key. In a frame, native events come first.
+- **Code**: `src/derive/` (detectors, memory, thresholds), `src/filter/derived-mapper.ts`; architecture.yaml `components.event-deriver`.
+
 ---
 
 ## 5. Components
@@ -350,7 +369,7 @@ A `.env` file is read if present (it is git-ignored). Numbers and enums are vali
 
 | Item | Why later |
 |---|---|
-| Derived events (location change, quantum travel start and end, contract objective done, low fuel, missile warning) | Most interesting signals, but need state-diff rules, debouncing and their own whitelist. Strong v2 candidate. |
+| Derived events (location change, quantum travel start and end, contract objective done, low fuel, missile warning) | Done after v1 in sprint-7-648e35, see §4.7. |
 | Situation snapshots or periodic state | Not events; would need a BitBrat consumer for state. |
 | Game actions (`TriggerGameAction`) | Developer Terms §4 limits actions to deliberate player input; needs its own design. |
 | A generated `message.text` ("PlayerHandle died near Lorville") | Easy to add in the mapper if llm-bot rules want it; not needed for routing. |

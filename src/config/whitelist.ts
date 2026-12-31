@@ -8,7 +8,7 @@ import { SC_EVENT_TYPES, type ScEventType, isScEventType } from '../types/sc-eve
  *   events:
  *     - external.sc.actor.dead.v1
  *
- * An entry that is not one of the mapped v1 types is a startup error, so a typo can't silently disable an event.
+ * An entry that is not one of the native or derived types (SC_EVENT_TYPES) is a startup error, so a typo can't silently disable an event.
  * An empty list is allowed (sc-link then relays nothing) and produces a warning.
  */
 export class WhitelistError extends Error {
