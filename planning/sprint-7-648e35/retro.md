@@ -3,8 +3,8 @@
 ## Outcome Summary
 
 The first post-v1 sprint. The implementation plan had no Sprint 7, so the human chose the scope on a decision card
-(derived events) and the LLM added the Sprint 7 bootstrap before planning. All LLM-owned items (BL-001 to BL-017)
-are done; the optional game check (BL-018) is the human's.
+(derived events) and the LLM added the Sprint 7 bootstrap before planning. All 18 items are done; Chris ran the game
+check (BL-018) and declared the sprint complete (REQ-012).
 
 ## Observations
 

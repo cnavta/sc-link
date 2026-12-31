@@ -2,7 +2,7 @@
 
 ## Summary
 
-17 of 18 backlog items are `done`; BL-018 (optional manual game check, owner Chris, P-9) is `todo`. sc-link now
+All 18 backlog items are `done`. BL-018 (manual game check, owner Chris) closed on Chris's attestation "Tested and approved" (REQ-012); the row-level logs and traces were not shared with the LLM (EXC-001). sc-link now
 detects six derived events from the frame state (location changed, quantum started and ended, objective
 completed, fuel low, missile incoming) and relays them through the same whitelist, ids and envelope path as the
 native events. `npm run dev:mock` proves them end to end on every push.
@@ -29,13 +29,14 @@ native events. `npm run dev:mock` proves them end to end on every push.
 | BL-014 | never-relay table over twelve types; secrets; soak | 28 invariant tests; soak heap +0.27 MB, memory ≤ 6 slots / 548 B |
 | BL-015 | six derived routing rules | routing-rules test, 12 upserts |
 | BL-016 | architecture.yaml, technical-architecture §4.7, README | commit of REQ-009 |
-| BL-017 | validation and `src/derive/` gate | `scripts/validate.sh` exit 0; CI on the pushed head (see publication.yaml) |
+| BL-017 | validation and `src/derive/` gate | `scripts/validate.sh` exit 0; CI run 52862991236 green on 4fe8c7f, PR #9 checks green on 90c175e |
+| BL-018 | manual game check against BitBrat staging | Chris's attestation, REQ-012 (EXC-001) |
 
-## Open items
+## Exceptions
 
-| Item | State | Why |
+| ID | Exception | Accepted by |
 |---|---|---|
-| BL-018 | `todo`, owner Chris | Needs the game and the six new rules on BitBrat staging; optional (P-9). Chris may run it or defer it. |
+| EXC-001 | BL-018 evidence is the human's attestation only; no log lines or `fleet trace` output were handed to the LLM | Chris, "Tested and approved. Sprint complete." (REQ-012) |
 
 ## Deviations from the execution plan
 
@@ -50,5 +51,5 @@ native events. `npm run dev:mock` proves them end to end on every push.
 
 ## Backlog reconciliation
 
-Every `done` item has evidence in `backlog.yaml`. No item is `blocked`, `deferred` or `cancelled`. BL-018 is
-open and owned by the human.
+Every `done` item has evidence in `backlog.yaml`. No item is `blocked`, `deferred` or `cancelled`. Sprint
+completed by the human's declaration (normal), REQ-012.

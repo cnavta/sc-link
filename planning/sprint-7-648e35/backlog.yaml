@@ -1,7 +1,7 @@
 # Trackable, prioritized backlog for sprint-7-648e35 (AGENTS.md 2.3.1). Order = execution order; P0 must ship for the sprint goal.
 meta:
   backlog_id: sprint-7-648e35-backlog
-  updated_at: 2026-12-30T23:35:58Z
+  updated_at: 2026-12-31T02:02:11Z
   status_values:
     - todo
     - in-progress
@@ -18,7 +18,7 @@ sprint:
   goal: sc-link watches the state in each telemetry frame and relays the changes that matter as their own whitelisted
     external.sc.* events (location changed, quantum travel started and ended, contract objective completed, fuel low,
     incoming missile).
-  status: ready-for-handoff
+  status: complete
   wip_limit: 1
 items:
   - id: BL-001
@@ -761,7 +761,7 @@ items:
   - id: BL-018
     title: "Manual game check: derived events reach BitBrat staging"
     priority: P2
-    status: todo
+    status: done
     approval: approved
     owner: human
     dependencies:
@@ -772,8 +772,9 @@ items:
       - At least location.changed and one quantum event appear in BitBrat with payload.change and rawPayload.derived,
         traced by correlationId
       - Result (or Chris's attestation) is recorded in verification-report.md; this item may be deferred by Chris (P-9)
-    evidence: []
-    updated_at: 2026-12-30T23:15:30Z
+    evidence:
+      - "Chris's attestation 2026-12-31T02:01:39Z: 'Tested and approved.' Row-level logs and traces not shared (EXC-001)"
+    updated_at: 2026-12-31T02:02:11Z
     history:
       - at: 2026-12-30T22:50:00Z
         from: null
@@ -786,3 +787,13 @@ items:
         to: todo
         reason: Human approved the sprint plan and backlog (P-1 to P-9 included)
         turn_id: REQ-003
+      - at: 2026-12-31T02:02:11Z
+        from: todo
+        to: in-progress
+        reason: Chris ran the game check
+        turn_id: REQ-012
+      - at: 2026-12-31T02:02:11Z
+        from: in-progress
+        to: done
+        reason: Chris tested in game and approved (attestation, REQ-012)
+        turn_id: REQ-012

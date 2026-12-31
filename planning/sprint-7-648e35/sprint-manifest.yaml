@@ -7,9 +7,9 @@ goal: >-
 owner: "@cnavta"
 createdAt: "2026-12-30T22:45:00Z"
 startedAt: "2026-12-30T22:45:00Z"
-completedAt: null
-status: ready-for-handoff
-completionMode: null
+completedAt: "2026-12-31T02:01:39Z"
+status: complete
+completionMode: normal
 blockers: []
 links:
   branch: "claude/project-thread-s5g577"
@@ -29,3 +29,5 @@ notes: |
   Implementation is gated on human approval of execution-plan.md and backlog.yaml (AGENTS.md 2.4).
   Ready for handoff 2026-12-31: BL-001 to BL-017 done, CI green on 4fe8c7f, PR #9 opened by the LLM (P-8).
   BL-018 (optional manual game check) is open for the human.
+  Completed 2026-12-31T02:01:39Z by human declaration "Sprint complete" (REQ-012), after Chris tested in game and
+  approved. BL-018 closed on his attestation (EXC-001). No release or tag.

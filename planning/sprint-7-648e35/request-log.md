@@ -133,3 +133,15 @@
   assigned to cnavta; review request refused with 422 (author is the same account), as in earlier sprints.
 - **State:** BL-017 done; sprint `ready-for-handoff`. BL-018 open for Chris (optional, P-9). Sprint completion
   waits for the human's "Sprint complete" (AGENTS.md 2.9).
+
+## REQ-012 — 2026-12-31T02:01:39Z — Sprint complete
+
+- **Human intent (Chris):** "Tested and approved. Sprint complete. Please finalize all sprint documentation then
+  commit and push all changes."
+- **LLM interpretation:** Chris ran the manual game check (BL-018) and declared the sprint complete (AGENTS.md
+  2.9, `completionMode: normal`). BL-018 closed on his attestation; no row-level evidence was shared, recorded
+  as EXC-001 in verification-report.md and accepted by the same declaration.
+- **Changes:** backlog BL-018 `done`, sprint `complete`; manifest `status: complete`, `completedAt`,
+  `completionMode: normal`; verification report, retro and publication updated; sprint index regenerated.
+- **Operations:** completion commit pushed to `claude/project-thread-s5g577` (PR #9). No release or tag. The
+  worktree stays until PR #9 is merged (AGENTS.md 2.9 worktree cleanup).
